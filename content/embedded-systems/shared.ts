@@ -51,6 +51,12 @@ export const ref = {
     url: "https://learn.adafruit.com/introduction-to-bluetooth-low-energy",
     kind: "reference",
   } satisfies Resource,
+  openStaxEmWaves: {
+    title: "University Physics Volume 2, §16.2 Plane Electromagnetic Waves",
+    publisher: "OpenStax, Rice University",
+    url: "https://openstax.org/books/university-physics-volume-2/pages/16-2-plane-electromagnetic-waves",
+    kind: "textbook",
+  } satisfies Resource,
   fccPart15C: {
     title: "47 CFR Part 15 Subpart C: Intentional Radiators",
     publisher: "Electronic Code of Federal Regulations",
