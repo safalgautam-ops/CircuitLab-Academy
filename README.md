@@ -4,7 +4,7 @@ CircuitLab Academy is an interactive learning platform for electronics and embed
 
 ## Current status
 
-The project is under active development. The app offers seven learning paths with 165 lessons across 36 courses, 52 modules and 646 checkpoint questions:
+The project is under active development. The app offers seven learning paths with 166 lessons across 36 courses, 52 modules and 650 checkpoint questions:
 
 1. **Electronics Foundations** (43 lessons): circuit fundamentals, semiconductors, digital logic, power and analog electronics, measurement, practical bench skills, AC fundamentals, and EMC and signal integrity.
 2. **Embedded C Programming** (39 lessons): C and memory fundamentals through direct RP2350 hardware programming, interrupts, DMA, watchdogs, and an introductory FreeRTOS lab.
@@ -16,7 +16,7 @@ The project is under active development. The app offers seven learning paths wit
 
 Lessons include diagrams, worked reasoning and examples, and checkpoints are graded on the server. Signed-in learners can track progress from their dashboard. The component catalog contains 32 reference entries with interactive, code-built 3D models and accessible text descriptions.
 
-This is an early-stage project, not a finished production service. All 165 lessons are marked as drafts pending technical review. The Circuit Lab and Hardware Hacking Lab pages are previews: circuit simulation, hands-on lab activities and automated firmware exercises are not implemented. Account email verification and password reset are also not available yet. Continuous integration runs lint, typecheck, unit tests, a production build and Playwright end-to-end tests on every push.
+This is an early-stage project, not a finished production service. All 166 lessons are marked as drafts pending technical review. The Circuit Lab and Hardware Hacking Lab pages are previews: circuit simulation, hands-on lab activities and automated firmware exercises are not implemented. Account email verification and password reset are also not available yet. Continuous integration runs lint, typecheck, unit tests, a production build and Playwright end-to-end tests on every push.
 
 ## Technology
 
