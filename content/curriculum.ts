@@ -100,6 +100,7 @@ import { firmwareUpdates } from "./embedded-systems/15-firmware-updates-and-ab-p
 import { flashStorageLab } from "./embedded-systems/16-flash-storage-wear-and-settings-lab";
 import { wiFiForEmbeddedDevices } from "./embedded-systems/17-wifi-for-embedded-devices";
 import { bleForEmbeddedDevices } from "./embedded-systems/18-ble-for-embedded-devices";
+import { radioFundamentalsAndThe24GhzBand } from "./embedded-systems/19-radio-fundamentals-and-the-2-4-ghz-band";
 // Path: Communication Protocols
 import { synchronousAndAsynchronousLinks } from "./communication-protocols/01-synchronous-and-asynchronous-links";
 import { baudRateAndFraming } from "./communication-protocols/02-baud-rate-and-framing";
@@ -468,8 +469,13 @@ export const curriculum: CurriculumContent = {
         {
           slug: "wireless-connectivity",
           title: "Wireless Connectivity",
-          summary: "The radio layer of a connected device: joining a Wi-Fi network, exchanging data over Bluetooth Low Energy, and designing around their power and security behaviour.",
+          summary: "The radio layer of a connected device: wavelength, decibels and link budgets in the 2.4 GHz band, joining a Wi-Fi network, exchanging data over Bluetooth Low Energy, and designing around their power and security behaviour.",
           modules: [
+            {
+              slug: "radio-fundamentals",
+              title: "Radio fundamentals",
+              lessons: [radioFundamentalsAndThe24GhzBand],
+            },
             {
               slug: "wi-fi-and-ble",
               title: "Wi-Fi and Bluetooth Low Energy",
