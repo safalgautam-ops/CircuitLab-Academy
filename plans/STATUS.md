@@ -86,6 +86,16 @@ Current state: Phases 1, 2 and 3 are complete and merged into `main`. Phase 3 ad
 | Human review | Still not done: all 166 lessons remain `reviewStatus: "draft"` |
 | Not yet closed | Radio lab, a standalone 2.4 GHz fundamentals lesson, the PCB stackup and impedance lesson, sensors |
 
+## Evidence (2027-01-04, radio fundamentals lesson)
+| Check | Result |
+|---|---|
+| New lesson | `radio-fundamentals-and-the-2-4-ghz-band` in Embedded Systems, new module `radio-fundamentals` in course `wireless-connectivity`, `reviewStatus: "draft"` |
+| Inventory | 36 courses, 53 modules, 167 lessons, 654 checkpoint questions; the new lesson has four objectives, one worked example and four checkpoint questions |
+| Content tests (`bun run test tests/unit/curriculum-content.test.ts`) | 28 passed, including the schema, prerequisite, key-terms, reasoning-before-worked-example, textbook-where-maths, no-em-dash and grading checks |
+| Physics checked by hand | 3.00e8 / 2.4e9 = 0.125 m (12.5 cm); free-space loss at 2.4 GHz over 10 m = 32.44 + 67.60 - 40 = 60.0 dB; 12 dBm EIRP - 60.0 dB = -48.0 dBm, a 47 dB margin over -95 dBm, and 2^(47/6.02) = about 220 times the distance |
+| Human review | Still not done: all 167 lessons remain `reviewStatus: "draft"` |
+| Not yet closed | Radio lab, the PCB stackup and impedance lesson, sensors |
+
 ## Evidence (2027-01-01, wireless and EMC lessons)
 | Check | Result |
 |---|---|
