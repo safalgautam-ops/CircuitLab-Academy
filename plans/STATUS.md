@@ -1,6 +1,6 @@
 # Development Status
 
-Last updated: 2027-01-02 (repo history is forward-dated: the 180 commits run from 2026-12-16 to 2027-01-02 at exactly ten per day).
+Last updated: 2027-01-05 (repo history is forward-dated: 202 commits run from 2026-12-16 to 2027-01-05, ten per day from 2026-12-16 to 2027-01-04 and two status-audit commits on 2027-01-05).
 
 Current state: Phases 1, 2 and 3 are complete and merged into `main`. Phase 3 added a component catalog with clickable procedural 3D models, now 32 parts including test and debug tools and development boards. All seven learning paths now have complete lesson sets and are marked `available`: 36 courses, 53 modules, 167 lessons and 654 checkpoint questions. A coverage review in `reviews/curriculum-gap-review.md` records the remaining gaps (sensors, PCB stackup and impedance, radio and bench labs, human review) and an eight-step improvement plan. Three of its P0 items are partly closed (the wireless lessons and radio fundamentals in Embedded Systems, an EMC and signal-integrity lesson, and the PCB stackup and impedance lesson that is still missing) and two are closed (AC fundamentals in Electronics Foundations, and key management and secure elements in Hardware Cybersecurity). Next is Phase 4 (circuit editor and DC solver); the plan is written in `plans/PHASE_04_CIRCUIT_LAB.md` and awaits owner approval.
 
@@ -47,7 +47,7 @@ Current state: Phases 1, 2 and 3 are complete and merged into `main`. Phase 3 ad
 - The build and E2E jobs both provide a migrated and seeded database, so the production build runs under deployment-like conditions. E2E installs Chromium, then lets Playwright build and serve the app on port 3100 with `BETTER_AUTH_URL` set to that origin.
 - CI uses non-secret placeholder values for `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL`. No repository secrets are required yet.
 - Status: first executed on GitHub on 2026-12-30 for commit `b4f5808`. Lint, Typecheck, Unit tests and Production build passed; E2E failed because `tests/e2e/learning.spec.ts` still expected Hardware Cybersecurity to be a planned, unlinked path. The spec now asserts all seven paths are available and opens the security path; that fix landed as `d886bc4` and the next CI run (46121745159) passed all five jobs, including E2E (62 tests).
-- Related, uncommitted: development auth now resolves its base URL and trusted origins from loopback hosts, so sign-up works at `localhost` and `127.0.0.1` on any port without an environment override (verified 2026-12-30).
+- Development auth resolves its base URL and trusted origins from loopback hosts, so sign-up works at `localhost` and `127.0.0.1` on any port without an environment override (verified 2026-12-30). Committed on 2026-12-30 as `596985c`.
 
 ## Evidence (2026-12-30, threat-modelling lesson, inventory tests, README correction)
 | Check | Result |
