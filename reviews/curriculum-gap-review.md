@@ -2,7 +2,7 @@
 
 Review date: 2026-12-30 (repo history is forward-dated; see `plans/STATUS.md`).
 
-Scope: seven learning paths, 36 courses, 52 modules, 166 lessons, 650 checkpoint questions and 32 catalog entries. This review covers syllabus coverage, electronics accuracy, hardware-security coverage and the learner experience. It is a desk review: no lesson has been signed off by a human reviewer, and no physical lab has been run against the written instructions.
+Scope: seven learning paths, 36 courses, 53 modules, 167 lessons, 654 checkpoint questions and 32 catalog entries. This review covers syllabus coverage, electronics accuracy, hardware-security coverage and the learner experience. It is a desk review: no lesson has been signed off by a human reviewer, and no physical lab has been run against the written instructions.
 
 ## Verdict
 
@@ -91,9 +91,13 @@ On 2027-01-02 a fifth lesson closed P0 item 4:
 
 - `content/hardware-cybersecurity/17-key-management-and-secure-elements.ts` (Hardware Cybersecurity, module `trust-and-updates` of course `secure-design-and-advanced-attacks`): the lifecycle of a key from provisioning to retirement, a three-level key hierarchy with lifetimes and storage locations, a fleet key-count worked example, the factory provisioning trust problem, software versus secure-element versus TrustZone-M and MPU storage, and rotation, revocation and end-of-life planning. It reuses three references already cited in the security path, so no new link was needed, and has four checkpoint questions.
 
-Counts are now 36 courses, 52 modules, 166 lessons and 650 checkpoint questions.
+On 2027-01-04 a sixth lesson covered the fundamentals half of P0 item 3:
 
-Not closed by these passes: the radio lab, the 2.4 GHz fundamentals lesson on its own, the PCB stackup and impedance lesson, sensors (P1) and human review.
+- `content/embedded-systems/19-radio-fundamentals-and-the-2-4-ghz-band.ts` (Embedded Systems, new module Radio fundamentals in the Wireless Connectivity course): frequency and wavelength with the 12.5 cm figure for 2.4 GHz, a comparison of antenna sizes across five bands, decibels and dBm, a link budget worked through to a received power, a 47 dB margin and a free-space range, interference and coexistence in the crowded band, antenna keep-out, and the FCC and ETSI power limits. It cites the OpenStax plane-waves chapter, reuses the FCC Part 15 reference and the two board datasheets, and has four checkpoint questions.
+
+Counts are now 36 courses, 53 modules, 167 lessons and 654 checkpoint questions.
+
+Not closed by these passes: the hands-on radio lab, the PCB stackup and impedance lesson, sensors (P1) and human review.
 
 ## Documentation corrected in this pass
 
