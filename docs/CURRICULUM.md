@@ -8,13 +8,13 @@ The authored curriculum has seven paths. All of them are `available`; every less
 |---|---|---|---|
 | Electronics Foundations | 11 | 43 | DC circuits, capacitance, semiconductors, transistors, digital logic, inductors, power, analog electronics, bench skills, AC fundamentals and EMC |
 | Embedded C Programming | 4 | 39 | C and memory, registers and bare-metal RP2350 work, interrupts, timers, DMA, watchdog and an introductory RTOS lab |
-| Embedded Systems | 5 | 18 | Microcontroller anatomy, clocks and reset, I/O limits, power and sleep, boot, flash, firmware updates, Wi-Fi and BLE |
+| Embedded Systems | 5 | 19 | Microcontroller anatomy, clocks and reset, I/O limits, power and sleep, boot, flash, firmware updates, radio fundamentals, Wi-Fi and BLE |
 | Communication Protocols | 4 | 16 | Serial links, UART, SPI, I2C, JTAG, SWD, USB and CAN |
 | Hardware Debugging and Instrumentation | 4 | 16 | Safe bench setup, oscilloscopes, logic analysers, debug probes and a fault-finding method |
 | PCB Design and Hardware Reverse Engineering | 4 | 16 | Board anatomy, part identification, net tracing, KiCad capture, routing and ordering |
 | Hardware Cybersecurity | 4 | 18 | Threat modelling, firmware extraction and analysis, debug interfaces, bootloaders, secure boot, signed updates, side channels, fault injection and key management |
 
-Totals: 36 courses, 52 modules, 166 lessons and 650 checkpoint questions. The component catalog holds 32 entries across 8 categories.
+Totals: 36 courses, 53 modules, 167 lessons and 654 checkpoint questions. The component catalog holds 32 entries across 8 categories.
 
 ## Suggested progression
 
