@@ -1,10 +1,10 @@
 # ADR-002: Phase 1 Stack Versions and Pins
 
 - Status: Accepted
-- Date: 2026-11-06
+- Date: 2026-12-16
 
 ## Context
-Phase 1 required confirming current versions and compatibility (ARCHITECTURE.md, "Decisions requiring validation"). Versions were checked against the npm registry on 2026-11-06.
+Phase 1 required confirming current versions and compatibility (ARCHITECTURE.md, "Decisions requiring validation"). Versions were checked against the npm registry on 2026-12-16.
 
 ## Decision
 | Area | Version | Note |

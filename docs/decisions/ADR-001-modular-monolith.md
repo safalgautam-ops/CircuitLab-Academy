@@ -1,7 +1,7 @@
 # ADR-001: Use a Modular Monolith for the MVP
 
 - Status: Proposed
-- Date: 2026-11-05
+- Date: 2026-12-16
 
 ## Context
 The product is early, developed initially by one developer, and its domain boundaries are still being validated. Microservices would add deployment, observability, networking and data consistency costs before there is a demonstrated need.

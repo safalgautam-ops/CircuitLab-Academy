@@ -1,7 +1,7 @@
 # ADR-003: Authentication and Curriculum Storage for Phase 2
 
 - Status: Accepted (pending owner review)
-- Date: 2026-11-06
+- Date: 2026-12-17
 
 ## Context
 Phase 2 needs learner identity, curriculum data, assessments and persisted progress. ARCHITECTURE.md proposed Better Auth subject to a compatibility review, and DATABASE.md proposed curriculum tables in PostgreSQL.
