@@ -7,19 +7,19 @@ Estimates are planning ranges, not promises. Circuit simulation and quality 3D a
 - Validate stack versions and library compatibility.
 - Approve data model and design direction.
 
-## Phase 1: Foundation (complete, 2026-11-06)
+## Phase 1: Foundation (complete, 2026-12-16)
 - Next.js scaffold, design system and app shell.
 - PostgreSQL, Drizzle and migrations.
 - Environment validation.
 - Landing, dashboard and placeholder navigation.
 
-## Phase 2: Learning platform (complete, 2026-11-08)
-- Authentication (Better Auth, after compatibility review). Moved from Phase 1 on 2026-11-06.
+## Phase 2: Learning platform (complete, 2026-12-17)
+- Authentication (Better Auth, after compatibility review). Moved from Phase 1 on 2026-12-16.
 - Curriculum data model and seeded content.
 - Lesson viewer and resource references.
 - Quiz engine and progress persistence.
 
-## Phase 3: Component explorer (complete, 2026-11-08; extended 2026-12-21)
+## Phase 3: Component explorer (complete, 2026-12-26; extended 2026-12-21)
 - Component schema and catalog.
 - Search and detail pages.
 - Datasheet/source references.
