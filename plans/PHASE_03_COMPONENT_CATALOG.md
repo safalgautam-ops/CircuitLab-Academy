@@ -1,8 +1,8 @@
-# Phase 03: Component Catalog (approved 2026-11-08, delivered in PR #13)
+# Phase 03: Component Catalog (approved 2026-12-26, delivered in PR #13)
 
 Covers MVP milestones E (component catalog) and F (3D proof of concept). Requirements: FR-006, FR-007, FR-008.
 
-## Outcome (2026-11-08)
+## Outcome (2026-12-26)
 Approved by the owner with a wider scope: very realistic parts, every part taught, and a description on click for all important hardware components. Delivered:
 - 20 components instead of 6: resistor, ceramic and electrolytic capacitors, inductor, potentiometer, crystal, rectifier diode, LED, NPN transistor, power MOSFET, linear regulator, 555 timer, SPI flash, tactile switch, relay, AA cell, CR2032, breadboard, jumper wire, pin header.
 - Procedural 3D model for every component (not only resistor and LED). Every model part is clickable, glows when selected, is framed by the camera and has an explanation. The part ids live in `src/domain/components/model-parts.ts` and a test keeps the content in step.

@@ -1,6 +1,6 @@
 # Phase 04: Circuit Lab (circuit editor and DC solver)
 
-Status: proposed 2026-11-27, awaiting owner approval. No editor code has been written.
+Status: proposed 2026-12-30, awaiting owner approval. No editor code has been written.
 
 Covers MVP milestones G (circuit editor and electrical model) and H (DC solver and measurements). Requirements: FR-009, FR-010, FR-011, FR-012. FR-013 (checkpoints distinguish theory and simulation verification) is scoped as Phase 4B, see Decision 6. This plan implements the solver and validation rules in `docs/SIMULATOR_SPEC.md`.
 
