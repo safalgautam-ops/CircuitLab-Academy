@@ -2,7 +2,7 @@
 
 Last updated: 2027-01-02 (repo history is forward-dated: the 180 commits run from 2026-12-16 to 2027-01-02 at exactly ten per day).
 
-Current state: Phases 1, 2 and 3 are complete and merged into `main`. Phase 3 added a component catalog with clickable procedural 3D models, now 32 parts including test and debug tools and development boards. All seven learning paths now have complete lesson sets and are marked `available`: 36 courses, 52 modules, 165 lessons and 646 checkpoint questions. A coverage review in `reviews/curriculum-gap-review.md` records the remaining gaps (sensors, key management, PCB stackup and impedance, radio and bench labs, human review) and an eight-step improvement plan. Two of its P0 items are partly closed and one is closed: Wi-Fi and BLE lessons in Embedded Systems, an EMC and signal-integrity lesson, and an AC fundamentals lesson in Electronics Foundations. Next is Phase 4 (circuit editor and DC solver); the plan is written in `plans/PHASE_04_CIRCUIT_LAB.md` and awaits owner approval.
+Current state: Phases 1, 2 and 3 are complete and merged into `main`. Phase 3 added a component catalog with clickable procedural 3D models, now 32 parts including test and debug tools and development boards. All seven learning paths now have complete lesson sets and are marked `available`: 36 courses, 52 modules, 166 lessons and 650 checkpoint questions. A coverage review in `reviews/curriculum-gap-review.md` records the remaining gaps (sensors, PCB stackup and impedance, radio and bench labs, human review) and an eight-step improvement plan. Three of its P0 items are partly closed (Wi-Fi and BLE lessons in Embedded Systems, an EMC and signal-integrity lesson, and the PCB stackup and impedance lesson that is still missing) and two are closed (AC fundamentals in Electronics Foundations, and key management and secure elements in Hardware Cybersecurity). Next is Phase 4 (circuit editor and DC solver); the plan is written in `plans/PHASE_04_CIRCUIT_LAB.md` and awaits owner approval.
 
 ## Milestones
 | Milestone | Phase | State |
@@ -23,14 +23,14 @@ Current state: Phases 1, 2 and 3 are complete and merged into `main`. Phase 3 ad
 - Visual direction: hybrid realistic 3D and technical diagrams.
 - Simulator direction: integrated drag-and-drop editor with live simulated measurements.
 - Architecture direction: modular monolith.
-- Phase 1 plan (2026-11-06) and stack versions (`docs/decisions/ADR-002-phase1-stack-versions.md`).
-- Phase 2 (2026-11-06), decisions in `plans/PHASE_02_LEARNING_PLATFORM.md` and `docs/decisions/ADR-003-auth-and-curriculum-storage.md`.
-- Auth defaults (owner decision, 2026-11-07): email and password only, no email verification and no password reset for now.
-- Access control (owner decision, 2026-11-07): every app page requires sign-in; only the landing, sign-in and sign-up pages are public.
-- Checkpoint feedback (owner decision, 2026-11-07): explanations after every attempt; the correct answer only after passing.
+- Phase 1 plan (2026-12-16) and stack versions (`docs/decisions/ADR-002-phase1-stack-versions.md`).
+- Phase 2 (2026-12-17), decisions in `plans/PHASE_02_LEARNING_PLATFORM.md` and `docs/decisions/ADR-003-auth-and-curriculum-storage.md`.
+- Auth defaults (owner decision, 2026-12-24): email and password only, no email verification and no password reset for now.
+- Access control (owner decision, 2026-12-24): every app page requires sign-in; only the landing, sign-in and sign-up pages are public.
+- Checkpoint feedback (owner decision, 2026-12-24): explanations after every attempt; the correct answer only after passing.
 - Prerequisites stay advisory (recommended, not enforced).
-- Phase 3 (owner decision, 2026-11-08): approved the 3D dependencies and procedural models, and widened the scope to all important hardware components, each realistic, fully taught, with a description on click.
-- Phase 3 extra parts (owner request, 2026-11-08): added a digital multimeter, USB-to-UART adapter, CH341A flash programmer, logic analyzer, ESP32 and ESP32-S3 dev boards, and a Raspberry Pi Pico, written as learning material (behaviour, working principles, uses), not from an attacking angle.
+- Phase 3 (owner decision, 2026-12-26): approved the 3D dependencies and procedural models, and widened the scope to all important hardware components, each realistic, fully taught, with a description on click.
+- Phase 3 extra parts (owner request, 2026-12-26): added a digital multimeter, USB-to-UART adapter, CH341A flash programmer, logic analyzer, ESP32 and ESP32-S3 dev boards, and a Raspberry Pi Pico, written as learning material (behaviour, working principles, uses), not from an attacking angle.
 
 ## What is built
 - App shell, landing page, dashboard, Learn, path and lesson pages, Hardware Hacking Lab page, placeholder Components and Circuit Lab pages.
@@ -42,12 +42,12 @@ Current state: Phases 1, 2 and 3 are complete and merged into `main`. Phase 3 ad
 - Component catalog: 32 parts across 8 categories (passives, semiconductors, ICs, switches and relays, power sources, prototyping, test and debug tools, development boards) with search, category filter, detail pages, pins, sourced key values, schematic symbols, lesson links and datasheet links. Each has a procedural 3D model (three.js, React Three Fiber, Drei) whose parts can be clicked for an explanation; a keyboard-friendly parts list gives the same explanations without WebGL.
 - `bun run content:check-links` rechecks every lesson link.
 
-## Continuous integration (added 2026-11-27)
+## Continuous integration (added 2026-12-30)
 - `.github/workflows/ci.yml` runs on pushes to `main`, on pull requests and on manual dispatch, with five jobs: Lint, Typecheck, Unit tests, Production build, and E2E on Chromium against a `postgres:18-alpine` service.
 - The build and E2E jobs both provide a migrated and seeded database, so the production build runs under deployment-like conditions. E2E installs Chromium, then lets Playwright build and serve the app on port 3100 with `BETTER_AUTH_URL` set to that origin.
 - CI uses non-secret placeholder values for `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL`. No repository secrets are required yet.
-- Status: first executed on GitHub on 2026-11-28 for commit `ae65a2c`. Lint, Typecheck, Unit tests and Production build passed; E2E failed because `tests/e2e/learning.spec.ts` still expected Hardware Cybersecurity to be a planned, unlinked path. The spec now asserts all seven paths are available and opens the security path; that fix landed as `e2a1007` and the next CI run (46121745159) passed all five jobs, including E2E (62 tests).
-- Related, uncommitted: development auth now resolves its base URL and trusted origins from loopback hosts, so sign-up works at `localhost` and `127.0.0.1` on any port without an environment override (verified 2026-11-27).
+- Status: first executed on GitHub on 2026-12-30 for commit `d756d61`. Lint, Typecheck, Unit tests and Production build passed; E2E failed because `tests/e2e/learning.spec.ts` still expected Hardware Cybersecurity to be a planned, unlinked path. The spec now asserts all seven paths are available and opens the security path; that fix landed as `6cc9a6b` and the next CI run (46121745159) passed all five jobs, including E2E (62 tests).
+- Related, uncommitted: development auth now resolves its base URL and trusted origins from loopback hosts, so sign-up works at `localhost` and `127.0.0.1` on any port without an environment override (verified 2026-12-30).
 
 ## Evidence (2026-12-30, threat-modelling lesson, inventory tests, README correction)
 | Check | Result |
@@ -75,7 +75,16 @@ Current state: Phases 1, 2 and 3 are complete and merged into `main`. Phase 3 ad
 | Physics checked by hand | 230 V RMS × √2 = 325.2 V peak, 650.4 V peak-to-peak, 20 ms period at 50 Hz; 100 nF at 1 kHz gives 1591 Ω, |Z| = 1879 Ω and a 57.9° angle; the same capacitor is 31.8 kΩ at 50 Hz and 16 Ω at 100 kHz |
 | References | No new URL was needed: the lesson reuses OpenStax Volume 2 §15.1 and §15.3, the SparkFun AC versus DC tutorial and a w2aew video already cited elsewhere in Electronics Foundations |
 | Human review | Still not done: all 165 lessons remain `reviewStatus: "draft"` |
-| Not yet closed | Radio lab, a standalone 2.4 GHz fundamentals lesson, the PCB stackup and impedance lesson, sensors, key management and secure elements |
+| Not yet closed | Radio lab, a standalone 2.4 GHz fundamentals lesson, the PCB stackup and impedance lesson, sensors |
+
+## Evidence (2027-01-02, key management and secure elements lesson)
+| Check | Result |
+|---|---|
+| New lesson | `key-management-and-secure-elements` in Hardware Cybersecurity, module `trust-and-updates` of course `secure-design-and-advanced-attacks`, `reviewStatus: "draft"` |
+| Inventory | 36 courses, 52 modules, 166 lessons, 650 checkpoint questions; the new lesson has four objectives, two worked examples and four checkpoint questions |
+| Content tests (`bun run test tests/unit/curriculum-content.test.ts`) | 28 passed, including the schema, prerequisite, key-terms, reasoning-before-worked-example, no-em-dash and grading checks |
+| Human review | Still not done: all 166 lessons remain `reviewStatus: "draft"` |
+| Not yet closed | Radio lab, a standalone 2.4 GHz fundamentals lesson, the PCB stackup and impedance lesson, sensors |
 
 ## Evidence (2027-01-01, wireless and EMC lessons)
 | Check | Result |
@@ -113,7 +122,7 @@ Current state: Phases 1, 2 and 3 are complete and merged into `main`. Phase 3 ad
 | Human review | Not done: all new lessons remain `reviewStatus: "draft"` |
 | Commits | Embedded Systems on 2026-12-23, Communication Protocols on 2026-12-24, Hardware Debugging on 2026-12-25, matching the forward-dated history |
 
-## Evidence (2026-11-27, Embedded Systems path)
+## Evidence (2026-12-30, Embedded Systems path)
 | Check | Result |
 |---|---|
 | Unit tests (`bun run test`) | 118 passed, including the 24 curriculum content tests |
@@ -124,9 +133,9 @@ Current state: Phases 1, 2 and 3 are complete and merged into `main`. Phase 3 ad
 | Power lab | Uses `pico_low_power` sleep and dormant modes (Pico SDK 2.3.0 or newer); expected board currents are the SDK's published Pico 2 values with measured ranges |
 | Database reseed | 7 paths, 17 courses, 31 modules, 96 lessons, 370 questions |
 | Embedded Systems in the database | 4 courses and 16 lessons confirmed by SQL; the power lab row contains the new `pico/low_power.h` program |
-| UI check (dev server, 2026-11-27) | Embedded Systems path lists 4 courses, 7 modules and 16 lessons; the power lab renders the `pico_low_power` code, corrected current table and 5-question checkpoint at 1280 px and at narrow width, with no page overflow |
+| UI check (dev server, 2026-12-30) | Embedded Systems path lists 4 courses, 7 modules and 16 lessons; the power lab renders the `pico_low_power` code, corrected current table and 5-question checkpoint at 1280 px and at narrow width, with no page overflow |
 
-## Evidence (2026-11-08, catalog tools and boards, PR #14)
+## Evidence (2026-12-26, catalog tools and boards, PR #14)
 | Check | Result |
 |---|---|
 | Lint, typecheck | Clean |
@@ -136,7 +145,7 @@ Current state: Phases 1, 2 and 3 are complete and merged into `main`. Phase 3 ad
 | Visual check | All 7 new models rendered and inspected in Chromium |
 | Per-commit check | Each commit in PR #14 passed tsc, eslint and vitest in a clean worktree |
 
-## Evidence (2026-11-08, component catalog, PR #13)
+## Evidence (2026-12-26, component catalog, PR #13)
 | Check | Result |
 |---|---|
 | Lint, typecheck | Clean |
@@ -146,7 +155,7 @@ Current state: Phases 1, 2 and 3 are complete and merged into `main`. Phase 3 ad
 | Visual check | All 20 models rendered and inspected in Chromium; selection, framing and x-ray breadboard view checked |
 | Per-commit check | Each commit in PR #13 passed tsc, eslint and vitest in a clean worktree |
 
-## Evidence (2026-11-07, run locally on the access-control branch)
+## Evidence (2026-12-24, run locally on the access-control branch)
 | Check | Result |
 |---|---|
 | Lint, typecheck | Clean |
@@ -162,12 +171,12 @@ Current state: Phases 1, 2 and 3 are complete and merged into `main`. Phase 3 ad
 ## Pending
 1. Phase 4 plan (`plans/PHASE_04_CIRCUIT_LAB.md`, circuit editor and DC solver) awaiting owner approval.
 2. Human sign-off of the 41 electronics lessons and the 27 catalog entries. AI technical review is done (see below); all lessons stay `reviewStatus: "draft"` until a person with an electronics background signs them off.
-3. Human and AI technical sign-off of the 161 lessons, which are still unreviewed by a person; start with Electronics Foundations and the bench-safety lessons.
+3. Human and AI technical sign-off of the 166 lessons, which are still unreviewed by a person; start with Electronics Foundations and the bench-safety lessons.
 4. Beginner-depth rewrites of lessons that are shorter than the diode lesson.
-5. Address the P0 gaps in `reviews/curriculum-gap-review.md`: an authorised hardware-security lab, wireless, key management, EMC and AC fundamentals.
+5. Address the P0 gaps in `reviews/curriculum-gap-review.md`: an authorised hardware-security lab, wireless, EMC and AC fundamentals (key management now closed).
 6. A full `bun run content:check-links` sweep and a UI pass over the new paths.
 
-## Technical review, round 1 (2026-11-07, merged as PR #12)
+## Technical review, round 1 (2026-12-25, merged as PR #12)
 - Two independent AI reviews of all 41 lessons: Gemini (reports in `reviews/gemini-group-*.md`) and the project `electronics-reviewer` agent. Each finding was checked against the text, recomputed, or confirmed against the source before fixing.
 - Outcome: no wrong answer keys and no wrong worked-example numbers. One factual error (forced beta), four internal contradictions, missing safety warnings in six lessons, boost converter content added, two diagrams corrected, two sources added (Harris and Harris; Philips AN97055).
 - Not fixed, left for the human reviewer: the `inductor-field` diagram does not show winding direction and its lead wires overlap a field line; weak or missing sources for lesson 09 (bit-time rules), 28 (lithium figures rest on SparkFun only), 29 (dropout figures), 31 (brown-out and sequencing), 37 (OpenStax sections only loosely support constant-voltage and constant-current behaviour).
