@@ -12,9 +12,9 @@ The authored curriculum has seven paths. All of them are `available`; every less
 | Communication Protocols | 4 | 16 | Serial links, UART, SPI, I2C, JTAG, SWD, USB and CAN |
 | Hardware Debugging and Instrumentation | 4 | 16 | Safe bench setup, oscilloscopes, logic analysers, debug probes and a fault-finding method |
 | PCB Design and Hardware Reverse Engineering | 4 | 16 | Board anatomy, part identification, net tracing, KiCad capture, routing and ordering |
-| Hardware Cybersecurity | 4 | 17 | Threat modelling, firmware extraction and analysis, debug interfaces, bootloaders, secure boot, signed updates, side channels and fault injection |
+| Hardware Cybersecurity | 4 | 18 | Threat modelling, firmware extraction and analysis, debug interfaces, bootloaders, secure boot, signed updates, side channels, fault injection and key management |
 
-Totals: 36 courses, 52 modules, 165 lessons and 646 checkpoint questions. The component catalog holds 32 entries across 8 categories.
+Totals: 36 courses, 52 modules, 166 lessons and 650 checkpoint questions. The component catalog holds 32 entries across 8 categories.
 
 ## Suggested progression
 
@@ -69,4 +69,4 @@ Do not represent opening a lesson as mastery. Record evidence per learning objec
 
 ## Curriculum review
 
-The coverage review in `reviews/curriculum-gap-review.md` records what the seven paths cover, what is missing (sensors, key management, PCB stackup and impedance, lab work), and a prioritised improvement plan. Read it before adding lessons so that new content closes a named gap instead of widening the catalogue.
+The coverage review in `reviews/curriculum-gap-review.md` records what the seven paths cover, what is missing (sensors, PCB stackup and impedance, lab work), and a prioritised improvement plan. Read it before adding lessons so that new content closes a named gap instead of widening the catalogue.
