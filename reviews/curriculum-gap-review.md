@@ -2,13 +2,13 @@
 
 Review date: 2026-12-30 (repo history is forward-dated; see `plans/STATUS.md`).
 
-Scope: seven learning paths, 33 courses, 49 modules, 161 lessons, 630 checkpoint questions and 32 catalog entries. This review covers syllabus coverage, electronics accuracy, hardware-security coverage and the learner experience. It is a desk review: no lesson has been signed off by a human reviewer, and no physical lab has been run against the written instructions.
+Scope: seven learning paths, 36 courses, 52 modules, 166 lessons, 650 checkpoint questions and 32 catalog entries. This review covers syllabus coverage, electronics accuracy, hardware-security coverage and the learner experience. It is a desk review: no lesson has been signed off by a human reviewer, and no physical lab has been run against the written instructions.
 
 ## Verdict
 
 The breadth is now credible for a first release. A learner can start from Ohm's law, write bare-metal C for an RP2350, bring up SPI and I2C, debug with a scope and a logic analyser, read a board, design a simple PCB, and finish with a structured hardware-security path. The sequencing is sensible and the later paths reuse shared references instead of inventing sources.
 
-The weakness is no longer "not enough paths". It is depth in the places that separate a reading course from a hardware course: radio, sensors, EMC, key management, hands-on labs and human review. Three of those are P0 below because they affect whether the academy's claims are honest.
+The weakness is no longer "not enough paths". It is depth in the places that separate a reading course from a hardware course: radio, sensors, EMC, hands-on labs and human review. Three of those are P0 below because they affect whether the academy's claims are honest.
 
 ## Coverage matrix
 
@@ -20,16 +20,16 @@ The weakness is no longer "not enough paths". It is depth in the places that sep
 | Communication Protocols | 16 | UART framing, SPI modes, I2C addressing, JTAG TAP, SWD, USB, CAN | No RS-485/Modbus, 1-Wire, I2S, CAN FD/LIN or Ethernet overview; no bus termination practice | Good for board-level buses |
 | Hardware Debugging | 16 | Scope and logic-analyser workflow, probe grounding, OpenOCD/GDB, fault method | No power-integrity/ripple measurement, thermal debugging, SCPI automation or boundary scan | Good method, narrow instrument set |
 | PCB Design and Reverse Engineering | 16 | Board reading, markings, continuity tracing, KiCad flow, routing, ordering | No stackup/impedance, differential pairs, DFM/DFA, BOM sourcing, test fixtures or certification | Good beginner flow, not production design |
-| Hardware Cybersecurity | 17 | Threat modelling, legal scope, flash/debug extraction, secure boot, signed updates, side channels | No lab environment, no key provisioning/secure element, no fuzzing/emulation, no tamper or countermeasure lessons | Strong concepts, thin practice |
+| Hardware Cybersecurity | 18 | Threat modelling, legal scope, flash/debug extraction, secure boot, signed updates, side channels, key management and secure elements | No lab environment, no fuzzing/emulation, no tamper or countermeasure lessons | Strong concepts, thin practice |
 
 ## What is missing, by priority
 
 ### P0: credibility and honesty
 
-1. **Human technical review.** All lessons are `reviewStatus: "draft"` (161 when this review was written, 164 after the wireless and EMC lessons below). The UI labels them, which is honest, but a curriculum with no reviewed lesson cannot be presented as a finished academy. Review the 41 electronics lessons first, then the safety-critical bench lessons, then the security path.
+1. **Human technical review.** All lessons are `reviewStatus: "draft"` (161 when this review was written, 166 after the wireless, EMC, AC and key-management lessons below). The UI labels them, which is honest, but a curriculum with no reviewed lesson cannot be presented as a finished academy. Review the 41 electronics lessons first, then the safety-critical bench lessons, then the security path.
 2. **No hardware-security lab.** The path teaches extraction and debug attacks but has no authorised practice environment, no target board definition, no evidence rubric and no authorisation checklist a learner must complete first. The Hardware Hacking Lab page is a preview. Either build a guided lab track (a known-vulnerable development board, a written scope, a reporting template) or state plainly that the path is conceptual and bench work is the learner's own responsibility.
 3. **Wireless is absent.** The learner kit now includes a Pico 2 W, which has Wi-Fi and Bluetooth, and the security path discusses connected devices without covering the radio attack surface. Add a wireless course: 2.4 GHz basics, Wi-Fi provisioning, BLE pairing and GATT, replay and downgrade risks, antenna and range realities, and radio regulations. **Partly closed 2027-01-01:** two lessons, `wi-fi-for-embedded-devices` and `bluetooth-low-energy-for-embedded-devices`, now cover association and provisioning, channels and antenna keep-out, power cost, GATT, pairing versus encryption, replay and downgrade, and the FCC Part 15 Subpart C rules. Still missing: a hands-on radio lab on the learner's own network, and a lesson on 2.4 GHz fundamentals separate from the two protocols.
-4. **Key management and secure elements.** The security path says "store the key securely" but never teaches provisioning, key hierarchy, secure elements (for example ATECC608 or a TPM), TrustZone-M, MPU isolation or key rotation and revocation. This is the difference between a checklist and a design.
+4. **Key management and secure elements.** The security path says "store the key securely" but never teaches provisioning, key hierarchy, secure elements (for example ATECC608 or a TPM), TrustZone-M, MPU isolation or key rotation and revocation. This is the difference between a checklist and a design. **Closed 2027-01-02:** `key-management-and-secure-elements` in Hardware Cybersecurity covers all of it: why one master key is not enough, a three-level key hierarchy with lifetimes and storage, provisioning routes and the factory trust problem, software versus secure element versus TrustZone-M and MPU, and rotation, revocation and end of life. It teaches the design decisions and the threat each one answers. It does not replace a lab on real silicon, so the lesson stays a draft like the rest.
 5. **EMC, EMI and signal integrity.** Not taught in any path. Add conducted and radiated emissions, decoupling and return paths, ground loops, ferrites, cable shielding, slew rate and termination, plus a bench demonstration with a near-field probe. **Partly closed 2027-01-01:** `emc-emi-and-signal-integrity` in Electronics Foundations covers the four coupling paths, return current and loop area, wavelength calculations, decoupling, edge slowing, cable shielding and a near-field probe scan. **Partly closed 2027-01-02:** `ac-fundamentals-sinusoids-rms-phase-and-impedance` covers sinusoids, peak versus RMS, phase, capacitive and inductive reactance, impedance magnitude and angle, and why mains work stays out of scope. Still missing: the PCB stackup and controlled-impedance lesson.
 6. **AC fundamentals.** RMS appears only inside a heating example. Add a lesson on sinusoids, RMS versus peak, phase, reactance and impedance, and why mains work is out of scope for this low-voltage academy. **Closed 2027-01-02:** `ac-fundamentals-sinusoids-rms-phase-and-impedance` in Electronics Foundations does all of this, with two worked examples (a 230 V 50 Hz mains waveform, and a series RC impedance) and two textbook references. A physical AC lab is not part of it, so the lesson stays a draft like the rest.
 
@@ -67,7 +67,7 @@ The weakness is no longer "not enough paths". It is depth in the places that sep
 | 1 | Human review of the 41 Electronics Foundations lessons, starting with bench safety | Reviewer notes per lesson; errors fixed; `reviewStatus` set to `reviewed` only for signed-off lessons |
 | 2 | Define and build the authorised hardware-security lab | Scope template, target board, three guided exercises, evidence rubric, disclosure template |
 | 3 | Add the wireless course (Wi-Fi and BLE) | Four lessons, one worked example each, primary sources, a lab that stays on the learner's own network. **Two lessons added 2027-01-01; a radio lab is still needed** |
-| 4 | Add key management and secure elements | Provisioning, key hierarchy, secure element, TrustZone-M/MPU, rotation and revocation |
+| 4 | Add key management and secure elements | Provisioning, key hierarchy, secure element, TrustZone-M/MPU, rotation and revocation. **Lesson added 2027-01-02** |
 | 5 | Add EMC/signal integrity and AC fundamentals | Two electronics lessons plus one PCB stackup/impedance lesson, with bench demonstrations. **EMC and AC lessons added 2027-01-01 and 2027-01-02; the stackup and impedance lesson is still needed** |
 | 6 | Fill the protocol and PCB gaps | RS-485/Modbus, 1-Wire, CAN FD/LIN, DFM/BOM/certification overview |
 | 7 | Build the capstone | One end-to-end project with a bill of materials, schematic, firmware, test plan and threat model |
@@ -87,9 +87,13 @@ On 2027-01-02 a fourth lesson closed the AC half of P0 item 5:
 
 - `content/electronics-foundations/43-ac-fundamentals-sinusoids-rms-phase-and-impedance.ts` (Electronics Foundations, new course AC Circuit Fundamentals): a sine wave from amplitude, frequency and phase, period from frequency, RMS as the heating equivalent, capacitive and inductive reactance, impedance magnitude and phase angle, and a safety boundary that keeps mains work out of the academy. It reuses the existing OpenStax AC references, the SparkFun AC versus DC tutorial and the w2aew RMS video, so no new link was needed.
 
-Counts are now 36 courses, 52 modules, 165 lessons and 646 checkpoint questions.
+On 2027-01-02 a fifth lesson closed P0 item 4:
 
-Not closed by these passes: the radio lab, the 2.4 GHz fundamentals lesson on its own, the PCB stackup and impedance lesson, sensors (P1), key management and secure elements (P0 item 4), and human review.
+- `content/hardware-cybersecurity/17-key-management-and-secure-elements.ts` (Hardware Cybersecurity, module `trust-and-updates` of course `secure-design-and-advanced-attacks`): the lifecycle of a key from provisioning to retirement, a three-level key hierarchy with lifetimes and storage locations, a fleet key-count worked example, the factory provisioning trust problem, software versus secure-element versus TrustZone-M and MPU storage, and rotation, revocation and end-of-life planning. It reuses three references already cited in the security path, so no new link was needed, and has four checkpoint questions.
+
+Counts are now 36 courses, 52 modules, 166 lessons and 650 checkpoint questions.
+
+Not closed by these passes: the radio lab, the 2.4 GHz fundamentals lesson on its own, the PCB stackup and impedance lesson, sensors (P1) and human review.
 
 ## Documentation corrected in this pass
 
