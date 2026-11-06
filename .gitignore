@@ -1,0 +1,25 @@
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.vscode/
+.idea/
+.turbo/
+playwright-report/
+test-results/
+
+# next.js / typescript extras
+*.pem
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+.pnp
+.pnp.*
+/playwright/.cache/
