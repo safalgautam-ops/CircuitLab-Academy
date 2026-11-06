@@ -11,7 +11,8 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { NavLinks } from "./nav-links";
+import { Suspense } from "react";
+import { NavLinks, NavLinksFallback } from "./nav-links";
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
@@ -29,7 +30,9 @@ export function MobileNav() {
           <SheetDescription className="sr-only">Primary navigation</SheetDescription>
         </SheetHeader>
         <nav aria-label="Primary" className="p-3">
-          <NavLinks onNavigate={() => setOpen(false)} />
+          <Suspense fallback={<NavLinksFallback />}>
+            <NavLinks onNavigate={() => setOpen(false)} />
+          </Suspense>
         </nav>
       </SheetContent>
     </Sheet>

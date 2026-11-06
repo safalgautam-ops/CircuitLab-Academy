@@ -1,0 +1,86 @@
+import { describe, expect, it } from "vitest";
+import { curriculum } from "../../content/curriculum";
+import { curriculumSchema, type CurriculumContent } from "@/domain/learning/content-schema";
+import { allLessons, findCurriculumProblems } from "@/domain/learning/curriculum-validation";
+import { gradeQuestion } from "@/domain/learning/grading";
+
+describe("authored curriculum", () => {
+  it("matches the content schema", () => {
+    const result = curriculumSchema.safeParse(curriculum);
+    expect(result.error?.issues ?? []).toEqual([]);
+  });
+
+  it("has no cross-reference problems", () => {
+    expect(findCurriculumProblems(curriculum)).toEqual([]);
+  });
+
+  it("includes the six planned learning paths", () => {
+    expect(curriculum.paths).toHaveLength(6);
+  });
+
+  it("gives every lesson a checkpoint whose keyed answers grade as correct", () => {
+    for (const lesson of allLessons(curriculum)) {
+      expect(lesson.assessment, lesson.slug).toBeDefined();
+      for (const q of lesson.assessment?.questions ?? []) {
+        const key =
+          q.type === "single-choice" ? q.correctOptionId : q.type === "multiple-choice" ? q.correctOptionIds : q.answer;
+        expect(gradeQuestion(q, key).correct, `${lesson.slug}/${q.id}`).toBe(true);
+      }
+    }
+  });
+});
+
+describe("findCurriculumProblems", () => {
+  const lesson = (slug: string, prerequisites: string[]) => ({
+    slug,
+    title: slug,
+    summary: "s",
+    estimatedMinutes: 5,
+    reviewStatus: "draft" as const,
+    objectives: ["o"],
+    prerequisites,
+    blocks: [{ type: "paragraph" as const, text: "t" }],
+    resources: [],
+  });
+  const build = (lessons: ReturnType<typeof lesson>[]): CurriculumContent => ({
+    schemaVersion: 1,
+    paths: [
+      {
+        slug: "p",
+        title: "P",
+        summary: "s",
+        status: "available",
+        courses: [{ slug: "c", title: "C", summary: "s", modules: [{ slug: "m", title: "M", lessons }] }],
+      },
+    ],
+  });
+
+  it("detects duplicate lesson slugs", () => {
+    expect(findCurriculumProblems(build([lesson("a", []), lesson("a", [])]))).toContain(
+      'duplicate lesson slug "a"',
+    );
+  });
+
+  it("detects self references and unknown prerequisites", () => {
+    const problems = findCurriculumProblems(build([lesson("d", ["d", "zzz"])]));
+    expect(problems).toContain('lesson "d" lists itself as a prerequisite');
+    expect(problems).toContain('lesson "d" has unknown prerequisite "zzz"');
+  });
+
+  it("detects prerequisite cycles", () => {
+    const problems = findCurriculumProblems(
+      build([lesson("a", ["b"]), lesson("b", ["c"]), lesson("c", ["a"])]),
+    );
+    expect(problems).toEqual(["prerequisite cycle: a → b → c → a"]);
+  });
+
+  it("accepts a valid prerequisite chain", () => {
+    expect(findCurriculumProblems(build([lesson("a", []), lesson("b", ["a"]), lesson("c", ["a", "b"])]))).toEqual([]);
+  });
+
+  it("flags an available path without courses", () => {
+    const c = build([lesson("a", [])]);
+    c.paths[0]!.courses = [];
+    expect(findCurriculumProblems(c)).toContain('path "p" is available but has no courses');
+  });
+});

@@ -13,13 +13,11 @@ const icons: Record<NavItem["href"], LucideIcon> = {
   "/circuit-lab": CircuitBoard,
 };
 
-export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
-  const pathname = usePathname();
-
+function NavList({ activeHref, onNavigate }: { activeHref: string | null; onNavigate?: () => void }) {
   return (
     <ul className="flex flex-col gap-1">
       {primaryNav.map((item) => {
-        const active = isNavItemActive(pathname, item.href);
+        const active = item.href === activeHref;
         const Icon = icons[item.href];
         return (
           <li key={item.href}>
@@ -43,4 +41,15 @@ export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
       })}
     </ul>
   );
+}
+
+export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
+  const pathname = usePathname();
+  const active = primaryNav.find((item) => isNavItemActive(pathname, item.href))?.href ?? null;
+  return <NavList activeHref={active} onNavigate={onNavigate} />;
+}
+
+/** Shown while the pathname is unknown during prerendering of dynamic routes. */
+export function NavLinksFallback() {
+  return <NavList activeHref={null} />;
 }
