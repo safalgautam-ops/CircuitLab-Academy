@@ -25,9 +25,10 @@ const cycle = [
 const paths = [
   { title: "Electronics Foundations", status: "Available now" },
   { title: "Embedded C Programming", status: "Planned" },
-  { title: "Communication Protocols", status: "Planned" },
   { title: "Embedded Systems", status: "Planned" },
-  { title: "Hardware Reverse Engineering", status: "Planned" },
+  { title: "Communication Protocols", status: "Planned" },
+  { title: "Hardware Debugging and Instrumentation", status: "Planned" },
+  { title: "PCB Design and Hardware Reverse Engineering", status: "Planned" },
   { title: "Hardware Cybersecurity", status: "Planned" },
 ] as const;
 
@@ -122,7 +123,7 @@ export default function LandingPage() {
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
                 <p className="eyebrow">Curriculum</p>
-                <h2 id="paths-heading" className="mt-2 text-3xl font-semibold tracking-tight">Six learning paths</h2>
+                <h2 id="paths-heading" className="mt-2 text-3xl font-semibold tracking-tight">Seven learning paths</h2>
                 <p className="mt-2 max-w-xl text-muted-foreground">
                   Start with the foundations; later paths build on them toward microcontrollers, protocols and security.
                 </p>

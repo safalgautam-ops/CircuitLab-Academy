@@ -1,5 +1,5 @@
 export type NavItem = {
-  href: "/dashboard" | "/learn" | "/components" | "/circuit-lab";
+  href: "/dashboard" | "/learn" | "/components" | "/circuit-lab" | "/hardware-lab";
   label: string;
   description: string;
 };
@@ -25,6 +25,10 @@ export const navGroups: readonly NavGroup[] = [
       { href: "/components", label: "Components", description: "Component catalog and datasheets" },
       { href: "/circuit-lab", label: "Circuit Lab", description: "Build and simulate DC circuits" },
     ],
+  },
+  {
+    label: "Practice",
+    items: [{ href: "/hardware-lab", label: "Hardware Hacking Lab", description: "Practical embedded and hardware security labs" }],
   },
 ];
 

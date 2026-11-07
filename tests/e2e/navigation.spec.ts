@@ -5,6 +5,7 @@ const appRoutes = [
   { path: "/learn", heading: "Learn", label: "Learn" },
   { path: "/components", heading: "Components", label: "Components" },
   { path: "/circuit-lab", heading: "Circuit Lab", label: "Circuit Lab" },
+  { path: "/hardware-lab", heading: "Hardware Hacking Lab", label: "Hardware Hacking Lab" },
 ] as const;
 
 const isMobile = (page: Page) => (page.viewportSize()?.width ?? 1280) < 768;
@@ -65,6 +66,6 @@ test("unsupported sections are not shown as dead navigation", async ({ page }) =
   await page.goto("/dashboard");
   const nav = await openNav(page);
   for (const future of ["Hardware", "Protocols", "Security Lab", "Notebook"]) {
-    await expect(nav.getByRole("link", { name: future })).toHaveCount(0);
+    await expect(nav.getByRole("link", { name: future, exact: true })).toHaveCount(0);
   }
 });

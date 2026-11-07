@@ -151,3 +151,56 @@ export function Mosfet({ x, cy, kind, gateFrom }: { x: number; cy: number; kind:
     </g>
   );
 }
+
+/** Inductor drawn as four humps between (x1, y) and (x2, y). */
+export function InductorH({ x1, x2, y }: { x1: number; x2: number; y: number }) {
+  const lead = 8;
+  const w = (x2 - x1 - 2 * lead) / 4;
+  let d = `M${x1},${y} H${x1 + lead}`;
+  for (let i = 0; i < 4; i++) d += ` a${w / 2},${w / 2} 0 0 1 ${w},0`;
+  return <path d={`${d} H${x2}`} />;
+}
+
+/** Capacitor: two plates across a vertical wire from y1 to y2 at x. */
+export function CapacitorV({ x, y1, y2 }: { x: number; y1: number; y2: number }) {
+  const mid = (y1 + y2) / 2;
+  return (
+    <g>
+      <path d={`M${x},${y1} V${mid - 5} M${x},${mid + 5} V${y2}`} />
+      <path d={`M${x - 14},${mid - 5} H${x + 14} M${x - 14},${mid + 5} H${x + 14}`} strokeWidth={2.5} />
+    </g>
+  );
+}
+
+/** Open single-pole switch between (x1, y) and (x2, y). */
+export function SwitchH({ x1, x2, y }: { x1: number; x2: number; y: number }) {
+  return (
+    <g>
+      <path d={`M${x1},${y} H${x1 + 10} M${x2 - 10},${y} H${x2}`} />
+      <path d={`M${x1 + 10},${y} L${x2 - 12},${y - 14}`} />
+      <circle cx={x1 + 10} cy={y} r={2.5} className="fill-current stroke-none" />
+      <circle cx={x2 - 10} cy={y} r={2.5} className="fill-background" />
+    </g>
+  );
+}
+
+/** Op-amp triangle with its inverting (−) input on top. Returns key points. */
+export function OpAmp({ x, y }: { x: number; y: number }) {
+  return (
+    <g>
+      <path d={`M${x},${y - 34} L${x + 60},${y} L${x},${y + 34} Z`} className="fill-card" />
+      <Text x={x + 7} y={y - 12} small>−</Text>
+      <Text x={x + 7} y={y + 20} small>+</Text>
+    </g>
+  );
+}
+
+/** A meter: a circle with a letter such as V or A. */
+export function Meter({ x, y, letter }: { x: number; y: number; letter: string }) {
+  return (
+    <g>
+      <circle cx={x} cy={y} r={14} className="fill-card" />
+      <Text x={x} y={y + 4} anchor="middle">{letter}</Text>
+    </g>
+  );
+}

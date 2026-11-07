@@ -39,6 +39,15 @@ export const diagramIds = [
   "mosfet-channel",
   "logic-levels",
   "logic-gate-symbols",
+  "multimeter-connections",
+  "breadboard-layout",
+  "inductor-field",
+  "rl-current-curve",
+  "rlc-resonance",
+  "buck-converter",
+  "op-amp-inverting",
+  "rc-lowpass-response",
+  "adc-quantization",
 ] as const;
 export const widgetIds = ["ohms-law-calculator"] as const;
 
