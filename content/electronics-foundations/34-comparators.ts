@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, topicVideos } from "./shared";
 
 export const comparators: LessonContent = {
   slug: "comparators",
@@ -67,7 +67,7 @@ export const comparators: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.malvino, refs.sedraSmith],
+  resources: [refs.malvino, refs.sedraSmith, topicVideos.yt_UANX0KbMZfg, topicVideos.yt__ac_Z4hhGk8],
   assessment: {
     title: "Checkpoint: comparators",
     passingPercent: 75,

@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, topicVideos, tutorials } from "./shared";
 
 export const bjtAsASwitch: LessonContent = {
   slug: "bjt-as-a-switch",
@@ -107,7 +107,7 @@ export const bjtAsASwitch: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.semiconductorDevices, refs.malvino, refs.sedraSmith],
+  resources: [refs.semiconductorDevices, refs.malvino, refs.sedraSmith, tutorials.sf_transistors, topicVideos.yt_7LGBXG7td3Q, topicVideos.yt_VJJuxQk5fTY],
   assessment: {
     title: "Checkpoint: BJT switch",
     passingPercent: 75,

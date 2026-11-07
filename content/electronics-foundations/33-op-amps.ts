@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, topicVideos } from "./shared";
 
 export const opAmps: LessonContent = {
   slug: "op-amps",
@@ -80,7 +80,7 @@ export const opAmps: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.malvino, refs.sedraSmith],
+  resources: [refs.malvino, refs.sedraSmith, topicVideos.yt_7FYHt5XviKc],
   assessment: {
     title: "Checkpoint: op-amps",
     passingPercent: 75,

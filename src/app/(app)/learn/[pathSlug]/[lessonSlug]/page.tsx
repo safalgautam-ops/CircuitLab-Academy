@@ -126,7 +126,7 @@ async function LessonContent({ params }: { params: Promise<{ pathSlug: string; l
           <section aria-labelledby="videos" className="scroll-mt-24">
             <h2 id="videos" className="text-2xl font-semibold tracking-tight">Watch</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Videos from established electronics channels that show this skill being done. They open on YouTube.
+              Videos from established educators and electronics channels that explain or demonstrate this topic. They open on YouTube.
             </p>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {videos.map((v) => (

@@ -186,6 +186,19 @@ describe("bench skills videos", () => {
     }
   });
 
+  it("links at least one video in every lesson of the course", () => {
+    for (const lesson of allLessons(curriculum)) {
+      expect(lesson.resources.some((r) => r.kind === "video"), lesson.slug).toBe(true);
+    }
+  });
+
+  it("never lists the same resource twice in one lesson", () => {
+    for (const lesson of allLessons(curriculum)) {
+      const urls = lesson.resources.map((r) => r.url);
+      expect(new Set(urls).size, lesson.slug).toBe(urls.length);
+    }
+  });
+
   it("only accepts YouTube watch links as videos", async () => {
     const { resourceSchema } = await import("@/domain/learning/content-schema");
     const ok = resourceSchema.safeParse({ title: "t", publisher: "p", url: "https://www.youtube.com/watch?v=SLkPtmnglOI", kind: "video" });

@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, topicVideos, tutorials } from "./shared";
 
 export const diodesInPractice: LessonContent = {
   slug: "diodes-in-practice",
@@ -86,7 +86,7 @@ export const diodesInPractice: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.semiconductorDevices, refs.rlCircuits, refs.malvino, refs.sedraSmith],
+  resources: [refs.semiconductorDevices, refs.rlCircuits, refs.malvino, refs.sedraSmith, tutorials.sf_diodes, topicVideos.yt_c6I7Ycbv8B8],
   assessment: {
     title: "Checkpoint: diodes in practice",
     passingPercent: 75,

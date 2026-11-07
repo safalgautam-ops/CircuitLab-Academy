@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { refs } from "./shared";
+import { refs, topicVideos, tutorials } from "./shared";
 
 export const binaryAndHex: LessonContent = {
   slug: "binary-and-hex",
@@ -83,7 +83,7 @@ export const binaryAndHex: LessonContent = {
       text: "Firmware dumps, register maps, packet captures and debugger memory views are all shown in hex. Spotting patterns such as 0xFF padding in erased flash, ASCII text (0x41 is 'A'), or a value that looks like an address is a basic hardware-hacking skill. Multi-byte values add one more question, byte order: little-endian chips store the least significant byte first, so 0x12345678 appears in memory as 78 56 34 12.",
     },
   ],
-  resources: [refs.sedraSmith],
+  resources: [refs.sedraSmith, tutorials.sf_binary, topicVideos.yt_4EJay_6Bioo],
   assessment: {
     title: "Checkpoint: number systems",
     passingPercent: 75,

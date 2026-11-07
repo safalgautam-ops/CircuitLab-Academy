@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, topicVideos } from "./shared";
 
 export const inductors: LessonContent = {
   slug: "inductors",
@@ -83,7 +83,7 @@ export const inductors: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.selfInductance, refs.magneticEnergy, refs.malvino],
+  resources: [refs.selfInductance, refs.magneticEnergy, refs.malvino, topicVideos.yt_NgwXkUt3XxQ, topicVideos.yt_KSylo01n5FY],
   assessment: {
     title: "Checkpoint: inductors",
     passingPercent: 75,

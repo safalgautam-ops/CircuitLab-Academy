@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, topicVideos, tutorials } from "./shared";
 
 export const voltageCurrentResistance: LessonContent = {
   slug: "voltage-current-resistance",
@@ -189,7 +189,7 @@ export const voltageCurrentResistance: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.current, refs.conduction, refs.potential, refs.emf, refs.siBrochure, refs.nistSp811],
+  resources: [refs.current, refs.conduction, refs.potential, refs.emf, refs.siBrochure, refs.nistSp811, tutorials.sf_voltage_current_resistance_and_ohms_law, tutorials.sf_what_is_electricity, topicVideos.yt_zqGvUbvVQXg, topicVideos.yt_08YugQce9OA],
   assessment: {
     title: "Checkpoint: electrical quantities",
     passingPercent: 75,

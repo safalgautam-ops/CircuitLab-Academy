@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, topicVideos, tutorials } from "./shared";
 
 export const seriesAndParallelResistors: LessonContent = {
   slug: "series-and-parallel-resistors",
@@ -119,7 +119,7 @@ export const seriesAndParallelResistors: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.seriesParallel, refs.kirchhoff, refs.householdSafety],
+  resources: [refs.seriesParallel, refs.kirchhoff, refs.householdSafety, tutorials.sf_series_and_parallel_circuits, topicVideos.yt_7vHh1sfZ5KE, topicVideos.yt_SquBn_HwdzI],
   assessment: {
     title: "Checkpoint: series and parallel",
     passingPercent: 75,
