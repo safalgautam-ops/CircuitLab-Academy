@@ -19,6 +19,14 @@ export const booleanAlgebra: LessonContent = {
       text: "Boolean algebra is ordinary algebra with only two values. It lets you take the expression for a circuit, simplify it, and end up with fewer gates or a clearer condition in code. A handful of identities do most of the work.",
     },
     {
+      type: "key-terms",
+      terms: [
+        { term: "Boolean algebra", meaning: "A set of rules for simplifying expressions made of AND, OR and NOT, using only 0 and 1." },
+        { term: "A′ (A prime)", meaning: "Means NOT A, the opposite of A. Some books draw a bar over the letter instead." },
+        { term: "Active-low", meaning: "A signal that does its job when the wire is low (0 V), marked with a bar, a # or a trailing slash, such as RESET#." },
+      ],
+    },
+    {
       type: "table",
       caption: "Useful Boolean identities",
       headers: ["Name", "AND form", "OR form"],
@@ -40,6 +48,7 @@ export const booleanAlgebra: LessonContent = {
       type: "equation",
       expression: "(A · B)′ = A′ + B′     (A + B)′ = A′ · B′",
       description: "De Morgan's laws: break the bar and change the operator.",
+      inWords: "NOT (A AND B) is the same as (NOT A) OR (NOT B), and NOT (A OR B) is the same as (NOT A) AND (NOT B). To push a NOT inside the brackets, flip each input and swap AND for OR, or OR for AND.",
       variables: [
         { symbol: "A, B", meaning: "logic inputs", unit: "0 or 1" },
         { symbol: "′", meaning: "NOT", unit: "none" },

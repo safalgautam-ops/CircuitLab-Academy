@@ -19,6 +19,16 @@ export const voltageCurrentResistance: LessonContent = {
       type: "paragraph",
       text: "Every circuit you will build, from a torch to a microcontroller board, is described with four quantities: charge, current, voltage and resistance. Every formula in this course is built from them, so it is worth getting the definitions exactly right before moving on.",
     },
+    {
+      type: "key-terms",
+      terms: [
+        { term: "Charge", meaning: "A basic property of particles. Electrons carry negative charge and protons positive charge. Measured in coulombs (C)." },
+        { term: "Current", meaning: "How much charge flows past a point each second. Measured in amperes (A), often called amps." },
+        { term: "Voltage", meaning: "How much energy each bit of charge gains or loses between two points. Measured in volts (V)." },
+        { term: "Resistance", meaning: "How strongly something opposes current. Measured in ohms (Ω)." },
+        { term: "Circuit", meaning: "A complete loop that current can flow around, for example from a battery, through a lamp and back." },
+      ],
+    },
     { type: "heading", text: "Charge" },
     {
       type: "paragraph",
@@ -34,9 +44,17 @@ export const voltageCurrentResistance: LessonContent = {
       text: "Current is how fast charge flows past a point. Its unit is the ampere (A), and one ampere is one coulomb per second. A coulomb is about 6.24 × 10¹⁸ electrons, so 1 A means roughly six billion billion electrons passing every second. Smaller currents use prefixes: 1 mA is 0.001 A and 1 µA is 0.000 001 A.",
     },
     {
+      type: "key-terms",
+      terms: [
+        { term: "Δ (delta)", meaning: "A Greek letter that means “change in”. ΔQ is the amount of charge that went past and Δt is the time it took." },
+        { term: "Prefixes", meaning: "Short letters that scale a unit: k (kilo) means a thousand, m (milli) a thousandth and µ (micro) a millionth. So 20 mA is 0.020 A and 4.7 kΩ is 4700 Ω." },
+      ],
+    },
+    {
       type: "equation",
       expression: "I = ΔQ / Δt",
       description: "Average current is the charge passing a point divided by the time it takes. If the current changes over time, I = dQ/dt.",
+      inWords: "Current equals the charge that passes a point divided by the time it took. If 6 coulombs pass in 3 seconds, that is 2 coulombs every second, so the current is 2 amperes.",
       variables: [
         { symbol: "I", meaning: "current", unit: "ampere (A)" },
         { symbol: "ΔQ", meaning: "charge passing the point", unit: "coulomb (C)" },
@@ -52,6 +70,13 @@ export const voltageCurrentResistance: LessonContent = {
       diagram: "conductor-geometry",
       alt: "A cylindrical wire of length L and cross-sectional area A, with an arrow showing current I flowing along it.",
       caption: "A piece of wire with cross-sectional area A. The charge carriers drift along it at an average speed v_d.",
+    },
+    {
+      type: "key-terms",
+      terms: [
+        { term: "Drift velocity (v_d)", meaning: "The slow average speed at which free electrons move along a wire when a voltage is applied, even though each one also jiggles around randomly." },
+        { term: "Carrier density (n)", meaning: "How many free charges there are in each cubic metre of material." },
+      ],
     },
     {
       type: "derivation",
@@ -104,6 +129,7 @@ export const voltageCurrentResistance: LessonContent = {
       type: "equation",
       expression: "V = W / q",
       description: "The potential difference between two points is the work done per unit charge moved between them.",
+      inWords: "Voltage equals the energy given to some charge divided by the amount of charge. A 9 V battery gives each coulomb that passes through it 9 joules of energy.",
       variables: [
         { symbol: "V", meaning: "potential difference", unit: "volt (V)" },
         { symbol: "W", meaning: "energy transferred", unit: "joule (J)" },

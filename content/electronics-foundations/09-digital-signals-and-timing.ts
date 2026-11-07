@@ -19,6 +19,16 @@ export const digitalSignalsAndTiming: LessonContent = {
       text: "A digital signal switches between two voltages that stand for 0 and 1. On paper it is a perfect square wave. On a real board it takes time to rise and fall, it can ring, and it can pick up noise. Knowing a few timing terms lets you read what your instruments show and work out what a signal is doing.",
     },
     {
+      type: "key-terms",
+      terms: [
+        { term: "Frequency (f)", meaning: "How many times a signal repeats each second. Measured in hertz (Hz): 1 kHz is 1000 times a second." },
+        { term: "Period (T)", meaning: "The time one full cycle takes. T = 1/f." },
+        { term: "Duty cycle", meaning: "The fraction of each period a signal spends high, as a percentage." },
+        { term: "Oscilloscope and logic analyser", meaning: "Test instruments. An oscilloscope draws the real voltage over time; a logic analyser shows only whether each signal is high or low." },
+        { term: "Baud rate", meaning: "How many symbols a serial link sends per second. For simple serial links such as UART, one symbol is one bit." },
+      ],
+    },
+    {
       type: "paragraph",
       text: "A repeating signal has a period T, the time for one full cycle, and a frequency f = 1/T, measured in hertz (Hz). A clock with a 100 µs period runs at 10 kHz. The duty cycle is the fraction of each period the signal spends high. A signal high for 25 µs of every 100 µs has a 25 % duty cycle. Changing the duty cycle while keeping the frequency fixed is called pulse-width modulation (PWM), and it is how microcontrollers dim LEDs and control motor speed.",
     },

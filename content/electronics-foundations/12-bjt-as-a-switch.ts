@@ -19,10 +19,25 @@ export const bjtAsASwitch: LessonContent = {
       text: "A bipolar junction transistor (BJT) is three layers of doped silicon, either NPN or PNP, with terminals called the emitter, base and collector. The key idea is that a small current into the base controls a much larger current from collector to emitter. That makes it both an amplifier and an electronic switch. This lesson focuses on the switch, because that is how you will meet BJTs on most digital boards.",
     },
     {
+      type: "key-terms",
+      terms: [
+        { term: "Transistor", meaning: "A three-terminal part where a small signal on one terminal controls a much larger current through the other two. It can act as a switch or an amplifier." },
+        { term: "BJT", meaning: "Bipolar junction transistor, a transistor made of three layers of doped silicon: n-p-n or p-n-p." },
+        { term: "Emitter, base and collector", meaning: "The BJT's three terminals. A small current into the base controls a larger current from collector to emitter." },
+        { term: "Current gain (β, “beta”)", meaning: "How many times larger the collector current is than the base current." },
+      ],
+    },
+    {
       type: "diagram",
       diagram: "npn-switch",
       alt: "A low-side NPN switch. A GPIO pin drives the base through resistor R_B. The load connects from the supply V_CC to the collector, and the emitter goes to ground. Arrows show base current I_B and collector current I_C.",
       caption: "An NPN transistor as a low-side switch. The arrow on the emitter points away from the base, which marks an NPN transistor.",
+    },
+    {
+      type: "diagram",
+      diagram: "npn-layers",
+      alt: "Three blocks side by side: a wide emitter of n-type silicon, a thin base of p-type silicon and a wide collector of n-type silicon. A big arrow shows most electrons crossing from the emitter through the base to the collector, and a small arrow shows a few leaving through the base.",
+      caption: "Inside an NPN transistor. Because the base is so thin, most electrons from the emitter shoot straight through it into the collector. Only a few leave through the base, which is why a small base current controls a big collector current.",
     },
     {
       type: "paragraph",
