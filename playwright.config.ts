@@ -11,8 +11,11 @@ export default defineConfig({
   reporter: [["list"], ["html", { open: "never" }]],
   use: { baseURL, trace: "on-first-retry" },
   projects: [
-    { name: "desktop-chromium", use: { ...devices["Desktop Chrome"] } },
-    { name: "mobile-chromium", use: { ...devices["Pixel 7"] } },
+    // Signs up one learner per device project and saves the session for the signed-in tests.
+    { name: "setup-desktop", testMatch: /auth\.setup\.ts/, use: { ...devices["Desktop Chrome"] } },
+    { name: "setup-mobile", testMatch: /auth\.setup\.ts/, use: { ...devices["Pixel 7"] } },
+    { name: "desktop-chromium", use: { ...devices["Desktop Chrome"] }, dependencies: ["setup-desktop"] },
+    { name: "mobile-chromium", use: { ...devices["Pixel 7"] }, dependencies: ["setup-mobile"] },
   ],
   webServer: {
     // Tests run against a production build for realistic behaviour.

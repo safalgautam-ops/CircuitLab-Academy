@@ -46,10 +46,10 @@ async function main() {
       for (const [pathIndex, path] of content.paths.entries()) {
         const [pathRow] = await tx
           .insert(schema.learningPaths)
-          .values({ slug: path.slug, title: path.title, summary: path.summary, status: path.status, position: pathIndex })
+          .values({ slug: path.slug, title: path.title, summary: path.summary, status: path.status, position: pathIndex, outline: path.outline ?? [] })
           .onConflictDoUpdate({
             target: schema.learningPaths.slug,
-            set: { title: path.title, summary: path.summary, status: path.status, position: pathIndex },
+            set: { title: path.title, summary: path.summary, status: path.status, position: pathIndex, outline: path.outline ?? [] },
           })
           .returning({ id: schema.learningPaths.id });
         counts.paths++;

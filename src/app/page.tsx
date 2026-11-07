@@ -84,10 +84,10 @@ export default function LandingPage() {
                   </Link>
                 </Button>
                 <Button asChild size="lg" variant="outline">
-                  <Link href="/learn/electronics-foundations/voltage-current-resistance">Preview a lesson</Link>
+                  <Link href="/sign-up">Create a free account</Link>
                 </Button>
               </div>
-              <p className="text-sm text-muted-foreground">Free to read. Create an account to save progress.</p>
+              <p className="text-sm text-muted-foreground">Lessons are free. Sign in to read them and save your progress.</p>
             </div>
             <HeroPreview />
           </div>

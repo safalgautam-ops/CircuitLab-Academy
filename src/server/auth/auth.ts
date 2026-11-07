@@ -8,6 +8,10 @@ import { account, session, user, verification } from "@/server/db/schema";
 export const PASSWORD_MIN_LENGTH = 10;
 export const PASSWORD_MAX_LENGTH = 128;
 
+export const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 7; // 7 days without activity
+export const SESSION_REFRESH_AGE_SECONDS = 60 * 60 * 24; // extend at most once a day
+export const SESSION_CACHE_MAX_AGE_SECONDS = 60 * 5; // 5 minutes
+
 function createAuth() {
   const env = getServerEnv();
   return betterAuth({
@@ -27,8 +31,13 @@ function createAuth() {
       requireEmailVerification: false,
     },
     session: {
-      expiresIn: 60 * 60 * 24 * 7, // 7 days
-      updateAge: 60 * 60 * 24, // refresh expiry at most daily
+      // The session token is the long-lived credential (an opaque, HttpOnly
+      // cookie backed by a database row). Each refresh pushes expiry forward.
+      expiresIn: SESSION_MAX_AGE_SECONDS,
+      updateAge: SESSION_REFRESH_AGE_SECONDS,
+      // Short-lived signed copy of the session, re-issued from the database
+      // once it expires. Reads trust it; writes always re-check the database.
+      cookieCache: { enabled: true, maxAge: SESSION_CACHE_MAX_AGE_SECONDS, strategy: "compact" },
     },
     rateLimit: {
       enabled: true,
