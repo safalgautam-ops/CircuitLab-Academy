@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, videos } from "./shared";
 
 export const breadboardsAndPrototyping: LessonContent = {
   slug: "breadboards-and-prototyping",
@@ -76,7 +76,7 @@ export const breadboardsAndPrototyping: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.measuringInstruments, refs.seriesParallel],
+  resources: [refs.measuringInstruments, refs.seriesParallel, videos.breadboardParallax, videos.breadboardLeftyMaker],
   assessment: {
     title: "Checkpoint: breadboards",
     passingPercent: 75,

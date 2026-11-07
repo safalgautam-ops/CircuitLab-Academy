@@ -166,3 +166,31 @@ describe("lesson tables agree with the models", () => {
     expect(table!.caption).toContain("= 200");
   });
 });
+
+describe("bench skills videos", () => {
+  const benchSkills = [
+    "multimeters-and-measurement",
+    "breadboards-and-prototyping",
+    "bench-power-supplies",
+    "soldering-and-desoldering",
+    "esd-protection",
+    "troubleshooting",
+    "reading-datasheets",
+  ];
+
+  it("links at least one YouTube video in every bench-skills lesson", () => {
+    for (const slug of benchSkills) {
+      const lesson = allLessons(curriculum).find((l) => l.slug === slug);
+      expect(lesson, slug).toBeDefined();
+      expect(lesson!.resources.filter((r) => r.kind === "video").length, slug).toBeGreaterThan(0);
+    }
+  });
+
+  it("only accepts YouTube watch links as videos", async () => {
+    const { resourceSchema } = await import("@/domain/learning/content-schema");
+    const ok = resourceSchema.safeParse({ title: "t", publisher: "p", url: "https://www.youtube.com/watch?v=SLkPtmnglOI", kind: "video" });
+    const bad = resourceSchema.safeParse({ title: "t", publisher: "p", url: "https://example.com/video", kind: "video" });
+    expect(ok.success).toBe(true);
+    expect(bad.success).toBe(false);
+  });
+});

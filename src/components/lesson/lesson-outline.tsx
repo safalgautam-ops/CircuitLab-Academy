@@ -3,9 +3,10 @@ import { headingId } from "./heading-id";
 
 export type OutlineItem = { id: string; label: string };
 
-export function buildOutline(blocks: LessonBlock[], extras: { resources: boolean; checkpoint: boolean }): OutlineItem[] {
+export function buildOutline(blocks: LessonBlock[], extras: { videos?: boolean; resources: boolean; checkpoint: boolean }): OutlineItem[] {
   const items: OutlineItem[] = [{ id: "objectives", label: "Learning objectives" }];
   for (const b of blocks) if (b.type === "heading") items.push({ id: headingId(b.text), label: b.text });
+  if (extras.videos) items.push({ id: "videos", label: "Watch" });
   if (extras.resources) items.push({ id: "resources", label: "References" });
   if (extras.checkpoint) items.push({ id: "checkpoint", label: "Checkpoint" });
   return items;
