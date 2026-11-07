@@ -29,10 +29,15 @@ export const registersShiftRegistersAndCounters: LessonContent = {
       text: "Chain the flip-flops so each one's output feeds the next one's input, and every clock edge moves the stored bits one place along. Feed bits in at one end and after eight clocks you have a full byte available on eight parallel outputs. That is serial-in, parallel-out (SIPO). Load all eight bits at once and clock them out of the last stage one at a time, and you have parallel-in, serial-out (PISO).",
     },
     {
-      type: "ascii",
-      art: "  serial in: 1, 0, 1, 1   (one bit per clock)\n\n  clock   Q0  Q1  Q2  Q3\n    1      1   0   0   0\n    2      0   1   0   0\n    3      1   0   1   0\n    4      1   1   0   1",
-      alt: "A table showing the bits 1, 0, 1, 1 entering a 4-bit shift register one per clock and moving one stage along each time.",
-      caption: "Each clock edge shifts every bit one stage along and takes in a new bit at Q0.",
+      type: "table",
+      caption: "Shifting the bits 1, 0, 1, 1 into a 4-bit register that starts at 0000. Each clock moves every bit one stage along.",
+      headers: ["Clock", "Bit in", "Q0", "Q1", "Q2", "Q3"],
+      rows: [
+        ["1", "1", "1", "0", "0", "0"],
+        ["2", "0", "0", "1", "0", "0"],
+        ["3", "1", "1", "0", "1", "0"],
+        ["4", "1", "1", "1", "0", "1"],
+      ],
     },
     {
       type: "paragraph",

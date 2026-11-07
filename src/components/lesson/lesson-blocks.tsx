@@ -141,13 +141,6 @@ function Block({ block }: { block: LessonBlock }) {
           </table>
         </div>
       );
-    case "ascii":
-      return (
-        <figure className="surface-card flex flex-col gap-2 p-4 sm:p-5">
-          <pre role="img" aria-label={block.alt} className="overflow-x-auto font-mono text-[0.8125rem] leading-5">{block.art}</pre>
-          <figcaption className="text-sm leading-6 text-muted-foreground">{block.caption}</figcaption>
-        </figure>
-      );
     case "reasoning":
       return (
         <section aria-label={`Why it works: ${block.title}`} className="rounded-xl border border-brand-200 bg-brand-50/50 p-4 text-base leading-7 sm:p-5">

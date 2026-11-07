@@ -53,10 +53,10 @@ export const mosfetSwitchingAndLevelShifting: LessonContent = {
       text: "A device powered at 3.3 V should not see 5 V on its inputs, and a 5 V device may not reliably read 3.3 V as a high. When two sides of a bus run at different voltages you need a level shifter. For open-drain buses such as I²C, a single n-channel MOSFET does the job in both directions.",
     },
     {
-      type: "ascii",
-      art: "  3.3V             5V\n   │                │\n  [R]              [R]   pull-ups\n   │   G=3.3V       │\n LV ───S┤├D──────── HV\n       n-MOSFET\n\n  LV side low  -> MOSFET on  -> HV pulled low\n  HV side low  -> body diode pulls LV low,\n                  then MOSFET turns on\n  both released -> each side pulled up to its own rail",
-      alt: "A single n-channel MOSFET connects a 3.3 V line to a 5 V line. The gate is tied to 3.3 V and each line has its own pull-up resistor to its own supply.",
-      caption: "A bidirectional level shifter for open-drain lines. Each side only ever sees its own supply voltage.",
+      type: "diagram",
+      diagram: "mosfet-level-shifter",
+      alt: "A bidirectional level shifter. An n-channel MOSFET has its gate tied to 3.3 V, its source on the low-voltage line LV and its drain on the high-voltage line HV. Each line has a pull-up resistor to its own supply, 3.3 V or 5 V. The MOSFET's body diode points from source to drain.",
+      caption: "A single n-channel MOSFET level shifter for open-drain lines. Each side only ever sees its own supply voltage.",
     },
     {
       type: "paragraph",

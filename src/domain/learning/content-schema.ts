@@ -20,6 +20,12 @@ export const diagramIds = [
   "conductor-geometry",
   "kcl-junction",
   "voltage-divider",
+  "diode-symbol",
+  "npn-switch",
+  "mosfet-level-shifter",
+  "cmos-inverter",
+  "pwm-duty-cycle",
+  "d-flip-flop-timing",
 ] as const;
 export const widgetIds = ["ohms-law-calculator"] as const;
 
@@ -68,13 +74,6 @@ export const lessonBlockSchema = z.discriminatedUnion("type", [
       rows: z.array(z.array(z.string().trim())).min(1).max(40),
     })
     .refine((t) => t.rows.every((r) => r.length === t.headers.length), "each table row must match the header width"),
-  /** A small monospace diagram. `alt` describes it for screen readers. */
-  z.object({
-    type: z.literal("ascii"),
-    art: z.string().min(1).max(2000),
-    alt: text,
-    caption: text,
-  }),
   /** Two or three explained reasons that set up the idea before a worked example. */
   z.object({
     type: z.literal("reasoning"),
