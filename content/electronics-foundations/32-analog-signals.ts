@@ -51,7 +51,7 @@ export const analogSignals: LessonContent = {
         { symbol: "V_out / V_in", meaning: "ratio of output to input voltage", unit: "no unit" },
         { symbol: "log₁₀", meaning: "the base-10 logarithm: how many times you multiply 10 to get the number", unit: "no unit" },
       ],
-      inWords: "Decibels turn ratios into simple numbers that add. Ten times the voltage is +20 dB, a hundred times is +40 dB, double is about +6 dB, and half is about −6 dB. Negative decibels mean the signal got smaller.",
+      inWords: "Decibels turn ratios into simple numbers that add. Ten times the voltage is +20 dB, a hundred times is +40 dB, double is about +6 dB, and half is about −6 dB. Negative decibels mean the signal got smaller. For power ratios the formula uses 10 instead of 20, because power goes with voltage squared. Half the power is therefore −3 dB, which is the same as the voltage falling to 0.707 of its value; you will meet this −3 dB point again in the filters lesson.",
     },
     {
       type: "reasoning",

@@ -23,7 +23,7 @@ export const booleanAlgebra: LessonContent = {
       terms: [
         { term: "Boolean algebra", meaning: "A set of rules for simplifying expressions made of AND, OR and NOT, using only 0 and 1." },
         { term: "A′ (A prime)", meaning: "Means NOT A, the opposite of A. Some books draw a bar over the letter instead." },
-        { term: "Active-low", meaning: "A signal that does its job when the wire is low (0 V), marked with a bar, a # or a trailing slash, such as RESET#." },
+        { term: "Active-low", meaning: "A signal that does its job when the wire is low (0 V), marked with a bar over the name, a leading slash (/CS), a trailing # or *, or an n prefix (nRESET), such as RESET#." },
       ],
     },
     {
@@ -90,10 +90,10 @@ export const booleanAlgebra: LessonContent = {
       type: "callout",
       tone: "security",
       title: "Active-low signals",
-      text: "Datasheets and schematics are full of active-low signals, written with a bar or a trailing slash or #, such as RESET#, CS or OE with a bar over them. They are true when the wire is low. De Morgan's laws are how you reason about them: a chip select that is “active when CS1 is low or CS2 is low” is the same as a NAND of the two signals. Getting this wrong is a common reason a chip will not respond when you try to talk to it off-board.",
+      text: "Datasheets and schematics are full of active-low signals, written with a bar over the name, a leading slash, a trailing #, or an n prefix, such as RESET#, /CS or nOE. They are true when the wire is low. De Morgan's laws are how you reason about them: a chip select that is “active when CS1 is low or CS2 is low” is the same as a NAND of the two signals. Getting this wrong is a common reason a chip will not respond when you try to talk to it off-board.",
     },
   ],
-  resources: [refs.sedraSmith, tutorials.sf_digital_logic, topicVideos.yt_W4KICOSIQGs],
+  resources: [refs.harrisDigital, tutorials.sf_digital_logic, topicVideos.yt_W4KICOSIQGs],
   assessment: {
     title: "Checkpoint: Boolean algebra",
     passingPercent: 75,

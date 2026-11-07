@@ -46,7 +46,7 @@ export const resistanceAndResistivity: LessonContent = {
       type: "diagram",
       diagram: "conductor-geometry",
       alt: "A cylindrical conductor of length L and cross-sectional area A made of a material with resistivity rho, carrying current I.",
-      caption: "A uniform conductor of length L and cross-section A. The voltage V across it sets up a field E = V/L inside.",
+      caption: "A uniform conductor of length L, cross-section A and resistivity ρ, carrying a current I. A voltage V across its ends sets up a field E = V/L inside it.",
     },
     {
       type: "derivation",
@@ -136,7 +136,7 @@ export const resistanceAndResistivity: LessonContent = {
       type: "callout",
       tone: "info",
       title: "What a resistor actually is",
-      text: "A typical through-hole resistor is a ceramic core with a thin film of carbon or metal oxide on it. The manufacturer sets the resistance by cutting a spiral groove into the film, which makes the conducting path longer and narrower. That is R = ρL/A put to work.",
+      text: "A typical through-hole resistor is a ceramic core with a thin film of carbon, metal or metal oxide on it. The manufacturer sets the resistance by cutting a spiral groove into the film, which makes the conducting path longer and narrower. That is R = ρL/A put to work.",
     },
     {
       type: "paragraph",

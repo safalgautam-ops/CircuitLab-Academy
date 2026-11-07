@@ -85,6 +85,18 @@ export const refs = {
     url: "https://openlibrary.org/books/OL28056488M",
     kind: "textbook",
   },
+  harrisDigital: {
+    title: "Digital Design and Computer Architecture, ARM Edition (Sarah L. Harris, David Money Harris)",
+    publisher: "Morgan Kaufmann, 2015, ISBN 978-0-12-800056-4",
+    url: "https://openlibrary.org/books/OL28205588M",
+    kind: "textbook",
+  },
+  an97055: {
+    title: "AN97055: Bi-directional level shifter for I²C-bus and other systems",
+    publisher: "Philips Semiconductors application note",
+    url: "https://cdn-shop.adafruit.com/datasheets/an97055.pdf",
+    kind: "reference",
+  },
   siBrochure: {
     title: "The International System of Units (SI Brochure), 9th edition",
     publisher: "BIPM",
@@ -128,7 +140,7 @@ export const lowVoltageSafety: LessonBlock = {
   type: "callout",
   tone: "safety",
   title: "Stay in safe low-voltage territory",
-  text: "Practise with low-voltage, current-limited sources such as a small battery or a bench supply with current limiting. Mains examples in these lessons are only there to explain ideas. Never experiment with mains electricity.",
+  text: "Practise with low-voltage, current-limited sources such as a small battery or a bench supply with current limiting, set to the few volts your circuit needs. Mains examples in these lessons are only there to explain ideas. Never experiment with mains electricity.",
 };
 
 /**

@@ -54,7 +54,7 @@ export const rlcCircuitsAndResonance: LessonContent = {
       steps: [
         { expression: "X_L = X_C", reason: "At resonance the two reactances cancel, leaving only the resistance, so Z = R." },
         { expression: "2πf₀L = 1 / (2πf₀C)", reason: "Substitute the reactance formulas." },
-        { expression: "(2πf₀)² = 1 / (LC)", reason: "Multiply both sides by 2πf₀C." },
+        { expression: "(2πf₀)² = 1 / (LC)", reason: "Multiply both sides by 2πf₀C, then divide both sides by LC." },
         { expression: "f₀ = 1 / (2π√(LC))", reason: "Take the square root and divide by 2π." },
       ],
       result: "f₀ = 1 / (2π√(LC))",
@@ -83,13 +83,13 @@ export const rlcCircuitsAndResonance: LessonContent = {
       type: "diagram",
       diagram: "rlc-resonance",
       alt: "A graph of current, as a percentage of its peak, against frequency from 1 to 10 kilohertz. The curve is low at both ends and rises to a single peak at about 5 kilohertz, marked f zero.",
-      caption: "Current in the example circuit as the frequency changes, plotted from Z = √(R² + (X_L − X_C)²). It peaks sharply at the resonant frequency.",
+      caption: "Current in the example circuit as the frequency changes, plotted from Z = √(R² + (X_L − X_C)²). It peaks at the resonant frequency; a smaller resistance would make the peak narrower and taller.",
     },
     {
       type: "callout",
       tone: "application",
       title: "Resonance at work",
-      text: "An old radio tunes by changing a capacitor so that its RLC circuit resonates at the station's frequency. A quartz crystal behaves like a very precise RLC circuit, which is why it sets the clock frequency of nearly every microcontroller. Resonance can also be a nuisance: the inductance and capacitance of circuit board traces form small RLC circuits that make fast edges overshoot and ring.",
+      text: "An old radio tunes by changing a capacitor so that its RLC circuit resonates at the station's frequency. A quartz crystal behaves like a very precise RLC circuit, which is why it sets the clock of most microcontrollers that need accurate timing, such as for USB or a real-time clock. Many microcontrollers can also run from a less accurate internal oscillator. Resonance can also be a nuisance: the inductance and capacitance of circuit board traces form small RLC circuits that make fast edges overshoot and ring.",
     },
     {
       type: "callout",

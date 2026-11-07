@@ -50,7 +50,7 @@ export const opAmps: LessonContent = {
     },
     {
       type: "paragraph",
-      text: "The minus sign means the output is upside down: a positive input gives a negative output. If you want gain without the inversion, the non-inverting amplifier feeds the signal into the + input and puts a divider of R_f and R_g from the output to the − input, giving a gain of 1 + R_f/R_g. With no resistors at all, just the output wired straight to the − input, the gain is exactly 1. This voltage follower, or buffer, does not amplify, but it can drive a load without drawing current from the signal, which fixes the loading problem from the dividers lesson.",
+      text: "The minus sign means the output is upside down: a positive input gives a negative output. If you want gain without the inversion, the non-inverting amplifier feeds the signal into the + input and puts a divider from the output to ground, with R_f between the output and the − input and R_g between the − input and ground, giving a gain of 1 + R_f/R_g. With no resistors at all, just the output wired straight to the − input, the gain is exactly 1. This voltage follower, or buffer, does not amplify, but it can drive a load without drawing current from the signal, which fixes the loading problem from the dividers lesson.",
     },
     {
       type: "reasoning",
@@ -70,7 +70,7 @@ export const opAmps: LessonContent = {
     },
     {
       type: "paragraph",
-      text: "Real op-amps have limits. The output cannot go beyond the supply voltages, and many cannot even get close to them; rail-to-rail op-amps are designed to swing nearly all the way. The gain also falls at high frequencies: the gain-bandwidth product, from the datasheet, is roughly constant, so an op-amp with a 1 MHz gain-bandwidth used at a gain of 10 only works properly up to about 100 kHz.",
+      text: "Real op-amps have limits. The output cannot go beyond the supply voltages, and many cannot even get close to them; rail-to-rail op-amps are designed to swing nearly all the way. The gain also falls at high frequencies: the gain-bandwidth product, from the datasheet, is roughly constant, so an op-amp with a 1 MHz gain-bandwidth used at a gain of 10 has a bandwidth of roughly 100 kHz, the frequency where its gain has already fallen by 3 dB. Strictly, the gain to use here is 1 + R_f/R_in, so an inverting amplifier with a gain of −10 reaches about 91 kHz. For accurate gain, stay well below that frequency.",
     },
     {
       type: "callout",

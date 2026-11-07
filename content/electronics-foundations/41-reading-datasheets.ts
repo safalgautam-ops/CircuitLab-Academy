@@ -34,7 +34,7 @@ export const readingDatasheets: LessonContent = {
     },
     {
       type: "table",
-      caption: "Selected values from the SN74HC00 datasheet (TI, SCLS181H), at V_CC = 4.5 V and 25 °C",
+      caption: "Selected values from the SN74HC00 datasheet (TI, SCLS181H). Input and output levels are for V_CC = 4.5 V.",
       headers: ["Parameter", "Section", "Value"],
       rows: [
         ["Supply voltage, absolute maximum", "Absolute maximum ratings", "−0.5 V to 7 V"],
@@ -47,7 +47,7 @@ export const readingDatasheets: LessonContent = {
     },
     {
       type: "paragraph",
-      text: "Notice the difference between the two supply ranges. The chip is designed to run from 2 V to 6 V. Up to 7 V it should survive, but nothing about its behaviour is promised there, and above 7 V it may be destroyed. Designing a circuit to sit at the absolute maximum is a mistake: the recommended range is where you design.",
+      text: "Notice the difference between the two supply ranges. The chip is designed to run from 2 V to 6 V. Between 6 V and 7 V nothing about its behaviour is promised, and the datasheet warns that spending long periods at the absolute maximum may harm its reliability; above 7 V it may be destroyed. Designing a circuit to sit at the absolute maximum is a mistake: the recommended range is where you design.",
     },
     {
       type: "reasoning",
@@ -70,13 +70,13 @@ export const readingDatasheets: LessonContent = {
     },
     {
       type: "paragraph",
-      text: "The same datasheet also says the input voltage must stay between 0 V and V_CC. Its absolute maximum ratings allow at most 20 mA of input clamp current when an input goes more than 0.5 V beyond the supply rails, because internal clamp diodes conduct there. That single line explains why driving a chip's input with a higher voltage than its own supply is dangerous, which is exactly the 5 V into 3.3 V problem from the level-shifting lesson.",
+      text: "The same datasheet also says the input voltage must stay between 0 V and V_CC. Its absolute maximum ratings set a 20 mA limit on input clamp current, which must never be exceeded, for when an input goes more than 0.5 V beyond the supply rails and the internal clamp diodes conduct. That single line explains why driving a chip's input with a higher voltage than its own supply is dangerous, which is exactly the 5 V into 3.3 V problem from the level-shifting lesson.",
     },
     {
       type: "callout",
       tone: "security",
       title: "From markings to pinouts",
-      text: "On an unknown board, read the markings on each chip, search for the part number plus “datasheet”, and go straight to the pinout and the pin descriptions. Within minutes you know which pins are power, ground, SPI flash data or JTAG, and the absolute maximum ratings tell you which voltages are safe to apply when you connect your tools.",
+      text: "On an unknown board, read the markings on each chip, search for the part number plus “datasheet”, and go straight to the pinout and the pin descriptions. Within minutes you know which pins are power, ground, SPI flash data or JTAG, and the recommended operating conditions, together with the chip's actual supply voltage on that board, tell you which signal levels are safe when you connect your tools. If the board is unpowered, its supply is 0 V, so any signal you apply can back-power the chip through its clamp diodes.",
     },
     lowVoltageSafety,
   ],

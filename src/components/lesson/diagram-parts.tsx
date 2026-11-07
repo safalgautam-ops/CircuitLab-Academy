@@ -184,6 +184,18 @@ export function SwitchH({ x1, x2, y }: { x1: number; x2: number; y: number }) {
   );
 }
 
+/** Vertical single-pole switch, drawn open, from y1 (top) to y2 (bottom) at x. */
+export function SwitchV({ x, y1, y2 }: { x: number; y1: number; y2: number }) {
+  return (
+    <g>
+      <path d={`M${x},${y1} V${y1 + 10} M${x},${y2 - 10} V${y2}`} />
+      <path d={`M${x},${y1 + 10} L${x + 14},${y2 - 12}`} />
+      <circle cx={x} cy={y1 + 10} r={2.5} className="fill-current stroke-none" />
+      <circle cx={x} cy={y2 - 10} r={2.5} className="fill-background" />
+    </g>
+  );
+}
+
 /** Op-amp triangle with its inverting (−) input on top. Returns key points. */
 export function OpAmp({ x, y }: { x: number; y: number }) {
   return (

@@ -39,7 +39,7 @@ export const registersShiftRegistersAndCounters: LessonContent = {
     },
     {
       type: "table",
-      caption: "Shifting the bits 1, 0, 1, 1 into a 4-bit register that starts at 0000. Each clock moves every bit one stage along.",
+      caption: "Shifting the bits 1, 0, 1, 1 into a 4-bit register that starts at 0000. Each clock moves every bit one stage along, so the first bit entered travels down the chain and reaches Q3 on the fourth clock.",
       headers: ["Clock", "Bit in", "Q0", "Q1", "Q2", "Q3"],
       rows: [
         ["1", "1", "1", "0", "0", "0"],
@@ -80,7 +80,7 @@ export const registersShiftRegistersAndCounters: LessonContent = {
       text: "SPI flash chips, which hold the firmware on many devices, are read with exactly this shift-register mechanism, so understanding it makes dumping flash with a clip and a programmer far less mysterious. JTAG is also built from shift registers: its boundary-scan chain lets you read and drive a chip's pins through four wires. Counters appear as timers and watchdogs inside microcontrollers, and a watchdog that resets the chip when its count runs out is something you often have to account for while debugging.",
     },
   ],
-  resources: [refs.sedraSmith, tutorials.sf_shift_registers, topicVideos.yt_CiMaWbz_6E8, topicVideos.yt_exGEmA67dNc],
+  resources: [refs.harrisDigital, tutorials.sf_shift_registers, topicVideos.yt_CiMaWbz_6E8, topicVideos.yt_exGEmA67dNc],
   assessment: {
     title: "Checkpoint: registers and counters",
     passingPercent: 75,

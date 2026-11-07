@@ -48,7 +48,7 @@ export const troubleshooting: LessonContent = {
         "Expected: 2.5 V. Measured: 5 V, the full supply",
         "Nothing is pulling the middle down, so the lower half of the divider is not doing its job",
         "Possible causes: the bottom resistor is open or not connected to ground, or the top resistor is shorted",
-        "Power off and measure: resistance of each resistor in place, then continuity from the bottom resistor to ground",
+        "Power off and measure: resistance of each resistor in place (other parts in parallel can lower the reading; lift one leg if it looks wrong), then continuity from the bottom resistor to ground",
       ],
       answer: "Most likely the bottom resistor is not connected to ground, perhaps in the wrong breadboard strip or with a cold joint. A shorted top resistor would give the same reading.",
     },
