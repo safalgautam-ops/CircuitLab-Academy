@@ -109,7 +109,7 @@ const diagrams: Record<DiagramId, () => ReactNode> = {
 export function LessonDiagram({ diagram, alt, caption }: { diagram: DiagramId; alt: string; caption: string }) {
   const Content = diagrams[diagram];
   return (
-    <figure className="my-6 flex flex-col items-center gap-2 rounded-lg border bg-card p-4">
+    <figure className="surface-card bg-dot-grid my-2 flex flex-col items-center gap-3 p-5 sm:p-6">
       <svg
         viewBox="0 0 330 180"
         role="img"
@@ -121,7 +121,7 @@ export function LessonDiagram({ diagram, alt, caption }: { diagram: DiagramId; a
       >
         <Content />
       </svg>
-      <figcaption className="text-center text-sm text-muted-foreground">{caption}</figcaption>
+      <figcaption className="max-w-md text-center text-sm leading-6 text-muted-foreground">{caption}</figcaption>
     </figure>
   );
 }

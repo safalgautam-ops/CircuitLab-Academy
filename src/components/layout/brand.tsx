@@ -1,16 +1,28 @@
 import Link from "next/link";
-import { Zap } from "lucide-react";
+import { cn } from "@/lib/utils";
 
-export function Brand({ href = "/" }: { href?: string }) {
+/** Logo mark: a resistor-like zig-zag between two terminals. */
+export function BrandMark({ className }: { className?: string }) {
   return (
-    <Link
-      href={href}
-      className="flex items-center gap-2 rounded-md font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+    <span
+      aria-hidden="true"
+      className={cn("flex size-8 items-center justify-center rounded-lg bg-brand-600 text-white shadow-card", className)}
     >
-      <span className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
-        <Zap className="size-4" aria-hidden="true" />
+      <svg viewBox="0 0 24 24" className="size-5 fill-none stroke-current" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3 12h3l1.5-4 3 8 3-8 3 8 1.5-4h3" />
+      </svg>
+    </span>
+  );
+}
+
+export function Brand({ href = "/", compact = false }: { href?: string; compact?: boolean }) {
+  return (
+    <Link href={href} className="focus-ring flex items-center gap-2.5 rounded-md font-semibold tracking-tight">
+      <BrandMark />
+      <span className="leading-none">
+        CircuitLab{compact ? null : <span className="text-muted-foreground"> Academy</span>}
       </span>
-      CircuitLab Academy
+      {compact && <span className="sr-only"> Academy</span>}
     </Link>
   );
 }

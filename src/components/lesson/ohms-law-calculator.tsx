@@ -36,10 +36,12 @@ export function OhmsLawCalculator() {
   const result = incomplete ? null : solveOhmsLaw(parsed);
 
   return (
-    <section aria-labelledby={`${id}-title`} className="my-6 rounded-lg border bg-card p-4 sm:p-6">
+    <section aria-labelledby={`${id}-title`} className="surface-card my-2 p-5 text-base leading-6 sm:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 id={`${id}-title`} className="font-semibold">Ohm&apos;s law calculator</h3>
-        <span className="text-xs text-muted-foreground">Ideal calculation — not a measurement</span>
+        <span className="inline-flex items-center rounded-full border bg-muted px-2.5 py-0.5 text-xs text-muted-foreground">
+          Ideal calculation — not a measurement
+        </span>
       </div>
 
       <fieldset className="mt-4">
@@ -93,13 +95,13 @@ export function OhmsLawCalculator() {
         ))}
       </div>
 
-      <div id={`${id}-result`} aria-live="polite" className="mt-4 rounded-md bg-muted p-3 text-sm">
+      <div id={`${id}-result`} aria-live="polite" className="mt-5 rounded-lg border bg-brand-50/50 p-4 text-sm">
         {result === null ? (
           <p>Enter both values to calculate.</p>
         ) : result.ok ? (
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
             <dt className="font-medium">{quantities[solveFor].label}</dt>
-            <dd className="font-mono">{formatSi(result[solveFor], quantities[solveFor].unit)}</dd>
+            <dd className="font-mono text-base font-semibold">{formatSi(result[solveFor], quantities[solveFor].unit)}</dd>
             <dt className="font-medium">Power</dt>
             <dd className="font-mono">{formatSi(result.power, "W")}</dd>
           </dl>
