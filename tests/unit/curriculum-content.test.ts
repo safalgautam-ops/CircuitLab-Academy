@@ -97,3 +97,13 @@ describe("findCurriculumProblems", () => {
     expect(findCurriculumProblems(c)).toContain('path "p" is available but has no courses');
   });
 });
+
+describe("table and ascii blocks", () => {
+  it("rejects a table row that does not match the header width", async () => {
+    const { lessonBlockSchema } = await import("@/domain/learning/content-schema");
+    const bad = lessonBlockSchema.safeParse({ type: "table", caption: "c", headers: ["A", "B"], rows: [["0"]] });
+    const good = lessonBlockSchema.safeParse({ type: "table", caption: "c", headers: ["A", "B"], rows: [["0", "1"]] });
+    expect(bad.success).toBe(false);
+    expect(good.success).toBe(true);
+  });
+});
