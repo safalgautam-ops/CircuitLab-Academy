@@ -62,6 +62,15 @@ export const booleanAlgebra: LessonContent = {
       text: "Any truth table can be turned into logic by writing a sum of products: for every row where the output is 1, AND together the inputs (inverting the ones that are 0 in that row), then OR all those terms. For XOR, the output is 1 in rows 01 and 10, giving A′·B + A·B′. The result is correct but often not the simplest, so you then simplify it with the identities, or with a Karnaugh map, a grid that makes the groupings easy to see for up to four variables.",
     },
     {
+      type: "reasoning",
+      title: "Why A·B + A·B′ collapses",
+      points: [
+        { claim: "Both terms need A.", explanation: "Factor it out to see what is left over." },
+        { claim: "B + B′ is always 1.", explanation: "B is either 1 or 0, so one of the two is always true." },
+        { claim: "A · 1 is just A.", explanation: "So the output only depends on A." },
+      ],
+    },
+    {
       type: "worked-example",
       title: "Simplifying an expression",
       problem: "Simplify A·B + A·B′.",

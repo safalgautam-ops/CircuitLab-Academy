@@ -40,6 +40,15 @@ export const voltageAndCurrentDividers: LessonContent = {
       result: "V_out = V_in · R₂ / (R₁ + R₂)",
     },
     {
+      type: "reasoning",
+      title: "Why the output is a fixed fraction",
+      points: [
+        { claim: "The same current flows through R₁ and R₂.", explanation: "They are in series and, for now, nothing draws current from the middle." },
+        { claim: "The voltage splits in proportion to resistance.", explanation: "The bigger resistor takes the bigger share, so R₂ gets R₂/(R₁ + R₂) of the input." },
+        { claim: "Only the ratio matters.", explanation: "1 kΩ with 2 kΩ gives the same output as 10 kΩ with 20 kΩ. The larger pair just draws less current." },
+      ],
+    },
+    {
       type: "worked-example",
       title: "Reading a 5 V signal with a 3.3 V microcontroller",
       problem: "A sensor outputs 5 V logic, but your microcontroller's input is only safe up to 3.3 V. Use R₁ = 1 kΩ and R₂ = 2 kΩ. What does the input see when the sensor outputs 5 V?",
@@ -60,6 +69,15 @@ export const voltageAndCurrentDividers: LessonContent = {
         { expression: "R₂‖R_L ≈ R₂ when R_L ≫ R₂", reason: "A load much larger than R₂ barely changes anything." },
       ],
       result: "Keep R_L at least about ten times R₂ if you need the output to stay close to the unloaded value.",
+    },
+    {
+      type: "reasoning",
+      title: "Why a load drags the output down",
+      points: [
+        { claim: "The load sits in parallel with R₂.", explanation: "A parallel combination is always smaller than either part, so the bottom of the divider shrinks." },
+        { claim: "A smaller bottom resistor gets a smaller share.", explanation: "The divider ratio drops, and the output drops with it." },
+        { claim: "A large load barely matters.", explanation: "If the load is much bigger than R₂, the parallel combination stays close to R₂ and so does the output." },
+      ],
     },
     {
       type: "worked-example",
@@ -91,6 +109,15 @@ export const voltageAndCurrentDividers: LessonContent = {
         { expression: "I₂ = V / R₂ = I · R₁ / (R₁ + R₂)", reason: "Ohm's law for branch 2." },
       ],
       result: "I₁ = I · R₂ / (R₁ + R₂)  (each branch gets the other resistor on top)",
+    },
+    {
+      type: "reasoning",
+      title: "Why the smaller resistor takes more current",
+      points: [
+        { claim: "Both branches have the same voltage.", explanation: "They connect between the same two nodes." },
+        { claim: "Less resistance means more current at the same voltage.", explanation: "From I = V/R, halving R doubles I." },
+        { claim: "The shares must add up to the total.", explanation: "KCL makes the two branch currents sum to the current going in." },
+      ],
     },
     {
       type: "worked-example",

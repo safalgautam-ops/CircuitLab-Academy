@@ -28,6 +28,15 @@ export const mosfetSwitchingAndLevelShifting: LessonContent = {
       text: "When choosing a MOSFET, check two numbers in the datasheet. The first is how fully it turns on at the gate voltage you have. A “logic-level” MOSFET is specified at low gate voltages such as 4.5 V or lower, while others need around 10 V and will only half turn on from a 3.3 V pin. The threshold voltage alone is not enough, because it is only where conduction starts. The second number is R_DS(on), the resistance when fully on at that gate voltage.",
     },
     {
+      type: "reasoning",
+      title: "Why a MOSFET switch is a resistor problem",
+      points: [
+        { claim: "Fully on, the channel acts like a small resistor.", explanation: "The datasheet gives its value as R_DS(on) at a stated gate voltage." },
+        { claim: "Power in a resistor is I²R.", explanation: "So the heat grows with the square of the load current." },
+        { claim: "The same resistance drops a little voltage.", explanation: "V = IR tells you how much the load loses." },
+      ],
+    },
+    {
       type: "worked-example",
       title: "How hot does the switch get?",
       problem: "A MOSFET with R_DS(on) = 0.05 Ω at your gate voltage carries a 2 A load. How much power does it dissipate, and how much voltage does the load lose? (0.05 Ω is an example. Use the datasheet value for your part.)",

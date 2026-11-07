@@ -42,6 +42,22 @@ export const logicGates: LessonContent = {
       text: "XOR has two habits worth remembering. A ⊕ B is 1 exactly when the bits differ, so it compares values. And A ⊕ 1 flips A while A ⊕ 0 leaves it alone, so XOR with a mask toggles chosen bits. XOR-ing anything twice with the same value gives back the original, which is why it appears in parity checks, checksums and simple ciphers.",
     },
     {
+      type: "reasoning",
+      title: "Why XOR toggles bits",
+      points: [
+        { claim: "XOR with 1 flips a bit.", explanation: "From the truth table, 0 ⊕ 1 = 1 and 1 ⊕ 1 = 0." },
+        { claim: "XOR with 0 leaves a bit alone.", explanation: "0 ⊕ 0 = 0 and 1 ⊕ 0 = 1, so bits under a 0 in the mask are untouched." },
+        { claim: "Doing it twice undoes it.", explanation: "Flipping a bit twice puts it back, so XOR with the same mask restores the original." },
+      ],
+    },
+    {
+      type: "worked-example",
+      title: "Toggling the low four bits",
+      problem: "A register holds 0xA6 (1010 0110). XOR it with the mask 0x0F (0000 1111). What is the result, and what happens if you XOR with 0x0F again?",
+      steps: ["1010 0110 ⊕ 0000 1111 = 1010 1001", "1010 1001 is 0xA9", "1010 1001 ⊕ 0000 1111 = 1010 0110, which is 0xA6 again"],
+      answer: "0xA9. XOR with the same mask a second time gives back 0xA6.",
+    },
+    {
       type: "callout",
       tone: "security",
       title: "Gates in real chips",

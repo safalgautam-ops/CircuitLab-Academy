@@ -75,6 +75,12 @@ export const lessonBlockSchema = z.discriminatedUnion("type", [
     alt: text,
     caption: text,
   }),
+  /** Two or three explained reasons that set up the idea before a worked example. */
+  z.object({
+    type: z.literal("reasoning"),
+    title: text,
+    points: z.array(z.object({ claim: text, explanation: text })).min(2).max(3),
+  }),
   /** A worked example: problem statement, solution steps and final answer. */
   z.object({
     type: z.literal("worked-example"),

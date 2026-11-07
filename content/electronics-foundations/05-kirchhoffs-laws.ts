@@ -41,6 +41,14 @@ export const kirchhoffsLaws: LessonContent = {
       result: "Σ I_in = Σ I_out",
     },
     {
+      type: "reasoning",
+      title: "Why the currents have to balance",
+      points: [
+        { claim: "A node cannot store charge.", explanation: "If more flowed in than out, charge would keep piling up there, and in a steady circuit that does not happen." },
+        { claim: "So what goes in comes out.", explanation: "Add up the current flowing in, take away the outflow you know, and what is left is the missing branch." },
+      ],
+    },
+    {
       type: "worked-example",
       title: "A missing branch current",
       problem: "3 mA flows into a node. One branch carries 1.2 mA away. The only other branch also leads away. How much current does it carry?",
@@ -71,6 +79,15 @@ export const kirchhoffsLaws: LessonContent = {
       tone: "info",
       title: "Signs that stay consistent",
       text: "Pick a direction to walk around the loop and stick to it. Crossing a source from − to + counts as a rise (+V). Crossing a resistor in the same direction as the current you assumed counts as a drop (−IR). If you guessed a current's direction wrong, nothing breaks: the answer simply comes out negative.",
+    },
+    {
+      type: "reasoning",
+      title: "Why the drops add up to the supply",
+      points: [
+        { claim: "One path means one current.", explanation: "KCL tells you the same current flows through both resistors." },
+        { claim: "Every volt the source gives gets used up.", explanation: "KVL says the drops around the loop must add up to the source voltage." },
+        { claim: "Each drop follows Ohm's law.", explanation: "Writing each drop as I times R turns the loop into one equation with one unknown." },
+      ],
     },
     {
       type: "worked-example",
