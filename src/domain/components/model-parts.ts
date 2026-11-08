@@ -24,6 +24,13 @@ export const modelParts = {
   breadboard: ["terminal-strips", "power-rails", "center-gap", "spring-clips", "labels"],
   "jumper-wire": ["insulation", "housing", "pin"],
   "pin-header": ["carrier", "mating-pins", "solder-tails"],
+  multimeter: ["display", "dial", "function-buttons", "jack-com", "jack-v", "jack-ma", "jack-10a", "probe-red", "probe-black", "holster"],
+  "usb-uart-adapter": ["pcb", "usb-port", "bridge-chip", "voltage-jumper", "activity-leds", "pin-dtr", "pin-rxd", "pin-txd", "pin-vcc", "pin-cts", "pin-gnd"],
+  "ch341a-programmer": ["pcb", "usb-plug", "ch341-chip", "regulator", "mode-jumper", "leds", "zif-socket", "zif-lever", "soic-clip"],
+  "logic-analyzer": ["case", "label", "usb-port", "channel-pins", "ground-pin", "probe-leads", "grabbers"],
+  "esp32-devkit": ["pcb", "header-pins", "module-shield", "pcb-antenna", "usb-port", "usb-uart-chip", "regulator", "button-en", "button-boot", "power-led"],
+  "esp32s3-devkit": ["pcb", "header-pins", "module-shield", "pcb-antenna", "usb-uart-port", "usb-native-port", "usb-uart-chip", "regulator", "button-boot", "button-rst", "rgb-led", "power-led"],
+  "rp-pico": ["pcb", "castellated-pins", "rp2040", "flash-chip", "crystal", "usb-port", "bootsel", "user-led", "regulator", "swd-pads"],
 } as const satisfies Record<string, readonly string[]>;
 
 export type ModelKind = keyof typeof modelParts;
