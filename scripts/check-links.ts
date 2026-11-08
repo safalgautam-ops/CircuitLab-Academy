@@ -1,11 +1,13 @@
 /**
- * Checks that every resource linked from the curriculum still resolves.
+ * Checks that every resource linked from the curriculum and the component
+ * catalog still resolves.
  * YouTube links are checked through YouTube's oEmbed endpoint, which returns
  * 200 with the real title only for videos that still exist and allow embedding.
  *
  * Usage: bun run content:check-links
  * Exits with code 1 when a link is broken.
  */
+import { catalog } from "../content/components";
 import { curriculum } from "../content/curriculum";
 import { allLessons } from "../src/domain/learning/curriculum-validation";
 
@@ -20,6 +22,11 @@ function collectLinks(): Map<string, string[]> {
   for (const lesson of allLessons(curriculum)) {
     for (const resource of lesson.resources) {
       links.set(resource.url, [...(links.get(resource.url) ?? []), lesson.slug]);
+    }
+  }
+  for (const entry of catalog) {
+    for (const source of entry.sources) {
+      links.set(source.url, [...(links.get(source.url) ?? []), `components/${entry.slug}`]);
     }
   }
   return links;
