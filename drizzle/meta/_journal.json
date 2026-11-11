@@ -8,6 +8,13 @@
       "when": 1793945008320,
       "tag": "0000_init_app_meta",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793946180285,
+      "tag": "0001_learning_platform",
+      "breakpoints": true
     }
   ]
 }
