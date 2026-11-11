@@ -1,7 +1,8 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
+import { UserMenu } from "@/components/auth/user-menu";
 import { Brand } from "./brand";
 import { MobileNav } from "./mobile-nav";
-import { NavLinks } from "./nav-links";
+import { NavLinks, NavLinksFallback } from "./nav-links";
 
 export function AppShell({ children }: { children: ReactNode }) {
   return (
@@ -11,13 +12,25 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Brand href="/dashboard" />
         </div>
         <nav aria-label="Primary" className="flex-1 p-3">
-          <NavLinks />
+          <Suspense fallback={<NavLinksFallback />}>
+            <NavLinks />
+          </Suspense>
         </nav>
+        <div className="border-t border-sidebar-border p-3">
+          <Suspense fallback={<div className="h-8" />}>
+            <UserMenu />
+          </Suspense>
+        </div>
       </aside>
 
       <header className="flex h-14 items-center gap-2 border-b px-3 md:hidden">
         <MobileNav />
         <Brand href="/dashboard" />
+        <div className="ml-auto">
+          <Suspense fallback={null}>
+            <UserMenu />
+          </Suspense>
+        </div>
       </header>
 
       <main id="main-content" tabIndex={-1} className="flex min-w-0 flex-1 flex-col outline-none">
