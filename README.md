@@ -3,7 +3,7 @@
 Interactive electronics and hardware-security learning platform.
 
 ## Project status
-Early development: application shell, placeholder sections, PostgreSQL with Drizzle, environment validation and quality checks.
+Early development. Implemented: accounts, learning paths, lesson viewer with interactive content, checkpoints with server-side grading, and saved progress. Component catalog, Circuit Lab and simulation are upcoming.
 
 ## Prerequisites
 - [Bun](https://bun.sh) ≥ 1.4 (package manager and script runner)
@@ -14,8 +14,8 @@ Early development: application shell, placeholder sections, PostgreSQL with Driz
 ```bash
 bun install
 cp .env.example .env                 # local development defaults only
-bun run db:up                        # start PostgreSQL 18 on 127.0.0.1:5432 and wait until healthy
-bun run db:migrate                   # apply Drizzle migrations
+# set BETTER_AUTH_SECRET in .env:     openssl rand -base64 32
+bun run db:setup                     # start PostgreSQL, apply migrations, seed the curriculum
 bunx playwright install chromium     # only needed for end-to-end tests
 ```
 
@@ -33,11 +33,13 @@ curl -s localhost:3000/api/health    # {"status":"ok","database":{"status":"ok",
 | `bun run lint` | ESLint |
 | `bun run typecheck` | Generate route types and run `tsc --noEmit` |
 | `bun run test` | Vitest unit tests |
-| `bun run test:e2e` | Playwright tests (builds and serves the app on port 3100) |
+| `bun run test:e2e` | Playwright tests (builds and serves the app on port 3100; needs `db:setup` first) |
 | `bun run check` | lint + typecheck + unit tests |
 | `bun run db:up` / `db:down` | Start / stop local PostgreSQL (data kept in a Docker volume) |
 | `bun run db:generate -- --name <name>` | Generate a migration from `src/server/db/schema.ts` (review the SQL before committing) |
 | `bun run db:migrate` | Apply pending migrations |
+| `bun run db:seed` | Load/update curriculum from `content/curriculum.ts` (idempotent) |
+| `bun run db:setup` | `db:up` + `db:migrate` + `db:seed` |
 | `bun run db:studio` | Drizzle Studio |
 
 ## Layout
@@ -45,8 +47,11 @@ curl -s localhost:3000/api/health    # {"status":"ok","database":{"status":"ok",
 src/app/                 routes: / (landing) and (app)/ dashboard, learn, components, circuit-lab
 src/app/api/health/      health check (app + database)
 src/components/          layout shell, shared components, shadcn/ui in components/ui
-src/lib/                 framework-light helpers (env schema, navigation)
-src/server/db/           Drizzle schema, client and health check (server-only)
+src/domain/              framework-independent logic: electronics calculations, content schema, grading, progress
+src/lib/                 framework-light helpers (env schema, navigation, safe redirects, auth client)
+src/server/              server-only: db (schema, client), auth (Better Auth), learning (queries, actions)
+content/                 authored curriculum (validated before seeding)
+scripts/                 operational scripts (seed)
 drizzle/                 committed SQL migrations
 tests/unit, tests/e2e    Vitest and Playwright tests
 ```
