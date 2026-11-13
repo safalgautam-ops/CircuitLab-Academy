@@ -101,6 +101,12 @@ export const curriculum: CurriculumContent = {
                       alt: "A battery connected to a single resistor in a closed loop, with an arrow showing conventional current leaving the battery's positive terminal.",
                       caption: "A simple circuit: a voltage source drives current through a resistor and back to the source.",
                     },
+                    {
+                      type: "callout",
+                      tone: "info",
+                      title: "Two resistor symbols",
+                      text: "These diagrams draw resistors as a zig-zag line, the style common in North American (ANSI/IEEE) schematics. Schematics following IEC conventions draw a resistor as a small rectangle. Both symbols mean the same component.",
+                    },
                     { type: "heading", text: "Common mistakes" },
                     {
                       type: "list",
@@ -219,7 +225,7 @@ export const curriculum: CurriculumContent = {
                     },
                     {
                       type: "paragraph",
-                      text: "In the example above, P = 9 V × 0.009 A = 0.081 W (81 mW). A real resistor must be rated to dissipate at least that much power. Ratings differ between parts, so check the manufacturer's datasheet for the specific resistor rather than assuming a value.",
+                      text: "In the example above, P = 9 V × 0.009 A = 0.081 W (81 mW). Choose a resistor whose power rating is comfortably above the calculated dissipation rather than exactly equal to it: manufacturers specify how the permitted power falls as temperature rises (derating). Ratings and derating curves differ between parts, so check the datasheet for the specific resistor rather than assuming a value.",
                     },
                     { type: "heading", text: "Try it" },
                     { type: "interactive", widget: "ohms-law-calculator" },
