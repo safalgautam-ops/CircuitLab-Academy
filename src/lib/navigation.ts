@@ -4,16 +4,31 @@ export type NavItem = {
   description: string;
 };
 
+export type NavGroup = { label: string; items: readonly NavItem[] };
+
 /**
- * Primary navigation. Only routes that exist are listed; future sections
- * (Hardware, Protocols, Security Lab, Notebook) are added when they ship.
+ * Primary navigation, grouped by intent. Only routes that exist are listed;
+ * future sections (Hardware, Protocols, Security Lab, Notebook) are added when
+ * they ship.
  */
-export const primaryNav: readonly NavItem[] = [
-  { href: "/dashboard", label: "Dashboard", description: "Your progress and next steps" },
-  { href: "/learn", label: "Learn", description: "Learning paths, courses and lessons" },
-  { href: "/components", label: "Components", description: "Component catalog and datasheets" },
-  { href: "/circuit-lab", label: "Circuit Lab", description: "Build and simulate DC circuits" },
+export const navGroups: readonly NavGroup[] = [
+  {
+    label: "Learn",
+    items: [
+      { href: "/dashboard", label: "Dashboard", description: "Your progress and next steps" },
+      { href: "/learn", label: "Learn", description: "Learning paths, courses and lessons" },
+    ],
+  },
+  {
+    label: "Build",
+    items: [
+      { href: "/components", label: "Components", description: "Component catalog and datasheets" },
+      { href: "/circuit-lab", label: "Circuit Lab", description: "Build and simulate DC circuits" },
+    ],
+  },
 ];
+
+export const primaryNav: readonly NavItem[] = navGroups.flatMap((g) => g.items);
 
 /** True when `pathname` is `href` or a descendant route of it. */
 export function isNavItemActive(pathname: string, href: string): boolean {
