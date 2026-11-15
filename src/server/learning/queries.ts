@@ -23,23 +23,30 @@ export type PathSummary = {
   summary: string;
   status: "available" | "planned";
   lessonCount: number;
+  lessonIds: string[];
+  totalMinutes: number;
 };
 
 export async function listPaths(): Promise<PathSummary[]> {
   const db = getDb();
   const paths = await db.select().from(learningPaths).orderBy(asc(learningPaths.position));
   const lessonRows = await db
-    .select({ pathId: courses.pathId })
+    .select({ pathId: courses.pathId, lessonId: lessons.id, minutes: lessons.estimatedMinutes })
     .from(lessons)
     .innerJoin(modules, eq(lessons.moduleId, modules.id))
     .innerJoin(courses, eq(modules.courseId, courses.id));
-  return paths.map((p) => ({
-    slug: p.slug,
-    title: p.title,
-    summary: p.summary,
-    status: p.status,
-    lessonCount: lessonRows.filter((l) => l.pathId === p.id).length,
-  }));
+  return paths.map((p) => {
+    const rows = lessonRows.filter((l) => l.pathId === p.id);
+    return {
+      slug: p.slug,
+      title: p.title,
+      summary: p.summary,
+      status: p.status,
+      lessonCount: rows.length,
+      lessonIds: rows.map((r) => r.lessonId),
+      totalMinutes: rows.reduce((sum, r) => sum + r.minutes, 0),
+    };
+  });
 }
 
 export type LessonListItem = {
