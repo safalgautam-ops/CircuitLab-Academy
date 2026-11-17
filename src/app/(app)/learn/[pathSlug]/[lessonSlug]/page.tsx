@@ -29,7 +29,7 @@ export default function LessonPage({ params }: PageProps<"/learn/[pathSlug]/[les
   );
 }
 
-const kindLabel = { standard: "Standard", reference: "Reference", datasheet: "Datasheet" } as const;
+const kindLabel = { standard: "Standard", reference: "Reference", datasheet: "Datasheet", textbook: "Textbook" } as const;
 
 async function LessonContent({ params }: { params: Promise<{ pathSlug: string; lessonSlug: string }> }) {
   const { pathSlug, lessonSlug } = await params;

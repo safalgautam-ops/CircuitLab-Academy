@@ -13,7 +13,14 @@ const slug = z
 const key = z.string().regex(/^[a-z0-9-]+$/, "must be a lowercase key");
 const text = z.string().trim().min(1);
 
-export const diagramIds = ["simple-circuit", "series-resistors", "parallel-resistors"] as const;
+export const diagramIds = [
+  "simple-circuit",
+  "series-resistors",
+  "parallel-resistors",
+  "conductor-geometry",
+  "kcl-junction",
+  "voltage-divider",
+] as const;
 export const widgetIds = ["ohms-law-calculator"] as const;
 
 export const lessonBlockSchema = z.discriminatedUnion("type", [
@@ -26,7 +33,7 @@ export const lessonBlockSchema = z.discriminatedUnion("type", [
   }),
   z.object({
     type: z.literal("callout"),
-    tone: z.enum(["info", "warning", "safety"]),
+    tone: z.enum(["info", "warning", "safety", "application", "history"]),
     title: text,
     text,
   }),
@@ -45,6 +52,21 @@ export const lessonBlockSchema = z.discriminatedUnion("type", [
     caption: text,
   }),
   z.object({ type: z.literal("interactive"), widget: z.enum(widgetIds) }),
+  /** A derivation: each step is an expression with the reason it follows. */
+  z.object({
+    type: z.literal("derivation"),
+    title: text,
+    steps: z.array(z.object({ expression: text, reason: text })).min(2),
+    result: text,
+  }),
+  /** A worked example: problem statement, solution steps and final answer. */
+  z.object({
+    type: z.literal("worked-example"),
+    title: text,
+    problem: text,
+    steps: z.array(text).min(1),
+    answer: text,
+  }),
 ]);
 
 export type LessonBlock = z.infer<typeof lessonBlockSchema>;
@@ -113,7 +135,7 @@ export const resourceSchema = z.object({
   title: text,
   publisher: text,
   url: z.url({ protocol: /^https$/ }),
-  kind: z.enum(["standard", "reference", "datasheet"]),
+  kind: z.enum(["standard", "reference", "datasheet", "textbook"]),
 });
 
 export const lessonSchema = z.object({
