@@ -122,6 +122,8 @@ async function PathContent({ params }: { params: Promise<{ pathSlug: string }> }
                     <li key={lesson.slug}>
                       <Link
                         href={`/learn/${outline.slug}/${lesson.slug}`}
+                        aria-labelledby={`lesson-${lesson.slug}-title`}
+                        aria-describedby={`lesson-${lesson.slug}-summary`}
                         className="group flex flex-col gap-3 p-4 transition-colors hover:bg-secondary/60 focus-visible:bg-secondary/60 focus-visible:outline-none sm:flex-row sm:items-center sm:gap-4 sm:px-5"
                       >
                         <span
@@ -134,8 +136,8 @@ async function PathContent({ params }: { params: Promise<{ pathSlug: string }> }
                           {done ? <CheckCircle2 className="size-4" /> : numberOf.get(lesson.id)}
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block font-medium group-hover:underline">{lesson.title}</span>
-                          <span className="block text-sm text-muted-foreground">{lesson.summary}</span>
+                          <span id={`lesson-${lesson.slug}-title`} className="block font-medium group-hover:underline">{lesson.title}</span>
+                          <span id={`lesson-${lesson.slug}-summary`} className="block text-sm text-muted-foreground">{lesson.summary}</span>
                         </span>
                         <span className="flex items-center gap-3 sm:justify-end">
                           <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
