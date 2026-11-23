@@ -45,6 +45,48 @@ export const ref = {
     url: "https://openlibrary.org/works/OL2863294W",
     kind: "textbook",
   } satisfies Resource,
+  rp2350Datasheet: {
+    title: "RP2350 Datasheet",
+    publisher: "Raspberry Pi Ltd",
+    url: "https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf",
+    kind: "datasheet",
+  } satisfies Resource,
+  pico2wDatasheet: {
+    title: "Raspberry Pi Pico 2 W Datasheet",
+    publisher: "Raspberry Pi Ltd",
+    url: "https://datasheets.raspberrypi.com/picow/pico-2-w-datasheet.pdf",
+    kind: "datasheet",
+  } satisfies Resource,
+  gccInstrumentation: {
+    title: "GCC: Program Instrumentation Options (-fsanitize)",
+    publisher: "Free Software Foundation",
+    url: "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html",
+    kind: "reference",
+  } satisfies Resource,
+  asan: {
+    title: "AddressSanitizer",
+    publisher: "Google Sanitizers project",
+    url: "https://github.com/google/sanitizers/wiki/AddressSanitizer",
+    kind: "reference",
+  } satisfies Resource,
+  gdbManual: {
+    title: "Debugging with GDB",
+    publisher: "Free Software Foundation",
+    url: "https://sourceware.org/gdb/current/onlinedocs/gdb/",
+    kind: "reference",
+  } satisfies Resource,
+  certC: {
+    title: "SEI CERT C Coding Standard",
+    publisher: "Carnegie Mellon University, Software Engineering Institute",
+    url: "https://wiki.sei.cmu.edu/confluence/display/c/SEI+CERT+C+Coding+Standard",
+    kind: "standard",
+  } satisfies Resource,
+  cwe: (id: number, title: string): Resource => ({
+    title: `CWE-${id}: ${title}`,
+    publisher: "MITRE",
+    url: `https://cwe.mitre.org/data/definitions/${id}.html`,
+    kind: "standard",
+  }),
   memfaultZeroToMain: {
     title: "Zero to main(): Bare metal C",
     publisher: "Memfault Interrupt",

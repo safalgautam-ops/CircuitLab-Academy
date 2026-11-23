@@ -1,0 +1,92 @@
+import type { LessonContent } from "../../src/domain/learning/content-schema";
+import { ref } from "./shared";
+
+export const memoryMapOfACProgram: LessonContent = {
+  slug: "memory-map-of-a-c-program",
+  title: "Where your variables live: the memory map",
+  summary: "The five regions a C program uses (code, read-only data, initialised data, zeroed data, stack and heap), and how they are split between flash and RAM on a microcontroller like the RP2350.",
+  estimatedMinutes: 28,
+  reviewStatus: "draft",
+  objectives: [
+    "Name the memory regions of a C program and say what goes in each.",
+    "Predict whether a given variable ends up in flash or RAM on a microcontroller.",
+    "Explain what startup code does to .data and .bss before main() runs.",
+  ],
+  prerequisites: ["make-and-reproducible-builds", "program-structure-and-storage"],
+  blocks: [
+    { type: "heading", text: "Why the memory map matters" },
+    { type: "paragraph", text: "Every variable and every line of code you write has to be stored somewhere. On a PC you rarely care where, because there are gigabytes of memory and an operating system to manage it. On a microcontroller there are two very different kinds of memory: flash, which keeps its contents when the power is off but is slow to change, and RAM, which is fast but forgets everything at power-off. Knowing which of your variables go where explains why some firmware runs out of RAM, why a constant table should be marked const, and where to look when you read a firmware image later in the security path." },
+    { type: "key-terms", terms: [
+      { term: "Flash", meaning: "Non-volatile memory that keeps its contents with the power off. Holds the program and constant data. The Pico 2 W has 4 MB." },
+      { term: "RAM (SRAM)", meaning: "Fast memory that loses its contents at power-off. Holds variables while the program runs. The RP2350 has 520 kB." },
+      { term: "Section", meaning: "A named region the compiler and linker use to group things, such as .text for code or .bss for zeroed variables." },
+      { term: ".text and .rodata", meaning: "Machine code (.text) and read-only data such as const tables and string literals (.rodata). Both can stay in flash." },
+      { term: ".data", meaning: "Global and static variables that start with a non-zero value. Their starting values are stored in flash and copied to RAM at startup." },
+      { term: ".bss", meaning: "Global and static variables that start at zero. Only their size is recorded; startup code clears that much RAM." },
+      { term: "Stack and heap", meaning: "RAM areas used while running: the stack for local variables and function calls, the heap for memory requested with malloc." },
+    ] },
+    { type: "heading", text: "The regions of a C program" },
+    { type: "paragraph", text: "The compiler sorts everything in your program into sections, and the linker places each section in memory using the linker script you met in the build lesson. The rule for each variable depends on two questions: does it live for the whole program (globals and static variables) or only during a function call (locals), and does it start with a value?" },
+    { type: "table", caption: "What goes where on a microcontroller", headers: ["Section", "Holds", "Example", "Stored in"], rows: [
+      [".text", "Machine code", "the body of main()", "Flash"],
+      [".rodata", "Constants, string literals", "const uint8_t table[4] = {1,2,4,8};", "Flash"],
+      [".data", "Globals and statics with a starting value", "uint32_t boot_count = 7;", "Value in flash, copied to RAM"],
+      [".bss", "Globals and statics starting at zero", "uint32_t samples[256];", "RAM (cleared at startup)"],
+      ["stack", "Local variables, return addresses", "uint32_t local = 3; inside a function", "RAM"],
+      ["heap", "Memory from malloc", "malloc(64)", "RAM"],
+    ] },
+    { type: "heading", text: "Seeing it on your PC" },
+    { type: "paragraph", text: "You can watch this happen with an ordinary program. The one below declares one of each kind of variable and prints where each one landed. The exact numbers depend on your machine, but the order is the same every time." },
+    { type: "code", language: "c", filename: "layout.c", code: "#include <stdio.h>\n#include <stdint.h>\n#include <stdlib.h>\n\nconst uint8_t table[4] = {1, 2, 4, 8};  /* read-only data */\nuint32_t boot_count = 7;                /* initialised data */\nuint32_t samples[256];                  /* zero-initialised: bss */\n\nint main(void) {\n    uint32_t local = 3;                     /* stack */\n    uint32_t *dyn = malloc(sizeof *dyn);    /* heap */\n    if (dyn == NULL) return 1;\n    printf(\"code    main()     %p\\n\", (void *)main);\n    printf(\"rodata  table      %p\\n\", (void *)table);\n    printf(\"data    boot_count %p\\n\", (void *)&boot_count);\n    printf(\"bss     samples    %p\\n\", (void *)samples);\n    printf(\"heap    *dyn       %p\\n\", (void *)dyn);\n    printf(\"stack   local      %p\\n\", (void *)&local);\n    free(dyn);\n    return 0;\n}\n", caption: "One variable of each kind. %p prints an address; casting function pointers to void * is a common GCC extension used here only for printing." },
+    { type: "code", language: "bash", filename: "terminal", code: "$ gcc -std=c11 -Wall -Wextra -O0 -no-pie layout.c -o layout && ./layout\ncode    main()     0x401166\nrodata  table      0x402004\ndata    boot_count 0x404030\nbss     samples    0x404060\nheap    *dyn       0x1025b010\nstack   local      0x7ffe281524ec\n\n$ size layout\n   text    data     bss     dec     hex filename\n   2003     588    1056    3647     e3f layout\n", caption: "A real run on x86-64 Linux. Code, then read-only data, data and bss sit low; the heap above them; the stack far higher. The 256-word samples array is the 1024 bytes in bss. Your addresses will differ." },
+    { type: "heading", text: "What startup code does before main()" },
+    { type: "paragraph", text: "On a microcontroller there is no operating system to set up memory, so a small piece of startup code runs first, straight after reset. It copies the starting values of every .data variable from flash into their places in RAM, then writes zeros over the whole .bss area. Only then does it call main(). This is why a global that you declare with = 7 really is 7 when main() starts, and why an uninitialised global is guaranteed to be 0. You will write this startup code yourself in the register course." },
+    { type: "paragraph", text: "On the RP2350, flash is reached through the execute-in-place (XIP) window starting at address 0x10000000, and SRAM starts at 0x20000000, according to the RP2350 datasheet's address map. So in a Pico 2 firmware image, .text and .rodata sit at addresses around 0x10000000, and .data, .bss, the heap and the stack sit around 0x20000000." },
+    { type: "callout", tone: "info", title: "Why const saves RAM", text: "A table declared const uint8_t lut[256] = {...}; goes in .rodata and can stay in flash. The same table without const goes in .data, so it takes 256 bytes of flash for the starting values and another 256 bytes of RAM for the copy. On a chip with little RAM, marking lookup tables and strings const is one of the cheapest wins there is." },
+    { type: "reasoning", title: "How to decide where a variable lives", points: [
+      { claim: "First ask how long it lives.", explanation: "Locals live on the stack during their function call. Globals and statics live for the whole program, so they go in .data, .bss or .rodata." },
+      { claim: "Then ask whether it can change and what it starts as.", explanation: "Constant data goes in .rodata (flash). Changeable data with a non-zero start goes in .data (flash copy plus RAM). Changeable data starting at zero goes in .bss (RAM only)." },
+      { claim: "Flash use and RAM use are counted differently.", explanation: "Flash holds .text, .rodata and the starting values of .data. RAM holds .data, .bss, the stack and the heap." },
+    ] },
+    { type: "worked-example", title: "Counting flash and RAM for four declarations", problem: "A firmware file contains, at file scope: const char banner[] = \"Pico ready\"; (11 bytes including the terminating zero), uint8_t rx_buffer[512]; uint16_t threshold = 300; and static uint32_t ticks;. Ignoring code, how many bytes of flash and of RAM do these variables use?", steps: [
+      "banner is const, so it goes in .rodata: 11 bytes of flash, no RAM.",
+      "rx_buffer starts at zero, so it goes in .bss: 512 bytes of RAM, no flash for its contents.",
+      "threshold has a starting value, so it goes in .data: 2 bytes of flash for the value 300 and 2 bytes of RAM for the working copy.",
+      "ticks is static with no starting value, so it is zero and goes in .bss: 4 bytes of RAM.",
+      "Flash: 11 + 2 = 13 bytes. RAM: 512 + 2 + 4 = 518 bytes.",
+    ], answer: "About 13 bytes of flash and 518 bytes of RAM (the linker may add a few bytes of padding for alignment). The 512-byte buffer dominates RAM use, which is typical: buffers, not code, are what usually fill a small chip's RAM." },
+    { type: "callout", tone: "warning", title: "Common mistakes", text: "Forgetting const on a large table, so it is copied into RAM for nothing. Assuming a local variable starts at zero: only globals and statics are cleared; a local holds whatever was on the stack before. Expecting RAM contents to survive a power cycle. Reading only the text column of size and forgetting that data and bss are what fill RAM." },
+    { type: "callout", tone: "security", title: "Why this matters for security", text: "When you analyse a firmware image later in this curriculum, the .rodata section is where strings, lookup tables and sometimes hard-coded keys or passwords sit, in plain view in the flash dump. Developers who keep secrets in const arrays are putting them in the easiest place to read. Knowing the memory map tells you both where to look and why secrets should never be stored that way." },
+    { type: "heading", text: "Key takeaways" },
+    { type: "list", style: "bullet", items: [
+      "Code and constants (.text, .rodata) live in flash; variables live in RAM.",
+      ".data variables have their starting values in flash and are copied to RAM at startup; .bss variables are simply cleared to zero.",
+      "Locals use the stack; malloc uses the heap; both are in RAM.",
+      "On the RP2350, flash (XIP) starts at 0x10000000 and SRAM at 0x20000000.",
+      "Mark constant tables const to keep them out of RAM.",
+    ] },
+  ],
+  resources: [ref.rp2350Datasheet, ref.pico2wDatasheet, ref.memfaultZeroToMain, ref.ldManual, ref.cRef("storage duration and linkage", "language/storage_duration")],
+  assessment: {
+    title: "Checkpoint: the memory map",
+    passingPercent: 67,
+    questions: [
+      { id: "bss", type: "single-choice", prompt: "A global declared as uint32_t counter; with no starting value goes in which section?", options: [
+        { id: "text", text: ".text" },
+        { id: "data", text: ".data" },
+        { id: "bss", text: ".bss" },
+      ], correctOptionId: "bss", explanation: "Globals with no starting value are zero-initialised and go in .bss, which startup code clears." },
+      { id: "const-flash", type: "single-choice", prompt: "Why does adding const to a large lookup table save RAM on a microcontroller?", options: [
+        { id: "a", text: "const tables go in .rodata and can stay in flash instead of being copied to RAM" },
+        { id: "b", text: "const makes the table smaller" },
+        { id: "c", text: "const tables are compressed by the compiler" },
+      ], correctOptionId: "a", explanation: "Without const the table is in .data, so its values are stored in flash and copied into RAM as well." },
+      { id: "ram-count", type: "numeric", prompt: "At file scope: uint8_t buf[100]; uint16_t level = 5; const uint8_t id[8] = {0}; How many bytes of RAM do these use, ignoring padding?", unit: "bytes", answer: 102, relativeTolerance: 0, explanation: "buf is .bss (100 bytes RAM), level is .data (2 bytes RAM), id is const .rodata (flash only). 100 + 2 = 102." },
+      { id: "startup", type: "single-choice", prompt: "What does startup code do before calling main() on a bare-metal chip?", options: [
+        { id: "a", text: "Copies .data starting values from flash to RAM and clears .bss to zero" },
+        { id: "b", text: "Downloads the program from the internet" },
+        { id: "c", text: "Nothing; main() runs first" },
+      ], correctOptionId: "a", explanation: "Without an operating system, startup code must prepare .data and .bss so globals have their promised starting values." },
+    ],
+  },
+};
