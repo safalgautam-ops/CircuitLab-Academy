@@ -1,4 +1,4 @@
-import { AlertTriangle, BookA, Brain, Calculator, History, Info, Lightbulb, ShieldAlert, ShieldCheck, Sigma, type LucideIcon } from "lucide-react";
+import { AlertTriangle, BookA, Brain, Calculator, History, Info, Lightbulb, ShieldAlert, ShieldCheck, Sigma, Terminal, type LucideIcon } from "lucide-react";
 import type { LessonBlock } from "@/domain/learning/content-schema";
 import { cn } from "@/lib/utils";
 import { LessonDiagram } from "./diagrams";
@@ -199,6 +199,20 @@ function Block({ block }: { block: LessonBlock }) {
             <span className="font-semibold">Answer: </span>{block.answer}
           </p>
         </section>
+      );
+    case "code":
+      return (
+        <figure className="overflow-hidden rounded-xl border bg-[#0d1117] text-[#e6edf3] shadow-card">
+          <figcaption className="flex items-center gap-2 border-b border-white/10 px-4 py-2 text-xs text-white/70">
+            <Terminal className="size-3.5" aria-hidden="true" />
+            <span className="font-mono">{block.filename ?? block.language}</span>
+            {block.filename && <span className="ml-auto font-mono uppercase tracking-wide text-white/40">{block.language}</span>}
+          </figcaption>
+          <pre className="overflow-x-auto px-4 py-3 text-[0.85rem] leading-6">
+            <code className="font-mono">{block.code}</code>
+          </pre>
+          {block.caption && <p className="border-t border-white/10 px-4 py-2 text-xs text-white/60">{block.caption}</p>}
+        </figure>
       );
   }
 }

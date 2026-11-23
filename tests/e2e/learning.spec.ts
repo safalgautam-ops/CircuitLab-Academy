@@ -50,6 +50,18 @@ test.describe("signed-in reader", () => {
     await page.goto("/learn/electronics-foundations/does-not-exist");
     await expect(page.getByRole("heading", { name: "Not found" })).toBeVisible();
   });
+
+  test("opens the Embedded C path and renders code listings in a lesson", async ({ page }) => {
+    await page.goto("/learn/embedded-c-programming");
+    await expect(page.getByRole("heading", { level: 1, name: "Embedded C Programming" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "C Programming for Embedded Development" })).toBeVisible();
+    await page.getByRole("link", { name: /From source code to a running program/ }).first().click();
+    await expect(page).toHaveURL(/\/learn\/embedded-c-programming\/the-build-process$/);
+    const listing = page.locator("figure").filter({ hasText: "#define LED_COUNT 8" });
+    await expect(listing).toBeVisible();
+    await expect(listing.locator("figcaption")).toContainText("main.c");
+    await expect(listing.locator("pre code")).toContainText("int main(void)");
+  });
 });
 
 test("learner signs up, verifies theory with a checkpoint and keeps progress across sessions", async ({ page }) => {
