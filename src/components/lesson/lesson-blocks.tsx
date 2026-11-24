@@ -1,4 +1,4 @@
-import { AlertTriangle, Calculator, History, Info, Lightbulb, ShieldAlert, ShieldCheck, Sigma, type LucideIcon } from "lucide-react";
+import { AlertTriangle, Brain, Calculator, History, Info, Lightbulb, ShieldAlert, ShieldCheck, Sigma, type LucideIcon } from "lucide-react";
 import type { LessonBlock } from "@/domain/learning/content-schema";
 import { cn } from "@/lib/utils";
 import { LessonDiagram } from "./diagrams";
@@ -147,6 +147,26 @@ function Block({ block }: { block: LessonBlock }) {
           <pre role="img" aria-label={block.alt} className="overflow-x-auto font-mono text-[0.8125rem] leading-5">{block.art}</pre>
           <figcaption className="text-sm leading-6 text-muted-foreground">{block.caption}</figcaption>
         </figure>
+      );
+    case "reasoning":
+      return (
+        <section aria-label={`Why it works: ${block.title}`} className="rounded-xl border border-brand-200 bg-brand-50/50 p-4 text-base leading-7 sm:p-5">
+          <p className="flex items-center gap-2 font-semibold">
+            <Brain className="size-4 text-brand-700" aria-hidden="true" />
+            <span><span className="eyebrow mr-2 align-middle">Why it works</span>{block.title}</span>
+          </p>
+          <ol className="mt-3 flex flex-col gap-3">
+            {block.points.map((point, i) => (
+              <li key={i} className="flex gap-3">
+                <span aria-hidden="true" className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-card font-mono text-xs text-brand-700 shadow-card">{i + 1}</span>
+                <span>
+                  <span className="font-medium">{point.claim}</span>{" "}
+                  <span className="text-foreground/85">{point.explanation}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
       );
     case "worked-example":
       return (
