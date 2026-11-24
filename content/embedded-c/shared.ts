@@ -57,6 +57,30 @@ export const ref = {
     url: "https://datasheets.raspberrypi.com/picow/pico-2-w-datasheet.pdf",
     kind: "datasheet",
   } satisfies Resource,
+  armv8m: {
+    title: "Armv8-M Architecture Reference Manual",
+    publisher: "Arm Ltd",
+    url: "https://developer.arm.com/documentation/ddi0553/latest",
+    kind: "reference",
+  } satisfies Resource,
+  uf2Spec: {
+    title: "USB Flashing Format (UF2) specification",
+    publisher: "Microsoft",
+    url: "https://github.com/microsoft/uf2",
+    kind: "reference",
+  } satisfies Resource,
+  binutilsSize: {
+    title: "GNU Binutils: size",
+    publisher: "Sourceware / Binutils",
+    url: "https://sourceware.org/binutils/docs/binutils/size.html",
+    kind: "reference",
+  } satisfies Resource,
+  gccFunctionAttributes: {
+    title: "GCC: Common Function Attributes (section, weak, alias, used)",
+    publisher: "Free Software Foundation",
+    url: "https://gcc.gnu.org/onlinedocs/gcc/Common-Function-Attributes.html",
+    kind: "reference",
+  } satisfies Resource,
   gccInstrumentation: {
     title: "GCC: Program Instrumentation Options (-fsanitize)",
     publisher: "Free Software Foundation",
