@@ -64,6 +64,15 @@ export const voltageCurrentResistance: LessonContent = {
       result: "I = n q A v_d",
     },
     {
+      type: "reasoning",
+      title: "Why I = nqAv_d makes sense",
+      points: [
+        { claim: "Current counts charge per second.", explanation: "So it has to grow with how many carriers there are (n), how much charge each one carries (q) and how fast they move (v_d)." },
+        { claim: "A wider wire passes more carriers at once.", explanation: "Double the area A and twice as many carriers cross the end every second, so the current doubles at the same drift speed." },
+        { claim: "That is why the drift speed comes out tiny.", explanation: "Copper has an enormous number of free electrons, so only a very slow drift is needed to carry a whole ampere." },
+      ],
+    },
+    {
       type: "worked-example",
       title: "How fast do electrons drift?",
       problem: "A copper wire with a cross-section of 1.0 mm² carries 1.0 A. Copper has about 8.34 × 10²⁸ free electrons per cubic metre, one per atom (OpenStax Example 9.3 derives this from copper's density). How fast do the electrons drift?",
@@ -99,6 +108,14 @@ export const voltageCurrentResistance: LessonContent = {
         { symbol: "V", meaning: "potential difference", unit: "volt (V)" },
         { symbol: "W", meaning: "energy transferred", unit: "joule (J)" },
         { symbol: "q", meaning: "charge moved", unit: "coulomb (C)" },
+      ],
+    },
+    {
+      type: "reasoning",
+      title: "Why energy is charge times voltage",
+      points: [
+        { claim: "A volt is a joule per coulomb.", explanation: "So every coulomb that goes through a 9 V battery picks up 9 J." },
+        { claim: "Energy adds up coulomb by coulomb.", explanation: "Move twice the charge and you deliver twice the energy, which is all W = qV says." },
       ],
     },
     {
