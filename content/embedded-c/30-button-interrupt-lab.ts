@@ -1,0 +1,89 @@
+import type { LessonContent } from "../../src/domain/learning/content-schema";
+import { ref } from "./shared";
+
+export const buttonInterruptLab: LessonContent = {
+  slug: "button-interrupt-lab",
+  title: "Lab: a button interrupt, contact bounce and debouncing",
+  summary: "Extend the bare-metal program with a full vector table and a GPIO interrupt, watch a single button press produce several interrupts on the logic analyzer, then fix it by deferring work from the handler to main().",
+  estimatedMinutes: 60,
+  reviewStatus: "draft",
+  objectives: [
+    "Add interrupt vectors to your own startup code and point VTOR at the table.",
+    "Enable a GPIO edge interrupt through the peripheral, the NVIC and PRIMASK, and handle it.",
+    "Measure contact bounce with a logic analyzer and remove its effect with a debounce that runs outside the handler.",
+  ],
+  prerequisites: ["shared-data-and-race-conditions", "bare-metal-blink-lab"],
+  blocks: [
+    { type: "heading", text: "Lab objective" },
+    { type: "paragraph", text: "You will make the Pico 2 W react to a button through an interrupt, with no polling and no SDK. Then you will see why the first, obvious version misbehaves: a mechanical switch does not make one clean contact. Its metal parts bounce for a few milliseconds, and the interrupt faithfully reports every bounce. Measuring that with the logic analyzer, and fixing it properly, uses everything from this module." },
+    { type: "key-terms", terms: [
+      { term: "Contact bounce", meaning: "The rapid on-off chatter of a mechanical switch's contacts for a short time after they meet or separate." },
+      { term: "Debouncing", meaning: "Ignoring changes for a short time after the first one, so one press counts once." },
+      { term: "VTOR", meaning: "Vector Table Offset Register (0xE000ED08). It tells the processor where the vector table is." },
+      { term: "WFI", meaning: "Wait For Interrupt: an instruction that puts the processor to sleep until an interrupt is pending." },
+      { term: "Deferred work", meaning: "Doing only the urgent part in the handler and leaving the rest for main()." },
+    ] },
+    { type: "heading", text: "Wiring" },
+    { type: "table", caption: "Same circuit as the register blink lab, plus the logic analyzer", headers: ["From", "To", "Notes"], rows: [
+      ["GP15 (pin 20)", "330 Ohm resistor, then LED anode", "LED cathode to GND (pin 18)"],
+      ["GP14 (pin 19)", "Button, other side to GND (pin 18)", "Internal pull-up, pressed = 0 V"],
+      ["Logic analyzer CH0", "GP14", "Shows the bounce"],
+      ["Logic analyzer CH1", "GP15", "Shows each interrupt's effect"],
+      ["Logic analyzer GND", "GND (pin 38 or any GND)", "Connect ground first"],
+    ] },
+    { type: "heading", text: "The files" },
+    { type: "paragraph", text: "Start from the bare-metal lab folder. memmap.ld, uf2.py and the Makefile stay exactly the same. startup.c gains the full set of system exception vectors, the interrupt vectors up to IRQ 21, and one line that sets VTOR. main.c is new." },
+    { type: "code", language: "ld", filename: "memmap.ld", code: "/* Linker script for a bare-metal RP2350 program (Arm, Secure, no SDK). */\nENTRY(Reset_Handler)\n\nMEMORY\n{\n    FLASH (rx)  : ORIGIN = 0x10000000, LENGTH = 4M\n    RAM   (rwx) : ORIGIN = 0x20000000, LENGTH = 512K\n}\n\n/* The stack starts at the top of RAM and grows down. */\n__stack_top = ORIGIN(RAM) + LENGTH(RAM);\n\nSECTIONS\n{\n    .text :\n    {\n        KEEP(*(.vectors))       /* vector table first: the bootrom reads it at 0x10000000 */\n        KEEP(*(.image_def))     /* IMAGE_DEF block, must be within the first 4 kB */\n        *(.text*)\n        *(.rodata*)\n        . = ALIGN(4);\n    } > FLASH\n\n    .data :\n    {\n        __data_start = .;\n        *(.data*)\n        . = ALIGN(4);\n        __data_end = .;\n    } > RAM AT > FLASH\n    __data_load = LOADADDR(.data);\n\n    .bss (NOLOAD) :\n    {\n        __bss_start = .;\n        *(.bss*)\n        *(COMMON)\n        . = ALIGN(4);\n        __bss_end = .;\n    } > RAM\n}\n", caption: "Unchanged from the bare-metal lab." },
+    { type: "code", language: "c", filename: "startup.c", code: "#include <stdint.h>\n\nextern uint32_t __stack_top;\nextern uint32_t __data_start, __data_end, __data_load;\nextern uint32_t __bss_start, __bss_end;\n\nint main(void);\nvoid Reset_Handler(void);\nvoid Default_Handler(void);\n\n/* Every handler is a weak alias of Default_Handler. Defining a function\n   with the same name anywhere in the program replaces it. */\n#define WEAK_HANDLER(name) void name(void) __attribute__((weak, alias(\"Default_Handler\")))\nWEAK_HANDLER(NMI_Handler);\nWEAK_HANDLER(HardFault_Handler);\nWEAK_HANDLER(MemManage_Handler);\nWEAK_HANDLER(BusFault_Handler);\nWEAK_HANDLER(UsageFault_Handler);\nWEAK_HANDLER(SecureFault_Handler);\nWEAK_HANDLER(SVC_Handler);\nWEAK_HANDLER(DebugMon_Handler);\nWEAK_HANDLER(PendSV_Handler);\nWEAK_HANDLER(SysTick_Handler);\nWEAK_HANDLER(IO_IRQ_BANK0_Handler);\n\n/* Words 0-15: stack pointer and the Cortex-M system exceptions.\n   Words 16 and up: external interrupts, IRQ n at word 16 + n\n   (RP2350 datasheet, section 3.2, Table 95). */\n__attribute__((section(\".vectors\"), used))\nstatic const void *const vector_table[16 + 22] = {\n    [0]  = &__stack_top,\n    [1]  = Reset_Handler,\n    [2]  = NMI_Handler,\n    [3]  = HardFault_Handler,\n    [4]  = MemManage_Handler,\n    [5]  = BusFault_Handler,\n    [6]  = UsageFault_Handler,\n    [7]  = SecureFault_Handler,\n    [11] = SVC_Handler,\n    [12] = DebugMon_Handler,\n    [14] = PendSV_Handler,\n    [15] = SysTick_Handler,\n    [16 + 0 ... 16 + 20] = Default_Handler,   /* IRQ 0 to 20, unused (GCC range syntax) */\n    [16 + 21] = IO_IRQ_BANK0_Handler,         /* IRQ 21: GPIO bank 0 */\n};\n\n/* Minimum Arm IMAGE_DEF, RP2350 datasheet section 5.9.5.1, Table 503. */\n__attribute__((section(\".image_def\"), used))\nstatic const uint32_t image_def[5] = {\n    0xffffded3u, 0x10210142u, 0x000001ffu, 0x00000000u, 0xab123579u,\n};\n\n#define SCB_VTOR (*(volatile uint32_t *)0xe000ed08u)\n\nvoid Reset_Handler(void) {\n    /* Tell the processor where our vector table is, so interrupts use it. */\n    SCB_VTOR = (uint32_t)(uintptr_t)vector_table;\n\n    uint32_t *src = &__data_load;\n    for (uint32_t *dst = &__data_start; dst < &__data_end; ) {\n        *dst++ = *src++;\n    }\n    for (uint32_t *dst = &__bss_start; dst < &__bss_end; ) {\n        *dst++ = 0;\n    }\n    main();\n    for (;;) { }\n}\n\nvoid Default_Handler(void) {\n    for (;;) { }\n}\n", caption: "The table now has 38 entries: 16 for the processor and IRQ 0 to 21. Unused words 8 to 10 and 13 are reserved by Arm and left as zero. The [a ... b] range form is a GCC extension that fills several entries at once." },
+    { type: "callout", tone: "info", title: "Why set VTOR?", text: "The processor finds handlers through VTOR. The bootrom entered our program through the vector table's first two words, but nothing guarantees it left VTOR pointing at our table. Writing the table's address into VTOR before enabling any interrupt removes the doubt." },
+    { type: "code", language: "c", filename: "main.c", code: "/* Cortex-M33 only: uses the cpsid, cpsie and wfi instructions. */\n#include <stdint.h>\n\n#define REG(addr) (*(volatile uint32_t *)(uintptr_t)(addr))\n\n#define RESETS_BASE      0x40020000u\n#define IO_BANK0_BASE    0x40028000u\n#define PADS_BANK0_BASE  0x40038000u\n#define SIO_BASE         0xd0000000u\n#define PPB_BASE         0xe0000000u   /* Cortex-M33 private registers */\n\n#define RESETS_RESET_DONE  REG(RESETS_BASE + 0x8u)\n#define RESETS_CLR         REG(RESETS_BASE + 0x3000u)\n#define RESET_IO_BANK0     (1u << 6)\n#define RESET_PADS_BANK0   (1u << 9)\n\n#define SIO_GPIO_IN        REG(SIO_BASE + 0x004u)\n#define SIO_GPIO_OUT_XOR   REG(SIO_BASE + 0x028u)\n#define SIO_GPIO_OE_SET    REG(SIO_BASE + 0x038u)\n\n#define GPIO_CTRL(n)       REG(IO_BANK0_BASE + 0x004u + 8u * (n))\n#define PAD_CTRL(n)        REG(PADS_BANK0_BASE + 0x004u + 4u * (n))\n#define PAD_PUE            (1u << 3)\n#define PAD_IE             (1u << 6)\n#define PAD_OD             (1u << 7)\n#define PAD_ISO            (1u << 8)\n#define FUNC_SIO           5u\n\n/* GPIO interrupt registers: 4 bits per pin, 8 pins per register. */\n#define IO_INTR1           REG(IO_BANK0_BASE + 0x234u)   /* GPIO 8-15 raw */\n#define IO_PROC0_INTE1     REG(IO_BANK0_BASE + 0x24cu)   /* GPIO 8-15 enable */\n#define GP14_EDGE_LOW      (1u << ((14u - 8u) * 4u + 2u)) /* bit 26 */\n\n#define NVIC_ISER0         REG(PPB_BASE + 0xe100u)   /* set-enable */\n#define NVIC_ICPR0         REG(PPB_BASE + 0xe280u)   /* clear-pending */\n#define IO_IRQ_BANK0       21u\n\n#define LED_PIN    15u\n#define BUTTON_PIN 14u\n\n/* 0: the interrupt toggles the LED directly (shows contact bounce).\n   1: the interrupt only reports the press; main() debounces it. */\n#define DEBOUNCE 0\n\n/* Shared between the interrupt handler and main(), so volatile. */\nstatic volatile uint32_t edge_count;\nstatic volatile uint32_t press_pending;\n\nuint32_t debounce_loops = 100000u;   /* about 20 ms: calibrate as in the last lab */\n\nstatic void delay_loops(uint32_t n) {\n    for (volatile uint32_t i = 0; i < n; i++) { }\n}\n\nstatic void gpio_to_sio(uint32_t pin, uint32_t pad_bits) {\n    PAD_CTRL(pin) = (PAD_CTRL(pin) & ~PAD_OD) | PAD_IE | pad_bits;\n    GPIO_CTRL(pin) = FUNC_SIO;\n    PAD_CTRL(pin) &= ~PAD_ISO;\n}\n\n/* Runs when GP14 sees a falling edge (button pressed). Keep it short. */\nvoid IO_IRQ_BANK0_Handler(void) {\n    IO_INTR1 = GP14_EDGE_LOW;    /* write 1 to clear the latched edge */\n    edge_count++;\n#if DEBOUNCE\n    IO_PROC0_INTE1 &= ~GP14_EDGE_LOW;   /* ignore the bounces that follow */\n    press_pending = 1;\n#else\n    SIO_GPIO_OUT_XOR = 1u << LED_PIN;\n#endif\n}\n\nint main(void) {\n    RESETS_CLR = RESET_IO_BANK0 | RESET_PADS_BANK0;\n    while ((RESETS_RESET_DONE & (RESET_IO_BANK0 | RESET_PADS_BANK0)) !=\n           (RESET_IO_BANK0 | RESET_PADS_BANK0)) { }\n\n    gpio_to_sio(LED_PIN, 0);\n    gpio_to_sio(BUTTON_PIN, PAD_PUE);\n    SIO_GPIO_OE_SET = 1u << LED_PIN;\n\n    IO_INTR1 = GP14_EDGE_LOW;            /* discard any old edge */\n    IO_PROC0_INTE1 |= GP14_EDGE_LOW;     /* GPIO block: raise IRQ 21 */\n    NVIC_ICPR0 = 1u << IO_IRQ_BANK0;     /* NVIC: clear a stale pending */\n    NVIC_ISER0 = 1u << IO_IRQ_BANK0;     /* NVIC: enable IRQ 21 */\n    __asm volatile (\"cpsie i\" ::: \"memory\");   /* processor: allow IRQs */\n\n    for (;;) {\n        /* Check the flag with interrupts masked, then sleep. A pending\n           interrupt still wakes wfi while masked, so a press that arrives\n           between the check and the wfi cannot be missed. */\n        __asm volatile (\"cpsid i\" ::: \"memory\");\n        if (!press_pending) {\n            __asm volatile (\"wfi\");\n        }\n        __asm volatile (\"cpsie i\" ::: \"memory\");  /* the handler runs here */\n\n        if (press_pending) {\n            press_pending = 0;\n            delay_loops(debounce_loops);          /* let the contacts settle */\n            if ((SIO_GPIO_IN & (1u << BUTTON_PIN)) == 0) {\n                SIO_GPIO_OUT_XOR = 1u << LED_PIN; /* still pressed: real press */\n            }\n            IO_INTR1 = GP14_EDGE_LOW;             /* drop edges from the bounce */\n            IO_PROC0_INTE1 |= GP14_EDGE_LOW;      /* listen again */\n        }\n    }\n}\n", caption: "Compiles without warnings for Cortex-M33 with DEBOUNCE set to 0 or 1, at -O0, -O1, -O2 and -Os (GCC 16.2), and links with startup.c and memmap.ld." },
+    { type: "heading", text: "Part 1: see the bounce" },
+    { type: "list", style: "numbered", items: [
+      "Leave DEBOUNCE at 0. Run make, hold BOOTSEL, plug in, and copy blink.uf2 to the RP2350 drive.",
+      "Press the button about twenty times, slowly. Each falling edge toggles the LED inside the handler.",
+      "Note how often a press seems to do nothing, or flickers. Two edges toggle the LED twice, back to where it was.",
+      "Start a PulseView capture at 2 MHz or more, triggered on a falling edge of CH0, and press once. Zoom in on GP14 around the press.",
+    ] },
+    { type: "paragraph", text: "On the capture you should see GP14 fall, jump back up, and fall again several times before it settles, and GP15 toggle once for each falling edge. Measure, with PulseView's cursors, how long the chatter lasts from the first edge to the last. Repeat for five presses and write the longest time down. It is a physical measurement of your switch, and it varies from switch to switch and press to press." },
+    { type: "heading", text: "Part 2: debounce outside the handler" },
+    { type: "paragraph", text: "Change DEBOUNCE to 1 and rebuild. Now the handler does only three quick things: it clears the edge, counts it and switches its own interrupt off, then sets press_pending. main() wakes up, waits debounce_loops passes (aim for about 20 ms: use the time per pass you measured in the bare-metal lab), checks that the button is still pressed, toggles the LED, clears any edges that arrived during the wait, and switches the interrupt back on." },
+    { type: "reasoning", title: "Why this design is free of races", points: [
+      { claim: "press_pending has only one writer at a time.", explanation: "The handler sets it and then disables its own interrupt, so it cannot run again until main() has cleared the flag and re-enabled it." },
+      { claim: "The check before sleeping is masked.", explanation: "main() reads press_pending with interrupts blocked. If an interrupt is pending, wfi returns at once, and the handler runs as soon as cpsie i unmasks it." },
+      { claim: "Release bounces are filtered too.", explanation: "Bounces when the button is let go also create falling edges, but after the wait the pin reads 1, so main() ignores them." },
+    ] },
+    { type: "worked-example", title: "Choosing debounce_loops", problem: "In the bare-metal lab you measured 0.16 microseconds per delay loop pass. (Use your own number.) Your longest measured bounce was 3 ms, and you want a wait of about 20 ms to leave a wide margin. What should debounce_loops be?", steps: [
+      "20 ms is 20000 microseconds.",
+      "Passes = 20000 / 0.16 = 125000.",
+      "Check the margin: 20 ms is more than six times the longest bounce you measured, but still short enough that a press feels instant.",
+    ], answer: "About 125000 passes. Measure the result: with DEBOUNCE 1, GP15 should change exactly once per press, about 20 ms after the first falling edge on GP14." },
+    { type: "heading", text: "Expected results" },
+    { type: "list", style: "bullet", items: [
+      "DEBOUNCE 0: GP15 toggles once for every bounce, so some presses appear to do nothing.",
+      "DEBOUNCE 1: exactly one toggle per press, a short fixed delay after the first edge.",
+      "Between presses the processor sleeps in wfi.",
+    ] },
+    { type: "callout", tone: "warning", title: "Troubleshooting", text: "Nothing happens on a press: check the three switches in order. Does INTR1 bit 26 latch (the edge reaches IO_BANK0)? Is PROC0_INTE1 bit 26 set? Is bit 21 set in NVIC_ISER0? Was cpsie i executed? The program stops responding after the first press: the handler is not clearing INTR1, so it runs forever; check the write of GP14_EDGE_LOW. The LED never lights at all: re-check the LED circuit from the previous labs. Without a debugger these registers are hard to see; the Hardware Debugging path shows how to read them live over SWD." },
+    { type: "callout", tone: "info", title: "Expected learning outcome", text: "You have wired an interrupt end to end through your own vector table, measured a real mechanical effect that the code must cope with, and fixed it with the standard pattern: a short handler that records the event, and the slow work in main()." },
+    { type: "callout", tone: "safety", title: "Safety", text: "3.3 V from USB only. Unplug the board before rewiring, and connect the analyzer's ground before its probes." },
+  ],
+  resources: [ref.rp2350Datasheet, ref.pico2wDatasheet, ref.armv8m, ref.gccFunctionAttributes],
+  assessment: {
+    title: "Checkpoint: button interrupt lab",
+    passingPercent: 67,
+    questions: [
+      { id: "toggles", type: "numeric", prompt: "With DEBOUNCE 0, one press produces 5 falling edges on GP14. How many times does the LED toggle?", unit: "", answer: 5, relativeTolerance: 0, explanation: "The handler toggles on every falling edge: 5 toggles, so the LED ends opposite to where it started." },
+      { id: "loops", type: "numeric", prompt: "Each delay pass takes 0.25 microseconds. How many passes give a 20 ms debounce wait?", unit: "passes", answer: 80000, relativeTolerance: 0, explanation: "20000 microseconds / 0.25 = 80000 passes." },
+      { id: "short", type: "single-choice", prompt: "Why does the debounced version wait in main() instead of inside the handler?", options: [
+        { id: "a", text: "A handler that waits 20 ms delays every other interrupt and the main program for that long" },
+        { id: "b", text: "Handlers cannot call functions" },
+        { id: "c", text: "The delay loop does not work inside handlers" },
+      ], correctOptionId: "a", explanation: "Handlers should be short; slow work belongs in main()." },
+      { id: "masked", type: "single-choice", prompt: "Why does main() check press_pending with interrupts masked before wfi?", options: [
+        { id: "a", text: "So a press that arrives between the check and wfi wakes the processor instead of being missed until the next interrupt" },
+        { id: "b", text: "Because wfi only works when interrupts are masked" },
+        { id: "c", text: "To make the program smaller" },
+      ], correctOptionId: "a", explanation: "A pending interrupt wakes wfi even while masked; its handler then runs at cpsie i." },
+    ],
+  },
+};
