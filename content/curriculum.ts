@@ -74,6 +74,9 @@ import { buttonInterruptLab } from "./embedded-c/30-button-interrupt-lab";
 import { hardwareTimersAndAlarms } from "./embedded-c/31-hardware-timers-and-alarms";
 import { pwmOnTheRp2350 } from "./embedded-c/32-pwm-on-the-rp2350";
 import { adcLightSensorLab } from "./embedded-c/33-adc-light-sensor-lab";
+import { dmaFundamentals } from "./embedded-c/34-dma-fundamentals";
+import { adcDmaCaptureLab } from "./embedded-c/35-adc-dma-capture-lab";
+import { watchdogRecoveryLab } from "./embedded-c/36-watchdog-recovery-lab";
 
 /**
  * Authored curriculum. Validated with `curriculumSchema` and
@@ -269,6 +272,11 @@ export const curriculum: CurriculumContent = {
               slug: "timers-pwm-and-adc",
               title: "Timers, PWM and the ADC",
               lessons: [hardwareTimersAndAlarms, pwmOnTheRp2350, adcLightSensorLab],
+            },
+            {
+              slug: "dma-and-watchdog",
+              title: "DMA and the watchdog",
+              lessons: [dmaFundamentals, adcDmaCaptureLab, watchdogRecoveryLab],
             },
           ],
         },
