@@ -58,6 +58,15 @@ export const pnJunctionAndDiodes: LessonContent = {
       text: "That result is why simple models work so well. Over a wide range of currents the forward voltage barely changes, so for most circuit calculations you can pick one of three approximations. The ideal model treats the diode as a perfect switch with no drop, which is fine when the supply is much larger than 0.7 V. The constant-drop model, the one you will use most, treats a conducting silicon diode as a fixed 0.7 V drop. For more accuracy you add a small series resistance, or use the full exponential model when you need real precision.",
     },
     {
+      type: "reasoning",
+      title: "Why the diode can be treated as 0.7 V",
+      points: [
+        { claim: "The diode's voltage barely changes with current.", explanation: "Ten times more current adds only about 60 mV, so over normal currents it stays close to 0.7 V." },
+        { claim: "That makes it a fixed drop.", explanation: "Take it away from the supply and the rest sits across the resistor." },
+        { claim: "Ohm's law does the rest.", explanation: "The resistor sets the current for the whole series loop." },
+      ],
+    },
+    {
       type: "worked-example",
       title: "Current through a diode and resistor",
       problem: "A silicon diode and a 1 kΩ resistor are in series across 5 V, with the diode forward biased. Using the constant-drop model, find the current.",

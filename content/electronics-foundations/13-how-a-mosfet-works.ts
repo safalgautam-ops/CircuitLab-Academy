@@ -57,6 +57,15 @@ export const howAMosfetWorks: LessonContent = {
       result: "Saturation: i_D = ½ k_n′(W/L)(V_GS − V_t)², for v_DS ≥ V_OV",
     },
     {
+      type: "reasoning",
+      title: "Why the current depends on V_OV squared",
+      points: [
+        { claim: "Only the voltage above threshold builds the channel.", explanation: "Below V_t nothing conducts, so what counts is the overdrive, V_GS − V_t." },
+        { claim: "More overdrive gives more charge and a stronger push.", explanation: "Both effects grow with V_OV, which is why the current grows with its square." },
+        { claim: "Past pinch-off, V_DS stops mattering.", explanation: "Once V_DS is at least V_OV, extra drain voltage hardly raises the current." },
+      ],
+    },
+    {
       type: "worked-example",
       title: "Drain current in saturation",
       problem: "An n-channel MOSFET has k_n′(W/L) = 2 mA/V² and V_t = 1 V. With V_GS = 3 V and V_DS large enough for saturation, find i_D and the minimum V_DS.",

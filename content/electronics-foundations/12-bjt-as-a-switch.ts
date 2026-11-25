@@ -60,6 +60,15 @@ export const bjtAsASwitch: LessonContent = {
       text: "For a switch you want the transistor fully off or fully on. Fully on means saturation: the collector-emitter voltage drops to a few tenths of a volt and the load gets nearly the whole supply. To be sure of saturation despite β varying, designers give the base about ten times less than β alone would suggest, in other words a forced β of 10. A load is placed between the supply and the collector, and the emitter goes to ground. This is called a low-side switch.",
     },
     {
+      type: "reasoning",
+      title: "Why the base gets extra current",
+      points: [
+        { claim: "β is unreliable.", explanation: "It varies a lot between parts and with temperature, so designing with a typical value risks the transistor not turning fully on." },
+        { claim: "Extra base current guarantees saturation.", explanation: "A forced β of 10 gives far more base current than needed, so the transistor stays fully on even with a weak part." },
+        { claim: "The base behaves like a diode.", explanation: "It takes about 0.7 V, so the base resistor gets the pin voltage minus 0.7 V." },
+      ],
+    },
+    {
       type: "worked-example",
       title: "Driving a 50 mA load from a 3.3 V pin",
       problem: "A microcontroller pin outputs 3.3 V. You want an NPN transistor to switch a 50 mA load. Find the base resistor using a forced β of 10.",
