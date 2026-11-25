@@ -27,6 +27,21 @@ describe("authored curriculum", () => {
     }
   });
 
+  it("has at least one worked example in every lesson", () => {
+    for (const lesson of allLessons(curriculum)) {
+      expect(lesson.blocks.some((b) => b.type === "worked-example"), lesson.slug).toBe(true);
+    }
+  });
+
+  it("explains the reasoning right before every worked example", () => {
+    for (const lesson of allLessons(curriculum)) {
+      lesson.blocks.forEach((block, i) => {
+        if (block.type !== "worked-example") return;
+        expect(lesson.blocks[i - 1]?.type, `${lesson.slug}: "${block.title}"`).toBe("reasoning");
+      });
+    }
+  });
+
   it("includes the six planned learning paths", () => {
     expect(curriculum.paths).toHaveLength(6);
   });
