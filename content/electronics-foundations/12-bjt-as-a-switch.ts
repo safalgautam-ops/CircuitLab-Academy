@@ -19,10 +19,10 @@ export const bjtAsASwitch: LessonContent = {
       text: "A bipolar junction transistor (BJT) is three layers of doped silicon, either NPN or PNP, with terminals called the emitter, base and collector. The key idea is that a small current into the base controls a much larger current from collector to emitter. That makes it both an amplifier and an electronic switch. This lesson focuses on the switch, because that is how you will meet BJTs on most digital boards.",
     },
     {
-      type: "ascii",
-      art: "        collector (C)\n            │\n   base ──┤ NPN\n   (B)      │\n            ▼\n        emitter (E)\n\n   I_E = I_C + I_B",
-      alt: "An NPN transistor with collector at the top, base on the left and emitter at the bottom, with the arrow on the emitter pointing out.",
-      caption: "NPN transistor. The arrow on the emitter points the way conventional current leaves the device.",
+      type: "diagram",
+      diagram: "npn-switch",
+      alt: "A low-side NPN switch. A GPIO pin drives the base through resistor R_B. The load connects from the supply V_CC to the collector, and the emitter goes to ground. Arrows show base current I_B and collector current I_C.",
+      caption: "An NPN transistor as a low-side switch. The arrow on the emitter points away from the base, which marks an NPN transistor.",
     },
     {
       type: "paragraph",

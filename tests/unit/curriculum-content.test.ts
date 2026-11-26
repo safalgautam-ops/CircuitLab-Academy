@@ -122,3 +122,29 @@ describe("table and ascii blocks", () => {
     expect(good.success).toBe(true);
   });
 });
+
+describe("lesson tables agree with the models", () => {
+  const lessonBySlug = (slug: string) => {
+    const l = allLessons(curriculum).find((x) => x.slug === slug);
+    if (!l) throw new Error(`missing lesson ${slug}`);
+    return l;
+  };
+  const tables = (slug: string) => lessonBySlug(slug).blocks.flatMap((b) => (b.type === "table" ? [b] : []));
+
+  it("shift register trace matches the shift register model", async () => {
+    const { shiftRegister } = await import("@/domain/electronics/digital-timing");
+    const table = tables("registers-shift-registers-and-counters").find((t) => t.headers.includes("Q0"));
+    expect(table).toBeDefined();
+    const inputs = table!.rows.map((r) => Number(r[1]) as 0 | 1);
+    const expected = shiftRegister(inputs, 4).map((s) => s.map(String));
+    expect(table!.rows.map((r) => r.slice(2))).toEqual(expected);
+  });
+
+  it("binary place-value table adds up to its stated value", () => {
+    const table = tables("binary-and-hex").find((t) => t.headers[0] === "128");
+    expect(table).toBeDefined();
+    const sum = table!.headers.reduce((acc, h, i) => acc + (table!.rows[0]![i] === "1" ? Number(h) : 0), 0);
+    expect(sum).toBe(200);
+    expect(table!.caption).toContain("= 200");
+  });
+});

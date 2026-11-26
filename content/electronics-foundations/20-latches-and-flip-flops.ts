@@ -61,10 +61,10 @@ export const latchesAndFlipFlops: LessonContent = {
       text: "A D flip-flop samples D only at the instant the clock rises and holds that value for the whole clock cycle. Internally it is two latches back to back with opposite enables, so that one of them is always closed. This is the basic storage cell of synchronous logic: every register in a processor is a row of D flip-flops sharing one clock, and the whole chip moves forward in lockstep, one clock edge at a time.",
     },
     {
-      type: "ascii",
-      art: "  CLK  ___┌───┐___┌───┐___┌───┐___\n  D    ───────┐_______┌───────────\n  Q    ───────────┐_______┌───────\n              ^       ^\n      D is sampled only on rising edges",
-      alt: "A timing diagram showing a clock, a data input that changes between edges, and an output that only changes at rising clock edges.",
-      caption: "Q takes the value of D at each rising clock edge and ignores changes in between.",
+      type: "diagram",
+      diagram: "d-flip-flop-timing",
+      alt: "A timing diagram with three rows: a clock, a data input D, and the flip-flop output Q. Dashed lines mark the rising clock edges. Q changes only at those edges, taking the value D has at that moment, and ignores a short pulse on D between edges.",
+      caption: "Q copies D only at each rising clock edge. The short pulse on D between edges is ignored. This waveform is computed from a tested flip-flop model.",
     },
     {
       type: "paragraph",

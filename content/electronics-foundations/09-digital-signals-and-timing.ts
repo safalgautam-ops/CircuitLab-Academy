@@ -23,10 +23,10 @@ export const digitalSignalsAndTiming: LessonContent = {
       text: "A repeating signal has a period T, the time for one full cycle, and a frequency f = 1/T, measured in hertz (Hz). A clock with a 100 µs period runs at 10 kHz. The duty cycle is the fraction of each period the signal spends high. A signal high for 25 µs of every 100 µs has a 25 % duty cycle. Changing the duty cycle while keeping the frequency fixed is called pulse-width modulation (PWM), and it is how microcontrollers dim LEDs and control motor speed.",
     },
     {
-      type: "ascii",
-      art: "      ┌──┐        ┌──┐        ┌──┐\n      │  │        │  │        │  │\n  ────┘  └────────┘  └────────┘  └──\n      |<>|  high time\n      |<------->|  period T",
-      alt: "A square wave that is high for a short part of each period, with the high time and the period marked.",
-      caption: "Duty cycle = high time / period. Here the signal is high for about a quarter of each period.",
+      type: "diagram",
+      diagram: "pwm-duty-cycle",
+      alt: "A square wave that is high for two time steps out of every eight. The high time and the full period are marked under the first cycle.",
+      caption: "Duty cycle = high time / period. This signal is high for a quarter of each period, a 25 % duty cycle.",
     },
     { type: "heading", text: "Rise time" },
     {

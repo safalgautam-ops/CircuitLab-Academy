@@ -20,10 +20,10 @@ export const cmosLogicAndLogicLevels: LessonContent = {
       text: "Almost every digital chip is built from CMOS: complementary pairs of n-channel and p-channel MOSFETs. The simplest CMOS circuit is the inverter, and once you understand it, the other gates follow the same pattern.",
     },
     {
-      type: "ascii",
-      art: "        V_DD\n         │\n      ┤ pMOS   on when input is low\n  in ──┤ ├──── out\n      ┤ nMOS   on when input is high\n         │\n        GND",
-      alt: "A CMOS inverter: a p-channel MOSFET from the supply to the output and an n-channel MOSFET from the output to ground, with both gates connected to the input.",
-      caption: "A CMOS inverter. Both gates share the input; exactly one transistor is on at a time.",
+      type: "diagram",
+      diagram: "cmos-inverter",
+      alt: "A CMOS inverter. A p-channel MOSFET connects the supply V_DD to the output and an n-channel MOSFET connects the output to ground. Both gates are tied together to the input.",
+      caption: "A CMOS inverter. The input drives both gates, and exactly one transistor is on at a time.",
     },
     {
       type: "paragraph",
