@@ -20,6 +20,15 @@ export const electricalPowerAndEnergy: LessonContent = {
       text: "Voltage tells you how much energy each coulomb carries, and current tells you how many coulombs pass each second. Multiply them and you get energy per second, which is power. Power is measured in watts (W), and one watt is one joule per second.",
     },
     {
+      type: "key-terms",
+      terms: [
+        { term: "Energy", meaning: "The ability to do work, such as heating, lighting or moving something. Measured in joules (J)." },
+        { term: "Power", meaning: "How fast energy is used or delivered. Measured in watts (W): one watt is one joule per second." },
+        { term: "Kilowatt-hour (kWh)", meaning: "The energy used by something drawing 1000 W for one hour. It is the unit on electricity bills." },
+        { term: "Rate of change (d/dt)", meaning: "Written like dW/dt, it means how fast something is changing each second. dW/dt is energy per second, which is power." },
+      ],
+    },
+    {
       type: "derivation",
       title: "P = VI",
       steps: [
@@ -48,6 +57,7 @@ export const electricalPowerAndEnergy: LessonContent = {
       type: "equation",
       expression: "P = V × I = I² × R = V² / R",
       description: "Power dissipated by a resistance, written three equivalent ways.",
+      inWords: "Power equals voltage times current. For a resistor you can swap in I × R for the voltage, or V/R for the current, which gives the other two versions. All three give the same answer, so use the one that matches the numbers you know.",
       variables: [
         { symbol: "P", meaning: "power", unit: "watt (W)" },
         { symbol: "V", meaning: "voltage across the component", unit: "volt (V)" },

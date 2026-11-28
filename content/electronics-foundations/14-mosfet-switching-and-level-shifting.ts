@@ -18,6 +18,15 @@ export const mosfetSwitchingAndLevelShifting: LessonContent = {
       type: "paragraph",
       text: "Most modern boards switch loads with MOSFETs rather than BJTs. A MOSFET needs no steady gate current, and when it is fully on it behaves like a small resistor, so it wastes very little power even at several amps.",
     },
+    {
+      type: "key-terms",
+      terms: [
+        { term: "R_DS(on)", meaning: "The resistance between drain and source when a MOSFET is fully switched on, given in its datasheet." },
+        { term: "Pull-down resistor", meaning: "A resistor that holds a wire at 0 V when nothing else is driving it." },
+        { term: "Body diode", meaning: "A diode that exists inside every power MOSFET as a side effect of how it is built, pointing from source to drain in an n-channel part." },
+        { term: "Level shifter", meaning: "A circuit that lets two devices running at different voltages, such as 3.3 V and 5 V, talk to each other safely." },
+      ],
+    },
     { type: "heading", text: "The low-side switch" },
     {
       type: "paragraph",

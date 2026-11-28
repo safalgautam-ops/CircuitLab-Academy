@@ -18,6 +18,15 @@ export const latchesAndFlipFlops: LessonContent = {
       type: "paragraph",
       text: "Everything so far had no memory: change the inputs and the output follows. To store information, a circuit needs feedback, an output that loops back to an input. Circuits like this are called sequential, and their output depends on the past as well as the present.",
     },
+    {
+      type: "key-terms",
+      terms: [
+        { term: "Sequential logic", meaning: "Logic with memory: its output depends on what happened before, not just on the present inputs." },
+        { term: "Feedback", meaning: "Connecting an output back to an input, which lets a circuit hold a value." },
+        { term: "Clock", meaning: "A steady square wave that tells every flip-flop in a system when to update." },
+        { term: "Clock edge", meaning: "The instant a clock goes from low to high (rising edge) or high to low (falling edge)." },
+      ],
+    },
     { type: "heading", text: "The SR latch" },
     {
       type: "paragraph",

@@ -18,6 +18,15 @@ export const voltageAndCurrentDividers: LessonContent = {
       type: "paragraph",
       text: "Two resistors in series split a voltage, and two resistors in parallel split a current. Those two small circuits, the voltage divider and the current divider, appear in almost every electronic design, so they are worth knowing well.",
     },
+    {
+      type: "key-terms",
+      terms: [
+        { term: "Voltage divider", meaning: "Two resistors in series that give an output voltage that is a fixed fraction of the input." },
+        { term: "Load", meaning: "Whatever you connect to an output to use it, such as a chip input, an LED or a meter." },
+        { term: "‖ (parallel symbol)", meaning: "R₂‖R_L is short for “R₂ in parallel with R_L”, the combined resistance of the two." },
+        { term: "Potentiometer", meaning: "A resistor with a sliding contact, used as an adjustable voltage divider, for example in a volume knob." },
+      ],
+    },
     { type: "heading", text: "The voltage divider" },
     {
       type: "paragraph",
