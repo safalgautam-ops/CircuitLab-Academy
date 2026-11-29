@@ -18,6 +18,8 @@ export function Plot({
   xTicks,
   yTicks,
   guides = [],
+  xTickLabel = (t: number) => String(t),
+  axisAtLeft = false,
   width = 400,
   height = 230,
 }: {
@@ -31,6 +33,9 @@ export function Plot({
   xTicks: number[];
   yTicks: number[];
   guides?: Guide[];
+  xTickLabel?: (t: number) => string;
+  /** Draw the vertical axis on the left edge even if x = 0 is inside the range (e.g. log scales). */
+  axisAtLeft?: boolean;
   width?: number;
   height?: number;
 }) {
@@ -40,8 +45,9 @@ export function Plot({
   const bottom = height - 44;
   const px = (x: number) => left + ((x - xMin) / (xMax - xMin)) * (right - left);
   const py = (y: number) => bottom - ((Math.min(Math.max(y, yMin), yMax) - yMin) / (yMax - yMin)) * (bottom - top);
-  const zeroY = py(0);
-  const zeroX = px(0);
+  // Axes sit on the plot edges unless zero lies inside the range.
+  const axisY = yMin <= 0 && yMax >= 0 ? py(0) : bottom;
+  const axisX = !axisAtLeft && xMin < 0 && xMax > 0 ? px(0) : left;
   return (
     <g>
       {yTicks.map((t) => (
@@ -50,11 +56,13 @@ export function Plot({
           <Text x={left - 6} y={py(t) + 4} anchor="end" small>{String(t)}</Text>
         </g>
       ))}
-      {xTicks.map((t) => (
-        <Text key={`x${t}`} x={px(t)} y={bottom + 16} anchor="middle" small>{String(t)}</Text>
+      {xTicks.map((t, i) => (
+        <Text key={`x${t}`} x={px(t)} y={bottom + 16} anchor={i === xTicks.length - 1 && px(t) > right - 20 ? "end" : "middle"} small>
+          {xTickLabel(t)}
+        </Text>
       ))}
-      <path d={`M${left},${zeroY} H${right}`} strokeWidth={1.5} />
-      <path d={`M${zeroX},${top} V${bottom}`} strokeWidth={1} className="opacity-60" />
+      <path d={`M${left},${axisY} H${right}`} strokeWidth={1.5} />
+      <path d={`M${axisX},${top} V${bottom}`} strokeWidth={1} className="opacity-60" />
       <Text x={(left + right) / 2} y={height - 8} anchor="middle">{xLabel}</Text>
       <text x={14} y={(top + bottom) / 2} textAnchor="middle" transform={`rotate(-90 14 ${(top + bottom) / 2})`} className="fill-current stroke-none text-[12px]">
         {yLabel}
