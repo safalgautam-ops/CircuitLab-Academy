@@ -25,6 +25,7 @@ export const binaryAndHex: LessonContent = {
         { term: "Byte", meaning: "A group of 8 bits." },
         { term: "Binary", meaning: "Base 2: counting with only the digits 0 and 1, where each place is worth twice the one to its right." },
         { term: "Hexadecimal (hex)", meaning: "Base 16: digits 0 to 9 and A to F. One hex digit stands for exactly four bits." },
+        { term: "Two's complement", meaning: "The way computers store signed integers. To negate a number, invert every bit and add one, and the top bit carries the sign." },
       ],
     },
     {
