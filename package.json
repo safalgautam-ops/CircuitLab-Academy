@@ -20,7 +20,8 @@
     "db:seed": "bun scripts/seed-curriculum.ts",
     "db:setup": "bun run db:up && bun run db:migrate && bun run db:seed",
     "content:check-links": "bun scripts/check-links.ts",
-    "content:check-code": "bun scripts/check-code-blocks.ts"
+    "content:check-code": "bun scripts/check-code-blocks.ts",
+    "content:count-terms": "bun scripts/count-key-terms.ts"
   },
   "dependencies": {
     "@react-three/drei": "~10.7.9",
