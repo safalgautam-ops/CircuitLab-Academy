@@ -2,7 +2,7 @@
 
 ## Learning paths
 
-The authored curriculum has seven paths. All of them are `available`; every lesson is still `draft` until a person with the relevant background signs it off.
+The authored curriculum has ten paths. All of them are `available`; the 50 lessons of the three newest paths are `reviewed` against their worked examples, and the other 167 are still `draft` until a person with the relevant background signs them off.
 
 | Path | Courses | Lessons | Focus |
 |---|---|---|---|
@@ -13,12 +13,15 @@ The authored curriculum has seven paths. All of them are `available`; every less
 | Hardware Debugging and Instrumentation | 4 | 16 | Safe bench setup, oscilloscopes, logic analysers, debug probes and a fault-finding method |
 | PCB Design and Hardware Reverse Engineering | 4 | 16 | Board anatomy, part identification, net tracing, KiCad capture, routing and ordering |
 | Hardware Cybersecurity | 4 | 18 | Threat modelling, firmware extraction and analysis, debug interfaces, bootloaders, secure boot, signed updates, side channels, fault injection and key management |
+| Electronics Simulation | 4 | 16 | SPICE analyses, device models, time step and convergence, tolerance and Monte Carlo, thermal and signal-integrity models, and where simulation stops |
+| Hardware Hacking Lab | 4 | 16 | Rules and consent, teardown, debug ports, flash and firmware extraction, fault injection, side channels, bus replay and reporting |
+| PCB Design and Layout | 4 | 18 | Stackup, return paths, current capacity, controlled impedance, high-speed routing, placement, power distribution, DFM, EMC, thermal and fab outputs |
 
-Totals: 36 courses, 53 modules, 167 lessons and 654 checkpoint questions. The component catalog holds 32 entries across 8 categories.
+Totals: 48 courses, 66 modules, 217 lessons, 754 checkpoint questions and 1,330 key terms. The component catalog holds 32 entries across 8 categories.
 
 ## Suggested progression
 
-Electronics Foundations, then Embedded C Programming and Embedded Systems, then Communication Protocols and Hardware Debugging, then PCB Design and Hardware Reverse Engineering, then Hardware Cybersecurity. Prerequisites are advisory and are shown on each lesson; they are not enforced.
+Electronics Foundations, then Embedded C Programming and Embedded Systems, then Communication Protocols and Hardware Debugging, then PCB Design and Hardware Reverse Engineering and PCB Design and Layout, then Hardware Cybersecurity and Hardware Hacking Lab. Electronics Simulation supports the circuit, signal-integrity and lab work throughout. Prerequisites are advisory and are shown on each lesson; they are not enforced.
 
 ## What is implemented
 
@@ -35,7 +38,7 @@ Electronics Foundations, then Embedded C Programming and Embedded Systems, then 
 - Hands-on lab delivery, firmware execution and challenge environments. The Hardware Hacking Lab page is a preview.
 - Per-objective evidence and the verification states listed below; progress is currently recorded per lesson.
 - Email verification, password reset and account deletion.
-- A human technical review of any lesson. All lessons remain `draft`.
+- A human technical review of most lessons: 50 are `reviewed` and 167 remain `draft`.
 
 ## Lesson template
 
@@ -52,7 +55,7 @@ The authoring target for a lesson, and what exists today:
 - Physical experiment instructions (written for selected labs, not delivered or verified in-app)
 - Completion criteria (a lesson checkpoint; not per objective)
 - References and datasheets (written for every lesson)
-- Technical review state (draft or reviewed; all are draft)
+- Technical review state (draft or reviewed; 50 reviewed, 167 draft)
 
 ## Verification states
 
@@ -69,4 +72,4 @@ Do not represent opening a lesson as mastery. Record evidence per learning objec
 
 ## Curriculum review
 
-The coverage review in `reviews/curriculum-gap-review.md` records what the seven paths cover, what is missing (sensors, PCB stackup and impedance, lab work), and a prioritised improvement plan. Read it before adding lessons so that new content closes a named gap instead of widening the catalogue.
+The coverage review in `reviews/curriculum-gap-review.md` records what the ten paths cover, what is still missing (sensors, and lab delivery), and a prioritised improvement plan. Read it before adding lessons so that new content closes a named gap instead of widening the catalogue.

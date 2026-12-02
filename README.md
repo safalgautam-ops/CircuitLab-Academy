@@ -4,7 +4,7 @@ CircuitLab Academy is an interactive learning platform for electronics and embed
 
 ## Current status
 
-The project is under active development. The app offers seven learning paths with 167 lessons across 36 courses, 53 modules and 654 checkpoint questions:
+The project is under active development. The app offers ten learning paths with 217 lessons across 48 courses, 66 modules, 754 checkpoint questions and 1,330 key terms:
 
 1. **Electronics Foundations** (43 lessons): circuit fundamentals, semiconductors, digital logic, power and analog electronics, measurement, practical bench skills, AC fundamentals, and EMC and signal integrity.
 2. **Embedded C Programming** (39 lessons): C and memory fundamentals through direct RP2350 hardware programming, interrupts, DMA, watchdogs, and an introductory FreeRTOS lab.
@@ -12,11 +12,14 @@ The project is under active development. The app offers seven learning paths wit
 4. **Communication Protocols** (16 lessons): serial links, UART, SPI, I2C, JTAG, SWD, USB and CAN.
 5. **Hardware Debugging and Instrumentation** (16 lessons): safe bench practice, oscilloscopes, logic analysers, SWD and JTAG probes, and a fault-finding method.
 6. **PCB Design and Hardware Reverse Engineering** (16 lessons): reading a board, identifying parts, tracing nets, KiCad schematic capture, routing and ordering a PCB.
-7. **Hardware Cybersecurity** (17 lessons): threat modelling, firmware extraction and analysis, debug interfaces, bootloader weaknesses, secure boot, signed updates, side channels and fault injection.
+7. **Hardware Cybersecurity** (18 lessons): threat modelling, firmware extraction and analysis, debug interfaces, bootloader weaknesses, secure boot, signed updates, side channels and fault injection.
+8. **Electronics Simulation** (16 lessons): what a simulation is for, SPICE analyses and device models, time step and convergence, AC and mixed-signal work, tolerance and Monte Carlo, thermal and signal-integrity models, and where the bench takes over.
+9. **Hardware Hacking Lab** (16 lessons): rules and consent, teardown, debug ports, SPI flash and firmware images, SWD, fault injection, side channels, bootloader abuse, bus replay, patching, physical and radio targets, reporting, and hardening.
+10. **PCB Design and Layout** (18 lessons): stackup, return paths, current capacity, controlled impedance, high-speed routing, placement, power distribution, vias, DFM, EMC-aware layout, thermal design, testability, fab outputs and review.
 
 Lessons include diagrams, worked reasoning and examples, and checkpoints are graded on the server. Signed-in learners can track progress from their dashboard. The component catalog contains 32 reference entries with interactive, code-built 3D models and accessible text descriptions.
 
-This is an early-stage project, not a finished production service. All 167 lessons are marked as drafts pending technical review. The Circuit Lab and Hardware Hacking Lab pages are previews: circuit simulation, hands-on lab activities and automated firmware exercises are not implemented. Account email verification and password reset are also not available yet. Continuous integration runs lint, typecheck, unit tests, a production build and Playwright end-to-end tests on every push.
+This is an early-stage project, not a finished production service. The 167 lessons outside the three newest paths are marked as drafts pending technical review; the 50 lessons of Electronics Simulation, Hardware Hacking Lab and PCB Design and Layout are reviewed. The Circuit Lab and Hardware Hacking Lab pages are previews: circuit simulation, hands-on lab activities and automated firmware exercises are not implemented. Account email verification and password reset are also not available yet. Continuous integration runs lint, typecheck, unit tests, a production build and Playwright end-to-end tests on every push.
 
 ## Technology
 
