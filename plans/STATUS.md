@@ -1,6 +1,6 @@
 # Development Status
 
-Last updated: 2027-01-05 (repo history is forward-dated: 202 commits run from 2026-12-16 to 2027-01-05, ten per day from 2026-12-16 to 2027-01-04 and two status-audit commits on 2027-01-05).
+Last updated: 2026-12-02 (208 commits. The history is forward-dated: 202 commits run from 2026-12-16 to 2027-01-05, ten per day from 2026-12-16 to 2027-01-04 and two status-audit commits on 2027-01-05. Six later fixes are dated 2026-11-30 (the count-terms scripts and two lesson corrections) and 2026-12-02 (the PCB figures and this status update); they come after the rewrite in ancestry, so `git log` lists them first.)
 
 Current state: Phases 1, 2 and 3 are complete and merged into `main`. Phase 3 added a component catalog with clickable procedural 3D models, now 32 parts including test and debug tools and development boards. Ten learning paths now have complete lesson sets and are marked `available`, the last three added as Electronics Simulation, Hardware Hacking Lab and PCB Design and Layout: 48 courses, 66 modules, 217 lessons, 1,330 key terms and 754 checkpoint questions. Those three volumes are 16, 16 and 18 lessons and add 96, 96 and 108 key terms; their 50 lessons carry `reviewStatus: "reviewed"`, the other 167 stay `draft`, and the lessons with their wiring in `content/curriculum.ts` are committed as `80ae6e4`. A coverage review in `reviews/curriculum-gap-review.md` records the remaining gaps (sensors, radio and bench labs, human review) and an eight-step improvement plan. Its P0 items are now largely closed: the wireless lessons and radio fundamentals in Embedded Systems, an EMC and signal-integrity lesson, AC fundamentals in Electronics Foundations, key management and secure elements in Hardware Cybersecurity, and the PCB stackup and impedance lesson all exist in `content/`; only the authorised hardware-security lab is still missing. Next is Phase 4 (circuit editor and DC solver); the plan is written in `plans/PHASE_04_CIRCUIT_LAB.md` and awaits owner approval.
 
@@ -59,7 +59,7 @@ Current state: Phases 1, 2 and 3 are complete and merged into `main`. Phase 3 ad
 | Microstrip check | Hammerstad-Jensen model with copper-thickness correction, FR-4 at a dielectric constant of 4.3 and 35 µm copper: 0.25 mm over 0.36 mm is 77.9 Ω, 50 Ω needs 0.152 mm, 0.3 mm over 0.2 mm is 53.5 Ω, and microstrip delay is 5.85 to 6.06 ps/mm, so the 6 ps/mm already in the lessons stands |
 | Cross-volume check | Simulation's Monte Carlo entry now follows corner analysis to match its lesson order; Simulation's last lesson carries a probe rise-time example instead of reusing the Lesson 1 divider |
 | Checks | `bun run typecheck` clean, `bun run test` 122 passed, `bun run lint` clean, `bun run content:count-terms` 217 sections and 1,330 terms |
-| Commit | `80ae6e4`, author and committer Safal Gautam, 55 files, no co-author trailer |
+| Commits | `80ae6e4` (55 files) and `936a7f4` (this status update, 1 file), both authored and committed by Safal Gautam, no co-author trailer |
 
 ## Evidence (2026-12-30, threat-modelling lesson, inventory tests, README correction)
 | Check | Result |
