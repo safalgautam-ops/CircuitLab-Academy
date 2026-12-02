@@ -2,6 +2,10 @@
 
 Estimates are planning ranges, not promises. Circuit simulation and quality 3D assets are major uncertainty areas.
 
+## Curriculum (complete)
+
+Ten learning paths are available: 48 courses, 66 modules, 217 lessons, 754 checkpoint questions and 1,330 key terms. The three newest volumes, Electronics Simulation, Hardware Hacking Lab and PCB Design and Layout (16, 16 and 18 lessons; 96, 96 and 108 key terms), carry `reviewStatus: "reviewed"`; the other 167 lessons remain `draft` pending human technical review. Lesson content is delivered for Phases 5 and 6 (Embedded Systems, Communication Protocols, Hardware Debugging, PCB Design and Hardware Reverse Engineering, Hardware Cybersecurity) without hands-on labs.
+
 ## Phase 0: Planning and validation
 - Confirm product requirements and MVP.
 - Validate stack versions and library compatibility.
