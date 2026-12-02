@@ -87,7 +87,7 @@ Current state: Phases 1, 2 and 3 are complete and merged into `main`. Phase 3 ad
 | Physics checked by hand | 230 V RMS × √2 = 325.2 V peak, 650.4 V peak-to-peak, 20 ms period at 50 Hz; 100 nF at 1 kHz gives 1591 Ω, |Z| = 1879 Ω and a 57.9° angle; the same capacitor is 31.8 kΩ at 50 Hz and 16 Ω at 100 kHz |
 | References | No new URL was needed: the lesson reuses OpenStax Volume 2 §15.1 and §15.3, the SparkFun AC versus DC tutorial and a w2aew video already cited elsewhere in Electronics Foundations |
 | Human review | Still not done: all 165 lessons remain `reviewStatus: "draft"` |
-| Not yet closed | Radio lab, a standalone 2.4 GHz fundamentals lesson, the PCB stackup and impedance lesson, sensors |
+| Not yet closed | Radio lab, sensors |
 
 ## Evidence (2027-01-02, key management and secure elements lesson)
 | Check | Result |
@@ -96,7 +96,7 @@ Current state: Phases 1, 2 and 3 are complete and merged into `main`. Phase 3 ad
 | Inventory | 36 courses, 52 modules, 166 lessons, 650 checkpoint questions; the new lesson has four objectives, two worked examples and four checkpoint questions |
 | Content tests (`bun run test tests/unit/curriculum-content.test.ts`) | 28 passed, including the schema, prerequisite, key-terms, reasoning-before-worked-example, no-em-dash and grading checks |
 | Human review | Still not done: all 166 lessons remain `reviewStatus: "draft"` |
-| Not yet closed | Radio lab, a standalone 2.4 GHz fundamentals lesson, the PCB stackup and impedance lesson, sensors |
+| Not yet closed | Radio lab, sensors |
 
 ## Evidence (2027-01-04, radio fundamentals lesson)
 | Check | Result |
@@ -106,7 +106,7 @@ Current state: Phases 1, 2 and 3 are complete and merged into `main`. Phase 3 ad
 | Content tests (`bun run test tests/unit/curriculum-content.test.ts`) | 28 passed, including the schema, prerequisite, key-terms, reasoning-before-worked-example, textbook-where-maths, no-em-dash and grading checks |
 | Physics checked by hand | 3.00e8 / 2.4e9 = 0.125 m (12.5 cm); free-space loss at 2.4 GHz over 10 m = 32.44 + 67.60 - 40 = 60.0 dB; 12 dBm EIRP - 60.0 dB = -48.0 dBm, a 47 dB margin over -95 dBm, and 2^(47/6.02) = about 220 times the distance |
 | Human review | Still not done: all 167 lessons remain `reviewStatus: "draft"` |
-| Not yet closed | Radio lab, the PCB stackup and impedance lesson, sensors |
+| Not yet closed | Radio lab, sensors |
 
 ## Evidence (2027-01-01, wireless and EMC lessons)
 | Check | Result |
@@ -116,7 +116,7 @@ Current state: Phases 1, 2 and 3 are complete and merged into `main`. Phase 3 ad
 | Content tests (`bun run test tests/unit/curriculum-content.test.ts`) | 28 passed, including the schema, prerequisite, key-terms, reasoning-before-worked-example, textbook-where-maths, no-em-dash and grading checks |
 | New references | OpenStax University Physics Volume 2 §16.2, TI SZZA009, FCC 47 CFR Part 15 Subparts B and C, ESP-IDF Wi-Fi, Wi-Fi security and BLE guides, Adafruit BLE introduction: all returned HTTP 200. The RGB Engineering EMI basics video was verified through YouTube's oEmbed endpoint |
 | Human review | Still not done: all 164 lessons remain `reviewStatus: "draft"` |
-| Not yet closed | Radio lab, a standalone 2.4 GHz fundamentals lesson, AC fundamentals, the PCB stackup and impedance lesson, sensors, key management and secure elements |
+| Not yet closed | Radio lab, sensors |
 
 ## Evidence (2026-12-27, PCB Design and Hardware Cybersecurity paths, and the 32-lesson review)
 | Check | Result |

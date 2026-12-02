@@ -25,7 +25,7 @@ The editor is a teaching tool, not a general-purpose SPICE replacement. Every re
 
 Explicitly not modelled in Phase 4: capacitors, inductors, diodes other than the LED, current sources, dependent sources, transformers, AC sources, transient or frequency analysis, temperature effects, battery internal resistance, component tolerances, and any component from the catalog that has no model above.
 
-The catalog's 27 parts do not yet carry a simulation flag. Phase 4 adds `simulationSupport: "dc" | "none"` to the component content schema with a default of `"none"`, set to `"dc"` for the resistor, LED, switch, battery and jumper wire, and the catalog detail page then renders the line the Phase 3 plan promised ("Supported in Circuit Lab"). Everything else keeps saying "not yet modelled", which is honest and already designed for.
+The catalog's 32 parts do not yet carry a simulation flag. Phase 4 adds `simulationSupport: "dc" | "none"` to the component content schema with a default of `"none"`, set to `"dc"` for the resistor, LED, switch, battery and jumper wire, and the catalog detail page then renders the line the Phase 3 plan promised ("Supported in Circuit Lab"). Everything else keeps saying "not yet modelled", which is honest and already designed for.
 
 ### Schematic editor
 
