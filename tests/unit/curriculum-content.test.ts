@@ -60,8 +60,8 @@ describe("authored curriculum", () => {
     }
   });
 
-  it("includes the seven learning paths", () => {
-    expect(curriculum.paths).toHaveLength(7);
+  it("includes the ten learning paths", () => {
+    expect(curriculum.paths).toHaveLength(10);
   });
 
   it("has every path available with real courses, and no leftover outlines", () => {
@@ -243,11 +243,11 @@ describe("curriculum and catalog inventory", () => {
   });
 
   it("has the published inventory", () => {
-    expect(curriculum.paths).toHaveLength(7);
-    expect(courses).toHaveLength(36);
-    expect(courses.flatMap((course) => course.modules)).toHaveLength(53);
-    expect(lessons).toHaveLength(167);
-    expect(lessons.reduce((total, lesson) => total + (lesson.assessment?.questions.length ?? 0), 0)).toBe(654);
+    expect(curriculum.paths).toHaveLength(10);
+    expect(courses).toHaveLength(48);
+    expect(courses.flatMap((course) => course.modules)).toHaveLength(66);
+    expect(lessons).toHaveLength(217);
+    expect(lessons.reduce((total, lesson) => total + (lesson.assessment?.questions.length ?? 0), 0)).toBe(754);
   });
 
   it("keeps path, course and module slugs unique", () => {

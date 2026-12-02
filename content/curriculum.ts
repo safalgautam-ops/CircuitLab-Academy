@@ -171,6 +171,59 @@ import { signedAndEncryptedUpdates } from "./hardware-cybersecurity/14-signed-an
 import { sideChannelAttacksInConcept } from "./hardware-cybersecurity/15-side-channel-attacks-in-concept";
 import { faultInjectionInConcept } from "./hardware-cybersecurity/16-fault-injection-in-concept";
 import { keyManagementAndSecureElements } from "./hardware-cybersecurity/17-key-management-and-secure-elements";
+// Path: Electronics Simulation
+import { whatASimulationIsFor } from "./electronics-simulation/01-what-a-simulation-is-for";
+import { theSpiceFamilyAndItsAnalyses } from "./electronics-simulation/02-the-spice-family-and-its-analyses";
+import { deviceModelsAndWhereTheyComeFrom } from "./electronics-simulation/03-device-models-and-where-they-come-from";
+import { sourcesAndStimuli } from "./electronics-simulation/04-sources-and-stimuli";
+import { timeStepAndInitialConditions } from "./electronics-simulation/05-time-step-and-initial-conditions";
+import { convergenceAndWhyARunStops } from "./electronics-simulation/06-convergence-and-why-a-run-stops";
+import { acAnalysisAndTheFrequencyDomain } from "./electronics-simulation/07-ac-analysis-and-the-frequency-domain";
+import { measuringASimulation } from "./electronics-simulation/08-measuring-a-simulation";
+import { digitalAndMixedSignalSimulation } from "./electronics-simulation/09-digital-and-mixed-signal-simulation";
+import { simulatingFirmwareAndMicrocontrollers } from "./electronics-simulation/10-simulating-firmware-and-microcontrollers";
+import { whenTheModelMisleadsYou } from "./electronics-simulation/11-when-the-model-misleads-you";
+import { toleranceCornersAndMonteCarlo } from "./electronics-simulation/12-tolerance-corners-and-monte-carlo";
+import { powerHeatAndThermalModels } from "./electronics-simulation/13-power-heat-and-thermal-models";
+import { signalIntegrityOnTheBoard } from "./electronics-simulation/14-signal-integrity-on-the-board";
+import { runningASimulationAsATest } from "./electronics-simulation/15-running-a-simulation-as-a-test";
+import { whereSimulationStopsAndTheBenchStarts } from "./electronics-simulation/16-where-simulation-stops-and-the-bench-starts";
+// Path: Hardware Hacking Lab
+import { rulesScopeAndConsent } from "./hardware-hacking-lab/01-rules-scope-and-consent";
+import { teardownAndBoardSurvey } from "./hardware-hacking-lab/02-teardown-and-board-survey";
+import { findingTheDebugPort } from "./hardware-hacking-lab/03-finding-the-debug-port";
+import { dumpingTheSpiFlash } from "./hardware-hacking-lab/04-dumping-the-spi-flash";
+import { readingAFirmwareImage } from "./hardware-hacking-lab/05-reading-a-firmware-image";
+import { attachingAnSwdProbe } from "./hardware-hacking-lab/06-attaching-an-swd-probe";
+import { faultInjection } from "./hardware-hacking-lab/07-fault-injection";
+import { sideChannels } from "./hardware-hacking-lab/08-side-channels";
+import { bootloaderAndConsoleAbuse } from "./hardware-hacking-lab/09-bootloader-and-console-abuse";
+import { busSniffingAndReplay } from "./hardware-hacking-lab/10-bus-sniffing-and-replay";
+import { makingAGlitchRepeatable } from "./hardware-hacking-lab/11-making-a-glitch-repeatable";
+import { patchingAndReflashing } from "./hardware-hacking-lab/12-patching-and-reflashing";
+import { physicalAttacks } from "./hardware-hacking-lab/13-physical-attacks";
+import { radioTargets } from "./hardware-hacking-lab/14-radio-targets";
+import { writingItUp } from "./hardware-hacking-lab/15-writing-it-up";
+import { ethicsLawAndHardening } from "./hardware-hacking-lab/16-ethics-law-and-hardening";
+// Path: PCB Design and Layout
+import { fromCircuitToBoard } from "./pcb-design-and-layout/01-from-circuit-to-board";
+import { theStackup } from "./pcb-design-and-layout/02-the-stackup";
+import { returnPaths } from "./pcb-design-and-layout/03-return-paths";
+import { tracesAndCurrent } from "./pcb-design-and-layout/04-traces-and-current";
+import { controlledImpedance } from "./pcb-design-and-layout/05-controlled-impedance";
+import { highSpeedRouting } from "./pcb-design-and-layout/06-high-speed-routing";
+import { placement } from "./pcb-design-and-layout/07-placement";
+import { powerDistribution } from "./pcb-design-and-layout/08-power-distribution";
+import { vias } from "./pcb-design-and-layout/09-vias";
+import { maskSilkAndFinish } from "./pcb-design-and-layout/10-mask-silk-and-finish";
+import { packagesThatFightBack } from "./pcb-design-and-layout/11-packages-that-fight-back";
+import { designRulesAndDfm } from "./pcb-design-and-layout/12-design-rules-and-dfm";
+import { emcAwareLayout } from "./pcb-design-and-layout/13-emc-aware-layout";
+import { thermalDesign } from "./pcb-design-and-layout/14-thermal-design";
+import { testability } from "./pcb-design-and-layout/15-testability";
+import { whatTheFabNeeds } from "./pcb-design-and-layout/16-what-the-fab-needs";
+import { assembly } from "./pcb-design-and-layout/17-assembly";
+import { reviewBeforeYouOrder } from "./pcb-design-and-layout/18-review-before-you-order";
 
 /**
  * Authored curriculum. Validated with `curriculumSchema` and
@@ -786,6 +839,234 @@ export const curriculum: CurriculumContent = {
                 sideChannelAttacksInConcept,
                 faultInjectionInConcept,
               ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      slug: "electronics-simulation",
+      title: "Electronics Simulation",
+      summary: "Simulate a circuit before you build it: the SPICE analyses, the models behind the results, convergence and time step, tolerance and thermal work, and the point where a simulation has to give way to the bench.",
+      status: "available",
+      courses: [
+        {
+          slug: "how-simulation-works",
+          title: "How Simulation Works",
+          summary: "What a simulator is for, the analyses the SPICE family provides, where device models come from, and how sources and stimuli define the question being asked.",
+          modules: [
+            {
+              slug: "simulation-basics",
+              title: "Simulation basics",
+              lessons: [
+                whatASimulationIsFor,
+                theSpiceFamilyAndItsAnalyses,
+                deviceModelsAndWhereTheyComeFrom,
+                sourcesAndStimuli,
+              ],
+            },
+          ],
+        },
+        {
+          slug: "running-an-analysis",
+          title: "Running an Analysis",
+          summary: "Time step and initial conditions, convergence failures and what they mean, AC analysis in the frequency domain, and measuring a result instead of reading it off a plot.",
+          modules: [
+            {
+              slug: "time-and-frequency",
+              title: "Time and frequency",
+              lessons: [
+                timeStepAndInitialConditions,
+                convergenceAndWhyARunStops,
+                acAnalysisAndTheFrequencyDomain,
+                measuringASimulation,
+              ],
+            },
+          ],
+        },
+        {
+          slug: "models-and-trust",
+          title: "Models and Trust",
+          summary: "Digital and mixed-signal simulation, running firmware in a model, and the honest limits of a result: when the model misleads and how tolerance corners and Monte Carlo runs replace a single number.",
+          modules: [
+            {
+              slug: "models-and-margins",
+              title: "Models and margins",
+              lessons: [
+                digitalAndMixedSignalSimulation,
+                simulatingFirmwareAndMicrocontrollers,
+                whenTheModelMisleadsYou,
+                toleranceCornersAndMonteCarlo,
+              ],
+            },
+          ],
+        },
+        {
+          slug: "simulation-in-the-design-loop",
+          title: "Simulation in the Design Loop",
+          summary: "Thermal models, signal integrity on a real board, simulations that run as tests, and the boundary where the bench takes over.",
+          modules: [
+            {
+              slug: "board-level-simulation",
+              title: "Board-level simulation",
+              lessons: [
+                powerHeatAndThermalModels,
+                signalIntegrityOnTheBoard,
+                runningASimulationAsATest,
+                whereSimulationStopsAndTheBenchStarts,
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      slug: "hardware-hacking-lab",
+      title: "Hardware Hacking Lab",
+      summary: "The practical half of hardware security: set up a lawful bench, survey a board, reach its debug port, pull firmware, then move to glitching, side channels, patching and a written finding.",
+      status: "available",
+      courses: [
+        {
+          slug: "setting-up-the-lab",
+          title: "Setting Up the Lab",
+          summary: "Rules and consent, a teardown that records what it finds, locating the debug port, and taking a defensible copy of the flash.",
+          modules: [
+            {
+              slug: "scope-and-first-access",
+              title: "Scope and first access",
+              lessons: [
+                rulesScopeAndConsent,
+                teardownAndBoardSurvey,
+                findingTheDebugPort,
+                dumpingTheSpiFlash,
+              ],
+            },
+          ],
+        },
+        {
+          slug: "getting-inside",
+          title: "Getting Inside",
+          summary: "Read a firmware image, attach an SWD probe, and understand what fault injection and side channels can reveal.",
+          modules: [
+            {
+              slug: "images-and-interfaces",
+              title: "Images and interfaces",
+              lessons: [
+                readingAFirmwareImage,
+                attachingAnSwdProbe,
+                faultInjection,
+                sideChannels,
+              ],
+            },
+          ],
+        },
+        {
+          slug: "breaking-and-proving",
+          title: "Breaking and Proving",
+          summary: "Bootloader and console abuse, bus sniffing and replay, making a glitch repeatable, and patching an image with a way back.",
+          modules: [
+            {
+              slug: "attacks-that-repeat",
+              title: "Attacks that repeat",
+              lessons: [
+                bootloaderAndConsoleAbuse,
+                busSniffingAndReplay,
+                makingAGlitchRepeatable,
+                patchingAndReflashing,
+              ],
+            },
+          ],
+        },
+        {
+          slug: "reporting-and-defending",
+          title: "Reporting and Defending",
+          summary: "Physical attacks and radio targets, writing a finding the owner can act on, and closing with the ethics, law and hardening that decide what gets built next.",
+          modules: [
+            {
+              slug: "finishing-the-work",
+              title: "Finishing the work",
+              lessons: [
+                physicalAttacks,
+                radioTargets,
+                writingItUp,
+                ethicsLawAndHardening,
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      slug: "pcb-design-and-layout",
+      title: "PCB Design and Layout",
+      summary: "Design the board, not just the circuit: stackup, return paths, current, impedance, placement, power, vias and the manufacturing, thermal and test decisions that decide whether it works and can be built.",
+      status: "available",
+      courses: [
+        {
+          slug: "from-schematic-to-stackup",
+          title: "From Schematic to Stackup",
+          summary: "The netlist and the footprint, the layer stackup, return paths, and sizing a trace for its current.",
+          modules: [
+            {
+              slug: "board-foundations",
+              title: "Board foundations",
+              lessons: [
+                fromCircuitToBoard,
+                theStackup,
+                returnPaths,
+                tracesAndCurrent,
+              ],
+            },
+          ],
+        },
+        {
+          slug: "routing-with-intent",
+          title: "Routing with Intent",
+          summary: "Controlled impedance, length matching and skew, placement with courtyards and keep-outs, and the power distribution network.",
+          modules: [
+            {
+              slug: "impedance-and-placement",
+              title: "Impedance and placement",
+              lessons: [
+                controlledImpedance,
+                highSpeedRouting,
+                placement,
+                powerDistribution,
+              ],
+            },
+          ],
+        },
+        {
+          slug: "manufacturing-and-physical",
+          title: "Manufacturing and the Physical Board",
+          summary: "Vias and aspect ratio, mask, silk and finish, packages that fight back, and the design rules and DFM checks a fab applies.",
+          modules: [
+            {
+              slug: "what-the-fab-sees",
+              title: "What the fab sees",
+              lessons: [
+                vias,
+                maskSilkAndFinish,
+                packagesThatFightBack,
+                designRulesAndDfm,
+              ],
+            },
+          ],
+        },
+        {
+          slug: "finishing-a-real-board",
+          title: "Finishing a Real Board",
+          summary: "EMC-aware layout, thermal design, testability, the fabrication package, assembly, and the review that happens before an order is placed.",
+          modules: [
+            {
+              slug: "emc-thermal-and-test",
+              title: "EMC, thermal and test",
+              lessons: [emcAwareLayout, thermalDesign, testability],
+            },
+            {
+              slug: "build-and-review",
+              title: "Build and review",
+              lessons: [whatTheFabNeeds, assembly, reviewBeforeYouOrder],
             },
           ],
         },
