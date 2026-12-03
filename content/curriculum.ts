@@ -20,6 +20,26 @@ import { cmosLogicAndLogicLevels } from "./electronics-foundations/18-cmos-logic
 import { decodersAndMultiplexers } from "./electronics-foundations/19-decoders-and-multiplexers";
 import { latchesAndFlipFlops } from "./electronics-foundations/20-latches-and-flip-flops";
 import { registersShiftRegistersAndCounters } from "./electronics-foundations/21-registers-shift-registers-and-counters";
+import { multimetersAndMeasurement } from "./electronics-foundations/22-multimeters-and-measurement";
+import { breadboardsAndPrototyping } from "./electronics-foundations/23-breadboards-and-prototyping";
+import { magneticFieldsAndInduction } from "./electronics-foundations/24-magnetic-fields-and-induction";
+import { inductors } from "./electronics-foundations/25-inductors";
+import { rlCircuits } from "./electronics-foundations/26-rl-circuits";
+import { rlcCircuitsAndResonance } from "./electronics-foundations/27-rlc-circuits-and-resonance";
+import { batteriesAndPowerSources } from "./electronics-foundations/28-batteries-and-power-sources";
+import { linearRegulatorsAndLdos } from "./electronics-foundations/29-linear-regulators-and-ldos";
+import { switchingRegulators } from "./electronics-foundations/30-switching-regulators";
+import { powerManagement } from "./electronics-foundations/31-power-management";
+import { analogSignals } from "./electronics-foundations/32-analog-signals";
+import { opAmps } from "./electronics-foundations/33-op-amps";
+import { comparators } from "./electronics-foundations/34-comparators";
+import { filters } from "./electronics-foundations/35-filters";
+import { adcAndDac } from "./electronics-foundations/36-adc-and-dac";
+import { benchPowerSupplies } from "./electronics-foundations/37-bench-power-supplies";
+import { solderingAndDesoldering } from "./electronics-foundations/38-soldering-and-desoldering";
+import { esdProtection } from "./electronics-foundations/39-esd-protection";
+import { troubleshooting } from "./electronics-foundations/40-troubleshooting";
+import { readingDatasheets } from "./electronics-foundations/41-reading-datasheets";
 
 /**
  * Authored curriculum. Validated with `curriculumSchema` and
@@ -35,7 +55,7 @@ export const curriculum: CurriculumContent = {
     {
       slug: "electronics-foundations",
       title: "Electronics Foundations",
-      summary: "From Ohm's law to transistors, logic levels and flip-flops: the electronics you need before working on real hardware.",
+      summary: "From Ohm's law to transistors, logic, power, analog circuits and bench skills: the electronics you need before working on real hardware.",
       status: "available",
       courses: [
         {
@@ -46,7 +66,14 @@ export const curriculum: CurriculumContent = {
             {
               slug: "electrical-quantities",
               title: "Electrical quantities",
-              lessons: [voltageCurrentResistance, resistanceAndResistivity, ohmsLaw, electricalPowerAndEnergy],
+              lessons: [
+                voltageCurrentResistance,
+                resistanceAndResistivity,
+                ohmsLaw,
+                electricalPowerAndEnergy,
+                multimetersAndMeasurement,
+                breadboardsAndPrototyping,
+              ],
             },
             {
               slug: "resistor-networks",
@@ -88,40 +115,79 @@ export const curriculum: CurriculumContent = {
             { slug: "building-blocks", title: "Combinational and sequential building blocks", lessons: [decodersAndMultiplexers, latchesAndFlipFlops, registersShiftRegistersAndCounters] },
           ],
         },
+        {
+          slug: "inductors-and-magnetic-circuits",
+          title: "Inductors and Magnetic Circuits",
+          summary: "Magnetic fields, induction, inductors, RL timing and RLC resonance.",
+          modules: [
+            { slug: "magnetism-and-inductance", title: "Magnetism and inductance", lessons: [magneticFieldsAndInduction, inductors, rlCircuits, rlcCircuitsAndResonance] },
+          ],
+        },
+        {
+          slug: "power-electronics",
+          title: "Power Electronics",
+          summary: "Batteries, linear and switching regulators, and how devices manage their power.",
+          modules: [
+            { slug: "power", title: "Power sources and regulation", lessons: [batteriesAndPowerSources, linearRegulatorsAndLdos, switchingRegulators, powerManagement] },
+          ],
+        },
+        {
+          slug: "analog-electronics",
+          title: "Analog Electronics",
+          summary: "Analog signals, op-amps, comparators, filters and data converters.",
+          modules: [
+            { slug: "analog", title: "Analog circuits", lessons: [analogSignals, opAmps, comparators, filters, adcAndDac] },
+          ],
+        },
+        {
+          slug: "practical-electronics",
+          title: "Practical Electronics and Measurement",
+          summary: "Bench supplies, soldering, ESD safety, troubleshooting and reading datasheets.",
+          modules: [
+            { slug: "bench-skills", title: "Bench skills", lessons: [benchPowerSupplies, solderingAndDesoldering, esdProtection, troubleshooting, readingDatasheets] },
+          ],
+        },
       ],
     },
     {
       slug: "embedded-c-programming",
       title: "Embedded C Programming",
-      summary: "C for microcontrollers: memory, registers, bit manipulation and peripherals.",
-      status: "planned",
-      courses: [],
-    },
-    {
-      slug: "communication-protocols",
-      title: "Communication Protocols",
-      summary: "GPIO, UART, SPI, I2C, PWM and ADC, from signals to timing diagrams.",
+      summary: "C for microcontrollers: memory, registers, pointers, bit manipulation, bitwise operations and peripherals.",
       status: "planned",
       courses: [],
     },
     {
       slug: "embedded-systems",
       title: "Embedded Systems",
-      summary: "Designing systems around Raspberry Pi Pico and ESP32 family microcontrollers.",
+      summary: "Microcontroller architecture, GPIO, clocks, interrupts, timers, PWM, memory architecture and bootloaders.",
+      status: "planned",
+      courses: [],
+    },
+    {
+      slug: "communication-protocols",
+      title: "Communication Protocols",
+      summary: "UART, SPI, I2C, USB, CAN, JTAG and SWD, with practical signal capture and protocol analysis.",
+      status: "planned",
+      courses: [],
+    },
+    {
+      slug: "hardware-debugging-and-instrumentation",
+      title: "Hardware Debugging and Instrumentation",
+      summary: "Oscilloscopes, logic analysers, USB-to-TTL adapters, JTAG/SWD debugging, signal analysis and fault diagnosis.",
       status: "planned",
       courses: [],
     },
     {
       slug: "hardware-reverse-engineering",
-      title: "Hardware Reverse Engineering",
-      summary: "Identifying components, tracing circuits and reading unknown boards.",
+      title: "PCB Design and Hardware Reverse Engineering",
+      summary: "PCB layers, SMD components, IC identification, datasheets, schematics, board inspection and circuit tracing.",
       status: "planned",
       courses: [],
     },
     {
       slug: "hardware-cybersecurity",
       title: "Hardware Cybersecurity",
-      summary: "Debug interfaces, firmware and the attack surface of embedded devices.",
+      summary: "Attack surfaces, firmware extraction and reverse engineering, debug interface exploitation, secure boot and fault injection. Best taken after the other paths.",
       status: "planned",
       courses: [],
     },
