@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, videos } from "./shared";
 
 export const solderingAndDesoldering: LessonContent = {
   slug: "soldering-and-desoldering",
@@ -73,7 +73,7 @@ export const solderingAndDesoldering: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.adafruitSoldering, refs.esdFundamentals],
+  resources: [refs.adafruitSoldering, refs.esdFundamentals, videos.solderingPart1, videos.solderingPart2, videos.solderingPart3],
   assessment: {
     title: "Checkpoint: soldering",
     passingPercent: 75,
