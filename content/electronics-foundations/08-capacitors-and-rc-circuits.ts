@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, topicVideos, tutorials } from "./shared";
 
 export const capacitorsAndRcCircuits: LessonContent = {
   slug: "capacitors-and-rc-circuits",
@@ -130,7 +130,7 @@ export const capacitorsAndRcCircuits: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.capacitance, refs.capacitorEnergy, refs.rcCircuits, refs.malvino],
+  resources: [refs.capacitance, refs.capacitorEnergy, refs.rcCircuits, refs.malvino, tutorials.sf_capacitors, topicVideos.yt_X4EUwTwZ110, topicVideos.yt_BimpNou0orc],
   assessment: {
     title: "Checkpoint: capacitors",
     passingPercent: 75,

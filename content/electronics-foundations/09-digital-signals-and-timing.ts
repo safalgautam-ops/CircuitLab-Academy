@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, topicVideos, tutorials } from "./shared";
 
 export const digitalSignalsAndTiming: LessonContent = {
   slug: "digital-signals-and-timing",
@@ -75,7 +75,7 @@ export const digitalSignalsAndTiming: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.rcCircuits, refs.acSources, refs.sedraSmith],
+  resources: [refs.rcCircuits, refs.acSources, refs.sedraSmith, tutorials.sf_pulse_width_modulation, topicVideos.yt_pFl_swR8BRo],
   assessment: {
     title: "Checkpoint: signals and timing",
     passingPercent: 75,
