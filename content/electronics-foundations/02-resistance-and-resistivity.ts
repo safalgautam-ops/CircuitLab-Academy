@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, topicVideos } from "./shared";
 
 export const resistanceAndResistivity: LessonContent = {
   slug: "resistance-and-resistivity",
@@ -144,7 +144,7 @@ export const resistanceAndResistivity: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.resistivity, refs.conduction, refs.ohm],
+  resources: [refs.resistivity, refs.conduction, refs.ohm, topicVideos.yt_gtpPsyQ7dD4, topicVideos.yt_Rcw5lmh109I],
   assessment: {
     title: "Checkpoint: resistance and resistivity",
     passingPercent: 75,
