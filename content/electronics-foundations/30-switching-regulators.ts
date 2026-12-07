@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, topicVideos } from "./shared";
 
 export const switchingRegulators: LessonContent = {
   slug: "switching-regulators",
@@ -76,7 +76,7 @@ export const switchingRegulators: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.malvino, refs.selfInductance],
+  resources: [refs.malvino, refs.selfInductance, topicVideos.yt_cM7t1Mpu7s4, topicVideos.yt_vQtKPedhi84],
   assessment: {
     title: "Checkpoint: switching regulators",
     passingPercent: 75,
