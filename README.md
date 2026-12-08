@@ -42,9 +42,17 @@ curl -s localhost:3000/api/health    # {"status":"ok","database":{"status":"ok",
 | `bun run db:setup` | `db:up` + `db:migrate` + `db:seed` |
 | `bun run db:studio` | Drizzle Studio |
 
+## Access and sessions
+Everything except the landing page and the sign-in and sign-up pages requires an account. Accounts use email and password; email verification and password reset are not built yet.
+
+A session has two HttpOnly cookies. The session token is the long-lived credential, backed by a database row, valid for 7 days and extended at most once a day while you use the app. Next to it sits a signed copy of the session that lasts 5 minutes; reads trust it until it expires, and it is then re-issued from the database. The app refreshes it in the background while a page is open.
+
+Requests for app pages without a session cookie are redirected to sign-in by `src/proxy.ts`. That is only a first filter: every protected page checks the session on the server before rendering anything, and Server Actions that save progress check it against the database, so a signed-out or revoked session cannot write data.
+
 ## Layout
 ```
-src/app/                 routes: / (landing) and (app)/ dashboard, learn, components, circuit-lab
+src/app/                 routes: / (landing), (auth)/ sign-in and sign-up, (app)/ signed-in pages
+src/proxy.ts             redirects signed-out requests for app pages to sign-in
 src/app/api/health/      health check (app + database)
 src/components/          layout shell, shared components, shadcn/ui in components/ui
 src/domain/              framework-independent logic: electronics calculations, content schema, grading, progress
