@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { authStatePath } from "./auth-state";
 
 /**
  * Requires a migrated and seeded database: `bun run db:setup`.
@@ -12,34 +13,41 @@ test.beforeAll(async ({ request }) => {
   expect(health.status(), "Database unavailable — run `bun run db:setup` before e2e tests").toBe(200);
 });
 
-test("anonymous learner can browse paths and read a lesson", async ({ page }) => {
-  await page.goto("/learn");
-  await expect(page.getByRole("heading", { name: "Electronics Foundations" })).toBeVisible();
-  // Planned paths are labelled and not linked.
-  const planned = page.getByRole("listitem").filter({ hasText: "Hardware Cybersecurity" });
-  await expect(planned.getByText("Planned")).toBeVisible();
-  await expect(planned.getByRole("link")).toHaveCount(0);
+test.describe("signed-in reader", () => {
+  test.use({ storageState: async ({}, apply, testInfo) => apply(authStatePath(testInfo.project.name)) });
 
-  await page.getByRole("link", { name: "Electronics Foundations", exact: true }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "Electronics Foundations" })).toBeVisible();
-  await page.getByRole("link", { name: "Ohm's law" }).click();
+  test("browses paths and reads a lesson", async ({ page }) => {
+    await page.goto("/learn");
+    await expect(page.getByRole("heading", { name: "Electronics Foundations" })).toBeVisible();
+    // Planned paths are labelled and not linked.
+    const planned = page.getByRole("listitem").filter({ hasText: "Hardware Cybersecurity" });
+    await expect(planned.getByText("Planned")).toBeVisible();
+    await expect(planned.getByRole("link")).toHaveCount(0);
 
-  await expect(page.getByRole("heading", { level: 1, name: "Ohm's law" })).toBeVisible();
-  await expect(page).toHaveTitle(/Ohm's law/);
-  await expect(page.getByText("Draft content", { exact: true })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Learning objectives" })).toBeVisible();
-  await expect(page.getByRole("img", { name: /battery connected across a single resistor/i })).toBeVisible();
+    await page.getByRole("link", { name: "Electronics Foundations", exact: true }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Electronics Foundations" })).toBeVisible();
+    await page.getByRole("link", { name: "Ohm's law" }).click();
 
-  // Interactive calculator: defaults are 9 V and 1 kΩ → 9 mA, 81 mW.
-  const calculator = page.getByRole("region", { name: "Ohm's law calculator" });
-  await expect(calculator.getByText("9 mA")).toBeVisible();
-  await expect(calculator.getByText("81 mW")).toBeVisible();
-  await calculator.getByRole("textbox", { name: "Resistance (R) value" }).fill("0");
-  await expect(calculator.getByRole("alert")).toContainText("greater than zero");
+    await expect(page.getByRole("heading", { level: 1, name: "Ohm's law" })).toBeVisible();
+    await expect(page).toHaveTitle(/Ohm's law/);
+    await expect(page.getByText("Draft content", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Learning objectives" })).toBeVisible();
+    await expect(page.getByRole("img", { name: /battery connected across a single resistor/i })).toBeVisible();
 
-  // Checkpoint is visible but submission needs an account.
-  await expect(page.getByText("to submit this checkpoint and save your progress")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Submit answers" })).toBeDisabled();
+    // Interactive calculator: defaults are 9 V and 1 kΩ → 9 mA, 81 mW.
+    const calculator = page.getByRole("region", { name: "Ohm's law calculator" });
+    await expect(calculator.getByText("9 mA")).toBeVisible();
+    await expect(calculator.getByText("81 mW")).toBeVisible();
+    await calculator.getByRole("textbox", { name: "Resistance (R) value" }).fill("0");
+    await expect(calculator.getByRole("alert")).toContainText("greater than zero");
+
+    await expect(page.getByRole("button", { name: "Submit answers" })).toBeEnabled();
+  });
+
+  test("unknown lessons show a not-found message", async ({ page }) => {
+    await page.goto("/learn/electronics-foundations/does-not-exist");
+    await expect(page.getByRole("heading", { name: "Not found" })).toBeVisible();
+  });
 });
 
 test("learner signs up, verifies theory with a checkpoint and keeps progress across sessions", async ({ page }) => {
@@ -90,7 +98,7 @@ test("learner signs up, verifies theory with a checkpoint and keeps progress acr
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page).toHaveURL(/\/$/);
   await page.goto("/dashboard");
-  await expect(page.getByText("Track your learning")).toBeVisible();
+  await expect(page).toHaveURL(/\/sign-in\?next=%2Fdashboard$/);
 
   await page.goto("/sign-in?next=https://evil.example/phish");
   await page.getByLabel("Email").fill(email);
@@ -112,9 +120,4 @@ test("sign-in shows a generic error for wrong credentials", async ({ page }) => 
   await page.getByLabel("Password").fill("not-the-password");
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page.locator("form").getByRole("alert")).toHaveText("Email or password is incorrect.");
-});
-
-test("unknown lessons show a not-found message", async ({ page }) => {
-  await page.goto("/learn/electronics-foundations/does-not-exist");
-  await expect(page.getByRole("heading", { name: "Not found" })).toBeVisible();
 });
