@@ -155,6 +155,12 @@ export const curriculum: CurriculumContent = {
       summary: "C for microcontrollers: memory, registers, pointers, bit manipulation, bitwise operations and peripherals.",
       status: "planned",
       courses: [],
+      outline: [
+        { title: "C essentials for small systems", topics: ["Compiling, linking and the build process", "Fixed-width integer types from stdint.h", "Functions, scope and storage duration", "Header files and modules"] },
+        { title: "Memory and pointers", topics: ["Stack, heap and static memory", "Pointers and pointer arithmetic", "Arrays, strings and buffers", "Structs, unions and memory layout"] },
+        { title: "Bits and registers", topics: ["Bitwise AND, OR, XOR, NOT and shifts", "Setting, clearing and testing bits", "Memory-mapped registers and volatile", "Bit fields and masks"] },
+        { title: "Writing firmware", topics: ["The super loop and state machines", "Interrupt service routines and shared data", "Writing a simple peripheral driver", "Defensive C: overflows and undefined behaviour"] },
+      ],
     },
     {
       slug: "embedded-systems",
@@ -162,6 +168,12 @@ export const curriculum: CurriculumContent = {
       summary: "Microcontroller architecture, GPIO, clocks, interrupts, timers, PWM, memory architecture and bootloaders.",
       status: "planned",
       courses: [],
+      outline: [
+        { title: "Inside a microcontroller", topics: ["CPU core, flash, RAM and peripherals", "The memory map", "Clocks and the reset sequence", "Reading a microcontroller datasheet"] },
+        { title: "Digital and analog I/O", topics: ["GPIO input, output, pull-ups and drive strength", "Debouncing buttons", "Using the built-in ADC", "Driving LEDs, relays and motors safely through transistors"] },
+        { title: "Time and events", topics: ["Hardware timers and counters", "Interrupts and priorities", "PWM generation", "Low-power and sleep modes"] },
+        { title: "Startup and storage", topics: ["Vector table and startup code", "Bootloaders and firmware updates", "Flash, EEPROM and option bytes", "Watchdog timers"] },
+      ],
     },
     {
       slug: "communication-protocols",
@@ -169,6 +181,12 @@ export const curriculum: CurriculumContent = {
       summary: "UART, SPI, I2C, USB, CAN, JTAG and SWD, with practical signal capture and protocol analysis.",
       status: "planned",
       courses: [],
+      outline: [
+        { title: "Serial basics", topics: ["Synchronous versus asynchronous links", "Baud rate, framing and parity", "Logic levels and shared ground", "Reading timing diagrams in datasheets"] },
+        { title: "UART", topics: ["Frame format and common settings", "USB-to-TTL adapters", "Finding a console on a board", "Capturing UART with a logic analyser"] },
+        { title: "SPI and I2C", topics: ["SPI clock modes and chip select", "Reading an SPI flash chip", "I2C addressing, ACK and pull-ups", "Talking to an I2C EEPROM or sensor"] },
+        { title: "Debug and system buses", topics: ["JTAG chain and TAP states", "SWD on Arm Cortex-M", "USB device basics", "CAN bus frames and arbitration"] },
+      ],
     },
     {
       slug: "hardware-debugging-and-instrumentation",
@@ -176,6 +194,12 @@ export const curriculum: CurriculumContent = {
       summary: "Oscilloscopes, logic analysers, USB-to-TTL adapters, JTAG/SWD debugging, signal analysis and fault diagnosis.",
       status: "planned",
       courses: [],
+      outline: [
+        { title: "Bench setup", topics: ["Low-voltage bench power supplies and current limits", "ESD-safe handling", "Probing safely and avoiding shorts", "Keeping a lab notebook"] },
+        { title: "Oscilloscopes", topics: ["Timebase, vertical scale and triggering", "Probe compensation and grounding", "Measuring rise time, frequency and duty cycle", "Spotting noise and ringing"] },
+        { title: "Logic analysers", topics: ["Sample rate and thresholds", "Protocol decoders for UART, SPI and I2C", "Triggers on patterns", "Exporting and annotating captures"] },
+        { title: "Debuggers and fault finding", topics: ["SWD and JTAG debug probes", "Breakpoints, stepping and memory views", "OpenOCD and GDB basics", "A method for finding faults on a board"] },
+      ],
     },
     {
       slug: "hardware-reverse-engineering",
@@ -183,6 +207,12 @@ export const curriculum: CurriculumContent = {
       summary: "PCB layers, SMD components, IC identification, datasheets, schematics, board inspection and circuit tracing.",
       status: "planned",
       courses: [],
+      outline: [
+        { title: "Reading a PCB", topics: ["Layers, traces, vias and planes", "Silkscreen, reference designators and test points", "Through-hole and SMD packages", "Photographing and documenting a board"] },
+        { title: "Identifying components", topics: ["IC markings and package codes", "Finding and reading datasheets", "Passive component codes", "Recognising regulators, flash and microcontrollers"] },
+        { title: "Tracing circuits", topics: ["Continuity tracing with a multimeter", "Redrawing a schematic from a board", "Finding power rails and ground", "Locating debug headers and unpopulated pads"] },
+        { title: "Designing a board", topics: ["Schematic capture in KiCad", "Footprints and layout rules", "Routing, ground planes and decoupling", "Ordering and assembling a simple PCB"] },
+      ],
     },
     {
       slug: "hardware-cybersecurity",
@@ -190,6 +220,12 @@ export const curriculum: CurriculumContent = {
       summary: "Attack surfaces, firmware extraction and reverse engineering, debug interface exploitation, secure boot and fault injection. Best taken after the other paths.",
       status: "planned",
       courses: [],
+      outline: [
+        { title: "Threat modelling hardware", topics: ["Attack surfaces of an embedded device", "Assets, attackers and access levels", "Responsible disclosure and legal scope", "Working only on devices you own"] },
+        { title: "Firmware extraction and analysis", topics: ["Dumping SPI flash", "Reading firmware over debug interfaces", "Unpacking filesystems with binwalk", "Finding secrets and keys in firmware"] },
+        { title: "Debug interface exploitation", topics: ["Using an exposed UART console", "JTAG and SWD access and read-out protection", "Bootloader weaknesses", "Defences: disabling and locking debug"] },
+        { title: "Secure design and advanced attacks", topics: ["Secure boot and chains of trust", "Encrypted and signed firmware updates", "Side-channel attacks in concept", "Fault injection in concept, on low-voltage development boards"] },
+      ],
     },
   ],
 };

@@ -1,7 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { and, asc, eq, inArray } from "drizzle-orm";
-import { lessonBlocksSchema, questionSchema, type LessonBlock } from "@/domain/learning/content-schema";
+import { lessonBlocksSchema, questionSchema, type LessonBlock, type PlannedCourse } from "@/domain/learning/content-schema";
 import { toPublicQuestion, type PublicQuestion } from "@/domain/learning/public-question";
 import type { VerificationStatus } from "@/domain/learning/verification-status";
 import { getDb } from "@/server/db/client";
@@ -22,6 +22,7 @@ export type PathSummary = {
   title: string;
   summary: string;
   status: "available" | "planned";
+  outline: PlannedCourse[];
   lessonCount: number;
   lessonIds: string[];
   totalMinutes: number;
@@ -42,6 +43,7 @@ export async function listPaths(): Promise<PathSummary[]> {
       title: p.title,
       summary: p.summary,
       status: p.status,
+      outline: p.outline,
       lessonCount: rows.length,
       lessonIds: rows.map((r) => r.lessonId),
       totalMinutes: rows.reduce((sum, r) => sum + r.minutes, 0),
@@ -63,6 +65,7 @@ export type PathOutline = {
   title: string;
   summary: string;
   status: "available" | "planned";
+  plannedCourses: PlannedCourse[];
   courses: {
     slug: string;
     title: string;
@@ -85,7 +88,7 @@ export const getPathOutline = cache(async function getPathOutline(pathSlug: stri
     .where(eq(courses.pathId, path.id))
     .orderBy(asc(courses.position), asc(modules.position), asc(lessons.position));
 
-  const outline: PathOutline = { slug: path.slug, title: path.title, summary: path.summary, status: path.status, courses: [] };
+  const outline: PathOutline = { slug: path.slug, title: path.title, summary: path.summary, status: path.status, plannedCourses: path.outline, courses: [] };
   for (const { course, module, lesson } of rows) {
     let c = outline.courses.find((x) => x.slug === course.slug);
     if (!c) {

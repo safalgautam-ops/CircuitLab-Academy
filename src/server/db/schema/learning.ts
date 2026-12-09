@@ -11,7 +11,7 @@ import {
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
-import type { LessonBlock } from "../../../domain/learning/content-schema";
+import type { LessonBlock, PlannedCourse } from "../../../domain/learning/content-schema";
 import { verificationStatuses } from "../../../domain/learning/verification-status";
 import { user } from "./auth";
 
@@ -36,6 +36,8 @@ export const learningPaths = pgTable("learning_paths", {
   summary: text("summary").notNull(),
   status: pathStatus("status").notNull(),
   position: integer("position").notNull(),
+  /** Planned courses and their topics, shown before lessons exist. */
+  outline: jsonb("outline").$type<PlannedCourse[]>().notNull().default([]),
   ...timestamps,
 });
 

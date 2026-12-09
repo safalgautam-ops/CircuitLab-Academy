@@ -64,6 +64,21 @@ describe("authored curriculum", () => {
     expect(curriculum.paths).toHaveLength(7);
   });
 
+  it("outlines the courses of every planned path, without em dashes", () => {
+    const planned = curriculum.paths.filter((p) => p.status === "planned");
+    expect(planned.length).toBeGreaterThan(0);
+    for (const path of planned) {
+      expect(path.outline?.length ?? 0, path.slug).toBeGreaterThanOrEqual(3);
+      expect(JSON.stringify(path.outline), path.slug).not.toMatch(/\u2014/);
+    }
+  });
+
+  it("rejects a planned path without an outline", () => {
+    const path = { slug: "later", title: "Later", summary: "Coming later.", status: "planned" as const, courses: [] };
+    const result = curriculumSchema.safeParse({ ...curriculum, paths: [path] });
+    expect(result.success).toBe(false);
+  });
+
   it("gives every lesson a checkpoint whose keyed answers grade as correct", () => {
     for (const lesson of allLessons(curriculum)) {
       expect(lesson.assessment, lesson.slug).toBeDefined();
