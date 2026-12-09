@@ -42,8 +42,9 @@ export type QuestionFeedback = {
   questionId: string;
   correct: boolean;
   answered: boolean;
-  /** Only revealed once the checkpoint is passed, so retries test understanding. */
-  explanation?: string;
+  /** Shown after every graded attempt, so a learner can see why. */
+  explanation: string;
+  /** Only revealed once the checkpoint is passed, so a retry still tests understanding. */
   correctAnswer?: string;
 };
 
@@ -100,7 +101,7 @@ export async function submitAssessment(input: unknown): Promise<SubmitAssessment
     const question = definitions[i]!;
     return graded.passed
       ? { ...result, explanation: question.explanation, correctAnswer: describeCorrectAnswer(question) }
-      : result;
+      : { ...result, explanation: question.explanation };
   });
 
   return {
