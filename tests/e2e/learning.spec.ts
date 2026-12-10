@@ -21,8 +21,10 @@ test.describe("signed-in reader", () => {
     await expect(page.getByRole("heading", { name: "Electronics Foundations" })).toBeVisible();
     // Planned paths are labelled and not linked.
     const planned = page.getByRole("listitem").filter({ hasText: "Hardware Cybersecurity" });
-    await expect(planned.getByText("Planned")).toBeVisible();
+    await expect(planned.getByText("Planned", { exact: true })).toBeVisible();
     await expect(planned.getByRole("link")).toHaveCount(0);
+    await planned.getByText(/^Planned courses/).click();
+    await expect(planned.getByText("Firmware extraction and analysis")).toBeVisible();
 
     await page.getByRole("link", { name: "Electronics Foundations", exact: true }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Electronics Foundations" })).toBeVisible();
