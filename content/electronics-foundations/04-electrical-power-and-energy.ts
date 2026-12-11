@@ -34,7 +34,7 @@ export const electricalPowerAndEnergy: LessonContent = {
       steps: [
         { expression: "P = dW / dt", reason: "Power is the rate at which energy is transferred." },
         { expression: "dW = V · dq", reason: "Moving a charge dq through a potential difference V transfers V·dq of energy (V = W/q)." },
-        { expression: "P = V · dq/dt", reason: "Divide by dt. V is constant across the component." },
+        { expression: "P = V · dq/dt", reason: "Divide by dt. This holds at every instant, even if V changes." },
         { expression: "P = V · I", reason: "dq/dt is the current." },
       ],
       result: "P = V I",

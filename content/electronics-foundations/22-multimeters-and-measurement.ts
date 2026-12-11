@@ -40,7 +40,7 @@ export const multimetersAndMeasurement: LessonContent = {
     },
     {
       type: "paragraph",
-      text: "A meter set to measure current has a very small internal resistance, so that it barely disturbs the circuit. That is exactly why you must never touch its probes straight across a battery or supply: with almost no resistance in the way, a huge current flows and either the meter's fuse blows or something worse happens. To measure resistance, the part must be unpowered, because the meter works by sending its own small current and measuring the voltage it produces.",
+      text: "A meter set to measure current has a very small internal resistance, so that it barely disturbs the circuit. That is exactly why you must never touch its probes straight across a battery or supply: with almost no resistance in the way, a huge current flows and either the meter's fuse blows or something worse happens. The commonest way to do this by accident is to leave the red lead in the A or mA socket after measuring current and then try to measure a voltage, so always move it back to the V socket. To measure resistance, the part must be unpowered, because the meter works by sending its own small current and measuring the voltage it produces. On a board, other parts in parallel can lower the reading, so lift one leg of the part if the value looks wrong.",
     },
     { type: "heading", text: "The meter is part of the circuit" },
     {
@@ -75,7 +75,7 @@ export const multimetersAndMeasurement: LessonContent = {
       type: "callout",
       tone: "security",
       title: "The first thing you do on a target",
-      text: "Before connecting anything to an unknown board, power it and measure its supply rails and any header pins against ground. A pin sitting at 3.3 V that drops briefly when the device boots or prints something is a good UART transmit candidate. Then, with the board unpowered, use continuity to find which header pins are ground. These two steps tell you the logic voltage to set on your adapter and stop you from connecting the wrong pins.",
+      text: "Do this only on boards powered from a low-voltage battery, USB or a bench supply, never on anything with mains circuitry. First, with the board unpowered, use continuity to find which header pins are ground, checking against a known ground such as the USB connector's shield or the battery's negative terminal. Then power it and measure its supply rails and the other header pins against ground. A pin sitting at 3.3 V that drops briefly when the device boots or prints something is a good UART transmit candidate. These two steps tell you the logic voltage to set on your adapter and stop you from connecting the wrong pins.",
     },
     lowVoltageSafety,
   ],
