@@ -47,7 +47,7 @@ export const cmosLogicAndLogicLevels: LessonContent = {
         { expression: "E_supply = Q · V_DD = C · V_DD²", reason: "The supply delivers that charge at voltage V_DD." },
         { expression: "Stored: ½ C V_DD², lost in the pMOS: ½ C V_DD²", reason: "Half ends up in the capacitor, half is dissipated charging it." },
         { expression: "Discharge: the stored ½ C V_DD² is lost in the nMOS", reason: "When the output falls, the capacitor empties to ground." },
-        { expression: "P = C · V_DD² · f", reason: "Each full cycle costs C·V_DD², repeated f times per second." },
+        { expression: "P = C · V_DD² · f", reason: "Each full charge-and-discharge cycle costs C·V_DD², repeated f times per second. This assumes the node makes one full cycle every clock period; real logic multiplies by an activity factor below 1, and it ignores leakage and short-circuit current." },
       ],
       result: "P = C V_DD² f",
     },
@@ -119,7 +119,7 @@ export const cmosLogicAndLogicLevels: LessonContent = {
       {
         id: "dynamic-power",
         type: "numeric",
-        prompt: "A node with 1 pF of capacitance switches at 10 MHz on a 3.3 V supply. What is its dynamic power, in microwatts?",
+        prompt: "A node with 1 pF of capacitance completes 10 million full charge-and-discharge cycles per second on a 3.3 V supply. What is its dynamic power, in microwatts?",
         unit: "µW",
         answer: 108.9,
         relativeTolerance: 0.01,
