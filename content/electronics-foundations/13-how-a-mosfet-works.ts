@@ -24,7 +24,7 @@ export const howAMosfetWorks: LessonContent = {
         { term: "MOSFET", meaning: "Metal-oxide-semiconductor field-effect transistor: a transistor controlled by voltage instead of current." },
         { term: "Gate, source and drain", meaning: "The MOSFET's terminals. The voltage on the gate controls current flowing between source and drain." },
         { term: "Oxide", meaning: "A very thin layer of glass-like insulator (silicon dioxide) between the gate and the silicon. No current can flow through it." },
-        { term: "Threshold voltage (V_t)", meaning: "The gate voltage at which the MOSFET starts to conduct." },
+        { term: "Threshold voltage (V_t)", meaning: "The gate-to-source voltage at which the MOSFET starts to conduct. Datasheets call it V_GS(th) and measure it at a small drain current such as 250 µA, so the MOSFET is far from fully on there." },
         { term: "Channel", meaning: "The thin conducting path that forms under the gate and connects source to drain." },
       ],
     },
@@ -54,7 +54,7 @@ export const howAMosfetWorks: LessonContent = {
     },
     {
       type: "paragraph",
-      text: "Notice that “saturation” means opposite things for the two transistor types. A saturated BJT is a switch that is fully on, while a saturated MOSFET is in its constant-current region, used for amplifiers. A MOSFET switch that is fully on is operating in the triode region.",
+      text: "Notice that “saturation” means opposite things for the two transistor types. A saturated BJT is a switch that is fully on, while a saturated MOSFET is in its constant-current region, used for amplifiers. A MOSFET switch that is fully on is operating in the triode region. Some datasheets and application notes use “saturated” loosely to mean a MOSFET that is fully on, so check which meaning a document intends.",
     },
     { type: "heading", text: "The square-law equations" },
     {
@@ -96,7 +96,7 @@ export const howAMosfetWorks: LessonContent = {
       type: "callout",
       tone: "security",
       title: "Why the gate matters",
-      text: "Because the gate is an insulated capacitor, a floating MOSFET gate can drift to any voltage and turn the transistor half on, so circuits always tie gates to a defined level through a resistor. The same insulation makes MOSFETs sensitive to static: the thin oxide can be punctured by a discharge you would not even feel. Ground yourself before handling boards, especially when probing exposed chip pins.",
+      text: "Because the gate is an insulated capacitor, a floating MOSFET gate can drift to any voltage and turn the transistor half on, so circuits tie the gate of a discrete MOSFET to a defined level through a resistor whenever it could otherwise float. The same insulation makes MOSFETs sensitive to static: the thin oxide can be punctured by a discharge you would not even feel. Ground yourself before handling boards, especially when probing exposed chip pins.",
     },
     lowVoltageSafety,
   ],
