@@ -16,7 +16,7 @@ export const powerManagement: LessonContent = {
   blocks: [
     {
       type: "paragraph",
-      text: "A sensor that runs for two years on a coin cell does not do it by being efficient all the time. It spends almost all its time asleep and wakes briefly to do its job. Power management is the art of organising that, and it also covers what a device does when its power is unstable.",
+      text: "A sensor that runs for years on a small battery does not do it by being efficient all the time. It spends almost all its time asleep and wakes briefly to do its job. Power management is the art of organising that, and it also covers what a device does when its power is unstable.",
     },
     {
       type: "key-terms",
@@ -44,10 +44,11 @@ export const powerManagement: LessonContent = {
     },
     {
       type: "reasoning",
-      title: "Why sleep current matters so much",
+      title: "Which current drains the battery",
       points: [
-        { claim: "Short bursts barely count.", explanation: "Being awake 1 % of the time cuts the active current's share of the average to a hundredth." },
-        { claim: "Sleep never stops.", explanation: "The sleep current flows 99 % of the time, so even microamps can become a large part of the total." },
+        { claim: "The duty cycle shrinks the bursts.", explanation: "Being awake 1 % of the time cuts the active current's share of the average to a hundredth." },
+        { claim: "Sleep never stops.", explanation: "The sleep current flows the rest of the time, so even microamps add up." },
+        { claim: "Compare the two shares before optimising.", explanation: "Whichever share is bigger is the one worth reducing. A device that wakes for 10 ms once a minute is awake under 0.02 % of the time, so a 10 mA burst averages under 2 µA and a 10 µA sleep current dominates. Wake more often and the bursts dominate instead." },
       ],
     },
     {
@@ -59,7 +60,7 @@ export const powerManagement: LessonContent = {
         "I_avg = 0.1 + 0.0099 ≈ 0.11 mA",
         "Life = 2000 mAh / 0.11 mA ≈ 18 200 hours ≈ 2.1 years",
       ],
-      answer: "About two years. Halving the sleep current would add months; halving the active current would add much more.",
+      answer: "About two years. Here the awake bursts are 0.1 mA of the 0.11 mA average, so they dominate: halving the active current would add about 1.7 years, while halving the sleep current would add only about a month.",
     },
     {
       type: "paragraph",

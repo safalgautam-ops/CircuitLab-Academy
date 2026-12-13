@@ -36,7 +36,7 @@ export const switchingRegulators: LessonContent = {
     },
     {
       type: "paragraph",
-      text: "While the switch is on, the input drives current through the inductor to the output, and the inductor stores energy. When the switch turns off, the inductor refuses to let its current stop suddenly, so it keeps pushing current to the output through the diode, using its stored energy. The capacitor smooths out what is left. The output ends up at the average of the chopped input, set by how long the switch is on in each cycle.",
+      text: "While the switch is on, the input drives current through the inductor to the output, and the inductor stores energy. When the switch turns off, the inductor refuses to let its current stop suddenly, so it keeps pushing current to the output through the diode, using its stored energy. The capacitor smooths out what is left. The output ends up at the average of the chopped input, set by how long the switch is on in each cycle. Many modern low-voltage buck regulators replace the diode with a second transistor, called a synchronous rectifier, that turns on while the main switch is off. It avoids the diode's voltage drop, which matters most when the output is only a volt or two.",
     },
     {
       type: "derivation",
@@ -44,17 +44,38 @@ export const switchingRegulators: LessonContent = {
       steps: [
         { expression: "Switch on (time D·T): v_L = V_in − V_out", reason: "The inductor sits between the input and the output." },
         { expression: "Switch off (time (1 − D)·T): v_L = −V_out", reason: "The inductor now connects between ground (through the diode) and the output." },
-        { expression: "(V_in − V_out) · D·T = V_out · (1 − D)·T", reason: "In steady operation the inductor's current ends each cycle where it started, so its average voltage over a cycle must be zero." },
+        { expression: "(V_in − V_out) · D·T = V_out · (1 − D)·T", reason: "In steady operation the inductor's current ends each cycle where it started, so its average voltage over a cycle must be zero. This assumes the inductor current never falls to zero during the cycle, called continuous conduction." },
         { expression: "V_out = D × V_in", reason: "Expand and cancel: D·V_in − D·V_out = V_out − D·V_out." },
       ],
-      result: "Buck: V_out = D × V_in   Boost: V_out = V_in / (1 − D)",
+      result: "Buck: V_out = D × V_in  (ideal, continuous conduction)",
+    },
+    {
+      type: "diagram",
+      diagram: "boost-converter",
+      alt: "A boost converter: the input supply feeds an inductor. After the inductor, a switch controlled by PWM goes down to ground, and a diode pointing towards the output leads on to the output, where a capacitor and the load both connect to ground.",
+      caption: "A boost converter uses the same three parts rearranged. The switch now goes to ground after the inductor, and the diode feeds the output.",
+    },
+    {
+      type: "paragraph",
+      text: "While the switch is on, it connects the inductor straight across the input, so current builds up in the inductor and it stores energy. The diode stops the output capacitor from discharging back through the switch. When the switch turns off, the inductor again refuses to let its current stop, so the voltage at its right-hand end rises until the diode conducts. The inductor's voltage now adds to the input voltage, pushing current into the output at a higher voltage than the input. The longer the switch stays on in each cycle, the more energy the inductor stores and the higher the output climbs. In practice losses limit how far a real boost converter can step up, and because the inductor and diode form a direct path from input to output, a basic boost converter cannot switch its output fully off or protect against a short on it. At very light loads both converters can leave continuous conduction, and the simple formulas no longer hold; the control circuit adjusts D to compensate.",
+    },
+    {
+      type: "derivation",
+      title: "V_out = V_in / (1 − D) for an ideal boost converter",
+      steps: [
+        { expression: "Switch on (time D·T): v_L = V_in", reason: "The inductor sits between the input and ground through the closed switch." },
+        { expression: "Switch off (time (1 − D)·T): v_L = V_in − V_out", reason: "The inductor now connects between the input and the output through the diode. This is negative, because the output is higher than the input." },
+        { expression: "V_in · D·T + (V_in − V_out) · (1 − D)·T = 0", reason: "As for the buck converter, the inductor's average voltage over a cycle must be zero in steady operation." },
+        { expression: "V_out = V_in / (1 − D)", reason: "Expand: V_in·D + V_in − V_in·D − V_out·(1 − D) = 0, so V_in = V_out·(1 − D)." },
+      ],
+      result: "Boost: V_out = V_in / (1 − D)  (ideal, continuous conduction)",
     },
     {
       type: "reasoning",
-      title: "Why the output is the average of the input",
+      title: "Why the duty cycle sets the output",
       points: [
         { claim: "The inductor cannot keep gaining or losing current.", explanation: "If its current grew every cycle it would run away, so over a whole cycle the volts pushing it up and down must balance." },
-        { claim: "That balance fixes the output.", explanation: "Working it through, the output settles at the input multiplied by the fraction of time the switch is on." },
+        { claim: "That balance fixes the output.", explanation: "For the buck converter it settles at the input multiplied by the fraction of time the switch is on. For the boost converter the inductor's voltage adds to the input, so the output rises as that fraction grows." },
       ],
     },
     {
@@ -66,7 +87,7 @@ export const switchingRegulators: LessonContent = {
     },
     {
       type: "paragraph",
-      text: "Real switching regulators are not perfect, but they commonly reach 80 to 95 % efficiency, far better than a linear regulator dropping a large voltage. The price is complexity and noise: the fast switching produces ripple on the output and electromagnetic interference, which is why sensitive analogue circuits are sometimes powered by a switching regulator followed by an LDO to clean up the result.",
+      text: "Real switching regulators are not perfect, but they typically reach 80 to 95 % efficiency at moderate loads (check the efficiency graph in the regulator's datasheet, which usually drops at light load), far better than a linear regulator dropping a large voltage. The price is complexity and noise: the fast switching produces ripple on the output and electromagnetic interference, which is why sensitive analogue circuits are sometimes powered by a switching regulator followed by an LDO to clean up the result.",
     },
     {
       type: "callout",
