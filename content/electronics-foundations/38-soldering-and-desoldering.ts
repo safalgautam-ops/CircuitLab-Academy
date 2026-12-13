@@ -63,7 +63,7 @@ export const solderingAndDesoldering: LessonContent = {
       type: "callout",
       tone: "safety",
       title: "Soldering safely",
-      text: "The iron's tip is hot enough to burn instantly, so always return it to its stand and never touch it to check. Work with ventilation or fume extraction, because flux smoke irritates the lungs. Wash your hands after handling leaded solder, and never solder on a powered circuit or near charged batteries.",
+      text: "The iron's tip is hot enough to burn instantly, so always return it to its stand and never touch it to check. Work with ventilation or fume extraction, because flux smoke irritates the lungs. Wear safety glasses, because solder can spit and clipped leads fly. Wash your hands after handling leaded solder, and never solder on a powered circuit or near charged batteries. A hot-air nozzle stays hot after use, melts nearby plastic parts and can blow small parts away; never point it at a battery or anything containing a lithium cell.",
     },
     {
       type: "callout",

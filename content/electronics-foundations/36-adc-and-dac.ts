@@ -31,7 +31,7 @@ export const adcAndDac: LessonContent = {
     },
     {
       type: "paragraph",
-      text: "An ADC divides its input range into equal steps and reports which step the input falls in. A 10-bit ADC has 2¹⁰ = 1024 codes, so with a 3.3 V reference each step is about 3.22 mV. Any voltage within one step gets the same code, so the ADC rounds the input to the nearest step. That small, unavoidable rounding error is called quantization error.",
+      text: "An ADC divides its input range into equal steps and reports which step the input falls in. A 10-bit ADC has 2¹⁰ = 1024 codes, so with a 3.3 V reference each step is about 3.22 mV. Any voltage within one step gets the same code; in the ideal model used here the ADC rounds down to the step below. That small, unavoidable rounding error is called quantization error.",
     },
     {
       type: "diagram",
@@ -41,7 +41,7 @@ export const adcAndDac: LessonContent = {
     },
     {
       type: "equation",
-      expression: "LSB ≈ V_ref / 2ⁿ      code = ⌊ V_in / V_ref × 2ⁿ ⌋",
+      expression: "LSB ≈ V_ref / 2ⁿ      code = ⌊ V_in / V_ref × 2ⁿ ⌋, at most 2ⁿ − 1",
       description: "Step size and output code of an ideal n-bit ADC.",
       variables: [
         { symbol: "n", meaning: "number of bits", unit: "no unit" },
@@ -49,7 +49,7 @@ export const adcAndDac: LessonContent = {
         { symbol: "V_in", meaning: "input voltage", unit: "volt (V)" },
         { symbol: "⌊ ⌋", meaning: "round down to a whole number", unit: "none" },
       ],
-      inWords: "One step is the reference voltage shared out among all the codes. To find the code, work out what fraction of the reference the input is, multiply by the number of codes and round down. Some datasheets, including TI's data converter guide, define one LSB as the range divided by 2ⁿ − 1 instead; for 10 bits or more the difference is tiny.",
+      inWords: "One step is the reference voltage shared out among all the codes. To find the code, work out what fraction of the reference the input is, multiply by the number of codes and round down. An input at or above the reference gives the top code, 2ⁿ − 1, because there is no higher code. Some datasheets define one LSB as the range divided by 2ⁿ − 1 instead; for 10 bits or more the difference is tiny.",
     },
     {
       type: "reasoning",
@@ -73,7 +73,7 @@ export const adcAndDac: LessonContent = {
     },
     {
       type: "paragraph",
-      text: "A DAC runs the other way. An n-bit DAC divides its reference into 2ⁿ steps and outputs the voltage for the code you give it: V_out = code / 2ⁿ × V_ref. An 8-bit DAC with a 5 V reference outputs 2.5 V for code 128. Microcontrollers without a DAC often fake one with PWM and an RC low-pass filter, which averages the pulses into a steady voltage.",
+      text: "A DAC runs the other way. An n-bit DAC divides its reference into 2ⁿ steps and outputs the voltage for the code you give it: V_out = code / 2ⁿ × V_ref. An 8-bit DAC with a 5 V reference outputs 2.5 V for code 128. The highest code, 255, gives 255/256 × 5 V ≈ 4.98 V, one step short of the reference, because there is no code 256. Microcontrollers without a DAC often fake one with PWM and an RC low-pass filter, which averages the pulses into a steady voltage.",
     },
     {
       type: "callout",

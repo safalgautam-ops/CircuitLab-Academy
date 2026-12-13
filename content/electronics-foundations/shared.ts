@@ -140,7 +140,7 @@ export const lowVoltageSafety: LessonBlock = {
   type: "callout",
   tone: "safety",
   title: "Stay in safe low-voltage territory",
-  text: "Practise with low-voltage, current-limited sources such as a small battery or a bench supply with current limiting. Mains examples in these lessons are only there to explain ideas. Never experiment with mains electricity.",
+  text: "Practise with low-voltage, current-limited sources such as a small battery or a bench supply with current limiting, set to the few volts your circuit needs. Mains examples in these lessons are only there to explain ideas. Never experiment with mains electricity.",
 };
 
 /**

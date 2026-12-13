@@ -40,7 +40,7 @@ export const filters: LessonContent = {
         { symbol: "R, C", meaning: "the resistor and capacitor", unit: "ohm (Ω), farad (F)" },
         { symbol: "f", meaning: "the signal's frequency", unit: "hertz (Hz)" },
       ],
-      inWords: "The cutoff is where the capacitor's reactance equals the resistance. Well below it, almost all of the signal gets through. At the cutoff about 70.7 % gets through, which is −3 dB. Above it, every time the frequency goes up ten times, the output drops to about a tenth.",
+      inWords: "The cutoff is where the capacitor's reactance equals the resistance. Well below it, almost all of the signal gets through. At the cutoff about 70.7 % gets through, which is −3 dB. Well above it, every time the frequency goes up ten times, the output drops to about a tenth. The formula assumes the source driving the filter has negligible resistance and nothing heavy is connected to its output; a source resistance adds to R, and a load changes both the cutoff and the level.",
     },
     {
       type: "diagram",
