@@ -3,7 +3,7 @@
 Interactive electronics and hardware-security learning platform.
 
 ## Project status
-Early development. Implemented: accounts, learning paths, lesson viewer with interactive content, checkpoints with server-side grading, and saved progress. Component catalog, Circuit Lab and simulation are upcoming.
+Early development. Implemented: accounts, learning paths, lesson viewer with interactive content, checkpoints with server-side grading, saved progress, and a component catalog with interactive 3D models. Circuit Lab and simulation are upcoming.
 
 ## Prerequisites
 - [Bun](https://bun.sh) ≥ 1.4 (package manager and script runner)
@@ -41,7 +41,7 @@ curl -s localhost:3000/api/health    # {"status":"ok","database":{"status":"ok",
 | `bun run db:seed` | Load/update curriculum from `content/curriculum.ts` (idempotent) |
 | `bun run db:setup` | `db:up` + `db:migrate` + `db:seed` |
 | `bun run db:studio` | Drizzle Studio |
-| `bun run content:check-links` | Check that every video and reference linked from the lessons still resolves |
+| `bun run content:check-links` | Check that every video, reference and datasheet linked from the lessons and the component catalog still resolves |
 
 ## Access and sessions
 Everything except the landing page and the sign-in and sign-up pages requires an account. Accounts use email and password; email verification and password reset are not built yet.
@@ -49,6 +49,11 @@ Everything except the landing page and the sign-in and sign-up pages requires an
 A session has two HttpOnly cookies. The session token is the long-lived credential, backed by a database row, valid for 7 days and extended at most once a day while you use the app. Next to it sits a signed copy of the session that lasts 5 minutes; reads trust it until it expires, and it is then re-issued from the database. The app refreshes it in the background while a page is open.
 
 Requests for app pages without a session cookie are redirected to sign-in by `src/proxy.ts`. That is only a first filter: every protected page checks the session on the server before rendering anything, and Server Actions that save progress check it against the database, so a signed-out or revoked session cannot write data.
+
+## Component catalog
+The catalog at `/components` covers 20 common parts, from resistors and LEDs to an SPI flash chip. Each part has a 3D model built in code from simple shapes, with no downloaded model files. Every piece of a model (leads, bands, pins, notch, internal parts) can be clicked to show what it is, and the same explanations are available from a list that works with the keyboard and without WebGL. The 3D viewer loads only on detail pages.
+
+Entries live in `content/components/` and are validated with Zod. A unit test checks that each entry explains exactly the clickable parts of its model. Values are labelled by where they come from: quoted from a linked datasheet or reference, true by definition, or varying by part. The catalog is read-only reference content, so it is served from the validated files rather than the database.
 
 ## Layout
 ```
@@ -59,7 +64,7 @@ src/components/          layout shell, shared components, shadcn/ui in component
 src/domain/              framework-independent logic: electronics calculations, content schema, grading, progress
 src/lib/                 framework-light helpers (env schema, navigation, safe redirects, auth client)
 src/server/              server-only: db (schema, client), auth (Better Auth), learning (queries, actions)
-content/                 authored curriculum (validated before seeding)
+content/                 authored curriculum (validated before seeding) and component catalog
 scripts/                 operational scripts (seed, link check)
 drizzle/                 committed SQL migrations
 tests/unit, tests/e2e    Vitest and Playwright tests
