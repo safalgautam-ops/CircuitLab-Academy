@@ -1,11 +1,11 @@
 "use client";
 
-import { useLayoutEffect, useMemo, useRef } from "react";
+import { useMemo } from "react";
 import { RoundedBox } from "@react-three/drei";
-import { Object3D, Path, Shape, type InstancedMesh } from "three";
+import { Path, Shape } from "three";
 import type { ComponentModel } from "@/domain/components/component-schema";
 import { Part, useSelectedPart } from "../part";
-import { GoldMaterial, Label, MouldMaterial, PlatedMaterial, SmoothWire, useMarking, Wire, type MarkingOptions, type V3 } from "../kit";
+import { BoxInstances, GoldMaterial, Label, MouldMaterial, PlatedMaterial, SmoothWire, useMarking, Wire, type MarkingOptions, type V3 } from "../kit";
 
 /* ---------- 6 × 6 mm tactile switch ---------- */
 
@@ -227,24 +227,10 @@ function holeTexture(ctx: CanvasRenderingContext2D, w: number, h: number, cols: 
 }
 
 function Clips({ positions, size }: { positions: V3[]; size: V3 }) {
-  const ref = useRef<InstancedMesh>(null);
-  useLayoutEffect(() => {
-    const mesh = ref.current;
-    if (!mesh) return;
-    const o = new Object3D();
-    positions.forEach((p, i) => {
-      o.position.set(...p);
-      o.updateMatrix();
-      mesh.setMatrixAt(i, o.matrix);
-    });
-    mesh.instanceMatrix.needsUpdate = true;
-    mesh.computeBoundingSphere();
-  }, [positions]);
   return (
-    <instancedMesh ref={ref} args={[undefined, undefined, positions.length]}>
-      <boxGeometry args={size} />
+    <BoxInstances positions={positions} size={size}>
       <PlatedMaterial roughness={0.35} />
-    </instancedMesh>
+    </BoxInstances>
   );
 }
 

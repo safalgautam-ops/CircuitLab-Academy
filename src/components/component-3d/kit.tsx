@@ -1,15 +1,17 @@
 "use client";
 
-import { useMemo } from "react";
+import { useLayoutEffect, useMemo, useRef } from "react";
 import {
   CanvasTexture,
   CatmullRomCurve3,
   CurvePath,
   LineCurve3,
+  Object3D,
   QuadraticBezierCurve3,
   SRGBColorSpace,
   Vector3,
   type Curve,
+  type InstancedMesh,
 } from "three";
 
 /**
@@ -167,5 +169,29 @@ export function Label({
       <planeGeometry args={size} />
       <meshStandardMaterial map={map} transparent roughness={0.7} polygonOffset polygonOffsetFactor={-2} depthWrite={false} />
     </mesh>
+  );
+}
+
+/** Many identical boxes in one draw call, e.g. header pins or breadboard clips. */
+export function BoxInstances({ positions, size, children }: { positions: V3[]; size: V3; children: React.ReactNode }) {
+  const ref = useRef<InstancedMesh>(null);
+  useLayoutEffect(() => {
+    const mesh = ref.current;
+    if (!mesh) return;
+    const o = new Object3D();
+    positions.forEach((p, i) => {
+      o.position.set(...p);
+      o.updateMatrix();
+      mesh.setMatrixAt(i, o.matrix);
+    });
+    mesh.instanceMatrix.needsUpdate = true;
+    mesh.computeBoundingSphere();
+    mesh.computeBoundingBox();
+  }, [positions]);
+  return (
+    <instancedMesh ref={ref} args={[undefined, undefined, positions.length]} castShadow>
+      <boxGeometry args={size} />
+      {children}
+    </instancedMesh>
   );
 }
