@@ -9,32 +9,46 @@ import { Part } from "../part";
 
 /* ---------- Handheld digital multimeter ---------- */
 
-const jackXs = { "jack-10a": -24, "jack-ma": -8, "jack-com": 8, "jack-v": 24 } as const;
+/** Face front (z) where silk and controls sit; the meter stands upright facing +z. */
+const FACE_Z = 18.5;
 
-function Probe({ from, color, end }: { from: V3; color: string; end: V3 }) {
-  const [ex, , ez] = end;
-  const dir = Math.sign(ex) || 1;
+/**
+ * A test lead: a shrouded plug in a jack at `jack`, a cable drooping down the
+ * front of the meter, and the probe barrel resting against the base.
+ */
+function Lead({ jack, color, side }: { jack: V3; color: string; side: 1 | -1 }) {
+  const [jx, jy] = jack;
+  const restX = side * 34;
   return (
     <group>
-      {/* Shrouded plug in the jack, cable, then the probe lying on the bench. */}
-      <mesh position={[from[0], from[1] + 4, from[2]]} castShadow>
-        <cylinderGeometry args={[2.6, 2.6, 8, 24]} />
+      <mesh position={[jx, jy, FACE_Z + 3]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+        <cylinderGeometry args={[3, 3, 9, 24]} />
         <MouldMaterial color={color} roughness={0.5} />
       </mesh>
-      <SmoothWire points={[[from[0], from[1] + 8, from[2]], [from[0], from[1] + 20, from[2] + 10], [ex * 0.6, 14, ez - 18], [ex - dir * 34, 2, ez]]} radius={1.3} segments={100}>
+      <SmoothWire
+        points={[
+          [jx, jy, FACE_Z + 7],
+          [jx, jy - 14, FACE_Z + 12],
+          [jx * 0.5, 20, FACE_Z + 26],
+          [restX, 6, FACE_Z + 30],
+        ]}
+        radius={1.4}
+        segments={90}
+      >
         <MouldMaterial color={color} roughness={0.45} />
       </SmoothWire>
-      <group position={[ex - dir * 4, 4, ez]} rotation={[0, 0, (dir * Math.PI) / 2]}>
+      {/* Probe barrel lying on the bench, pointing forward. */}
+      <group position={[restX, 5, FACE_Z + 34]} rotation={[-Math.PI / 2, 0, 0]}>
         <mesh castShadow>
-          <cylinderGeometry args={[3.6, 3, 60, 24]} />
+          <cylinderGeometry args={[3.4, 2.8, 56, 24]} />
           <MouldMaterial color={color} roughness={0.5} />
         </mesh>
-        <mesh position={[0, -27, 0]} castShadow>
-          <cylinderGeometry args={[5.5, 5.5, 2.5, 24]} />
+        <mesh position={[0, 24, 0]} castShadow>
+          <cylinderGeometry args={[3.9, 3.6, 10, 24]} />
           <MouldMaterial color={color} roughness={0.5} />
         </mesh>
-        <mesh position={[0, -38, 0]} castShadow>
-          <cylinderGeometry args={[0.9, 0.3, 20, 16]} />
+        <mesh position={[0, 46, 0]} castShadow>
+          <cylinderGeometry args={[0.8, 0.25, 28, 16]} />
           <PlatedMaterial roughness={0.2} />
         </mesh>
       </group>
@@ -42,115 +56,184 @@ function Probe({ from, color, end }: { from: V3; color: string; end: V3 }) {
   );
 }
 
+const jacks = [
+  { id: "jack-10a", x: -24, y: 50, color: "#c0262d" },
+  { id: "jack-ma", x: 24, y: 50, color: "#c0262d" },
+  { id: "jack-com", x: -24, y: 26, color: "#2b2d31" },
+  { id: "jack-v", x: 24, y: 26, color: "#c0262d" },
+] as const;
+
 export function MultimeterModel({ model }: { model: ComponentModel }) {
-  const H = 34;
+  const W = 92;
+  const H = 184;
+  const D = 36;
+  const cy = H / 2;
+  const dialC: [number, number] = [0, 86];
+  const dialR = 31;
+
+  // The big LCD readout.
   const lcd = useMarking({
     lines: [],
-    width: 640,
-    height: 320,
-    background: "#b8c4a6",
+    width: 680,
+    height: 300,
+    background: "#aebaa2",
     draw: (ctx, w, h) => {
-      ctx.fillStyle = "#1c241a";
-      ctx.textAlign = "right";
+      ctx.fillStyle = "#20271c";
       ctx.textBaseline = "middle";
-      ctx.font = `600 ${h * 0.55}px ui-monospace, monospace`;
-      ctx.fillText(model.marking ?? "4.98", w * 0.8, h * 0.55);
-      ctx.font = `700 ${h * 0.16}px ui-sans-serif, system-ui, sans-serif`;
-      ctx.fillText("V", w * 0.94, h * 0.6);
       ctx.textAlign = "left";
-      ctx.fillText("DC", w * 0.06, h * 0.2);
-      ctx.fillText("AUTO", w * 0.06, h * 0.85);
+      ctx.font = `700 ${h * 0.14}px ui-sans-serif, system-ui, sans-serif`;
+      ctx.fillText("AUTO  ⎓", w * 0.05, h * 0.2);
+      ctx.fillText("True RMS", w * 0.62, h * 0.2);
+      ctx.textAlign = "right";
+      ctx.font = `700 ${h * 0.42}px ui-monospace, monospace`;
+      ctx.fillText(model.marking ?? "6.00000", w * 0.88, h * 0.56);
+      ctx.font = `700 ${h * 0.18}px ui-sans-serif, system-ui, sans-serif`;
+      ctx.fillText("V", w * 0.97, h * 0.6);
+      ctx.textAlign = "left";
+      ctx.font = `600 ${h * 0.1}px ui-sans-serif, system-ui, sans-serif`;
+      ctx.fillText("600000 counts", w * 0.05, h * 0.9);
     },
   });
-  const ring = useMarking({
+
+  // The dark face: silkscreen labels for the dial, jacks and sections.
+  const face = useMarking({
     lines: [],
-    width: 512,
-    height: 512,
-    draw: (ctx, w, h) => {
-      const labels = ["OFF", "V⎓", "V~", "mV", "Ω", "•)))", "→|", "mA", "A"];
+    width: Math.round(W * 7),
+    height: Math.round(H * 7),
+    background: "#2a2c31",
+    draw: (ctx, cw, ch) => {
+      const px = (x: number) => (x / W + 0.5) * cw;
+      const py = (y: number) => (1 - y / H) * ch;
       ctx.fillStyle = "#e9ecef";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.font = `700 ${h * 0.065}px ui-sans-serif, system-ui, sans-serif`;
-      labels.forEach((l, i) => {
-        const a = -Math.PI * 0.95 + (i / (labels.length - 1)) * Math.PI * 0.9 - Math.PI / 2 + Math.PI * 0.475;
-        ctx.fillText(l, w / 2 + Math.cos(a - Math.PI / 2) * w * 0.42, h / 2 + Math.sin(a - Math.PI / 2) * h * 0.42);
+      // Dial position labels around the knob.
+      const positions = ["OFF", "V⎓", "mV⎓", "V∼", "Hz%", "Ω", "·)))", "→|", "μA", "mA", "A", "LoZ"];
+      ctx.font = `700 ${ch * 0.022}px ui-sans-serif, system-ui, sans-serif`;
+      positions.forEach((label, i) => {
+        const a = -Math.PI / 2 + (i / positions.length) * Math.PI * 2;
+        ctx.fillText(label, px(dialC[0] + Math.cos(a) * (dialR + 8)), py(dialC[1] + Math.sin(a) * (dialR + 8)));
       });
+      // Jack labels.
+      ctx.font = `700 ${ch * 0.02}px ui-sans-serif, system-ui, sans-serif`;
+      ctx.fillText("10A", px(-24), py(60));
+      ctx.fillText("mA μA", px(24), py(60));
+      ctx.fillText("COM", px(-24), py(36));
+      ctx.fillText("VΩHz%", px(24), py(36));
+      // Fuse warnings and feature text.
+      ctx.fillStyle = "#c9ccd1";
+      ctx.font = `600 ${ch * 0.013}px ui-sans-serif, system-ui, sans-serif`;
+      ctx.fillText("10A max FUSED", px(-24), py(44));
+      ctx.fillText("CAT III 1000V", px(24), py(44));
+      ctx.fillText("600mA max FUSED", px(0), py(14));
+      ctx.fillStyle = "#f2b705";
+      ctx.font = `700 ${ch * 0.03}px ui-sans-serif, system-ui, sans-serif`;
+      ctx.fillText("True RMS", px(0), py(66));
     },
   });
-  const jackLabels = useMarking({
-    lines: [],
-    width: 1024,
-    height: 96,
-    draw: (ctx, w, h) => {
-      ctx.fillStyle = "#e9ecef";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.font = `700 ${h * 0.5}px ui-sans-serif, system-ui, sans-serif`;
-      [["10A", -24], ["mA", -8], ["COM", 8], ["VΩ", 24]].forEach(([t, x]) => ctx.fillText(String(t), w / 2 + (Number(x) / 72) * w, h / 2));
-    },
-  });
+
   return (
-    // Prop the meter up and turn it so the display and dial face the default camera.
-    <group rotation={[1.3, 0, 0]}>
-      <group rotation={[0, Math.PI, 0]}>
-        <Part id="holster">
-        <RoundedBox args={[80, H, 156]} radius={8} smoothness={4} position={[0, H / 2, 0]} castShadow receiveShadow>
-          <meshPhysicalMaterial color={model.tint ?? "#f2b705"} roughness={0.65} />
+    <group>
+      <Part id="holster">
+        {/* Red rubber holster. */}
+        <RoundedBox args={[W, H, D]} radius={11} smoothness={4} position={[0, cy, 0]} castShadow receiveShadow>
+          <meshPhysicalMaterial color={model.tint ?? "#d1332e"} roughness={0.6} clearcoat={0.3} />
         </RoundedBox>
+        {/* Side grip bumps. */}
+        {[-1, 1].map((s) => (
+          <mesh key={s} position={[s * (W / 2 - 1), cy, 0]} castShadow>
+            <capsuleGeometry args={[5, H * 0.5, 8, 16]} />
+            <meshPhysicalMaterial color={model.tint ?? "#d1332e"} roughness={0.65} />
+          </mesh>
+        ))}
       </Part>
-      <RoundedBox args={[70, 4, 146]} radius={3} smoothness={3} position={[0, H + 0.5, 0]}>
-        <meshPhysicalMaterial color="#2a2c30" roughness={0.6} />
+
+      {/* Dark front panel inset into the holster. */}
+      <RoundedBox args={[W - 14, H - 18, 7]} radius={7} smoothness={3} position={[0, cy + 1, D / 2 - 3]} castShadow>
+        <meshPhysicalMaterial color="#2a2c31" roughness={0.55} />
       </RoundedBox>
+      <mesh position={[0, cy + 1, FACE_Z]} rotation={[0, 0, 0]}>
+        <planeGeometry args={[W - 14, H - 18]} />
+        <meshStandardMaterial map={face ?? undefined} transparent roughness={0.7} polygonOffset polygonOffsetFactor={-1} depthWrite={false} />
+      </mesh>
+
       <Part id="display">
-        <mesh position={[0, H + 2.55, -44]} rotation={[-Math.PI / 2, 0, 0]}>
-          <planeGeometry args={[56, 28]} />
-          <meshPhysicalMaterial map={lcd ?? undefined} roughness={0.15} clearcoat={1} />
+        <RoundedBox args={[70, 40, 3]} radius={2.5} smoothness={2} position={[0, 150, FACE_Z - 0.5]} castShadow>
+          <meshStandardMaterial color="#8c968230" roughness={0.3} />
+        </RoundedBox>
+        <mesh position={[0, 150, FACE_Z + 1.2]}>
+          <planeGeometry args={[64, 28]} />
+          <meshPhysicalMaterial map={lcd ?? undefined} roughness={0.12} clearcoat={1} />
         </mesh>
       </Part>
+
       <Part id="function-buttons">
-        {[-18, 0, 18].map((x) => (
-          <RoundedBox key={x} args={[12, 2.4, 6]} radius={1.2} smoothness={2} position={[x, H + 3.2, -20]} castShadow>
-            <MouldMaterial color="#4a4d53" roughness={0.6} />
+        {[
+          { x: -27, y: 127, c: "#3a3d42" },
+          { x: -9, y: 127, c: "#3a3d42" },
+          { x: 9, y: 127, c: "#3a3d42" },
+          { x: 27, y: 127, c: "#3a3d42" },
+          { x: -27, y: 116, c: "#f2b705" },
+          { x: -9, y: 116, c: "#3a3d42" },
+          { x: 9, y: 116, c: "#3a3d42" },
+          { x: 27, y: 116, c: "#c0262d" },
+        ].map(({ x, y, c }, i) => (
+          <RoundedBox key={i} args={[14, 7, 3.5]} radius={1.6} smoothness={2} position={[x, y, FACE_Z]} castShadow>
+            <MouldMaterial color={c} roughness={0.55} />
           </RoundedBox>
         ))}
       </Part>
+
       <Part id="dial">
-        <mesh position={[0, H + 2.55, 12]} rotation={[-Math.PI / 2, 0, 0]}>
-          <planeGeometry args={[60, 60]} />
-          <meshStandardMaterial map={ring ?? undefined} transparent polygonOffset polygonOffsetFactor={-2} depthWrite={false} />
+        {/* Round dial base. */}
+        <mesh position={[dialC[0], dialC[1], FACE_Z - 1]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+          <cylinderGeometry args={[dialR, dialR + 1, 4, 64]} />
+          <MouldMaterial color="#1f2125" roughness={0.5} />
         </mesh>
-        <mesh position={[0, H + 5, 12]} castShadow>
-          <cylinderGeometry args={[17, 18, 5, 48]} />
-          <MouldMaterial color="#3a3d42" roughness={0.55} />
+        <mesh position={[dialC[0], dialC[1], FACE_Z + 1]} rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[dialR - 5, dialR - 5, 3, 64]} />
+          <MouldMaterial color="#303338" roughness={0.5} />
         </mesh>
-        <RoundedBox args={[6, 4, 30]} radius={1.5} smoothness={2} position={[0, H + 8.5, 12]} rotation={[0, -0.5, 0]} castShadow>
-          <MouldMaterial color="#25272b" roughness={0.5} />
-        </RoundedBox>
-      </Part>
-      <mesh position={[0, H + 2.56, 52]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[72, 6.75]} />
-        <meshStandardMaterial map={jackLabels ?? undefined} transparent polygonOffset polygonOffsetFactor={-2} depthWrite={false} />
-      </mesh>
-      {(Object.keys(jackXs) as (keyof typeof jackXs)[]).map((id) => (
-        <Part key={id} id={id}>
-          <mesh position={[jackXs[id], H + 2.6, 62]} rotation={[-Math.PI / 2, 0, 0]}>
-            <ringGeometry args={[2.4, 4.4, 32]} />
-            <meshStandardMaterial color={id === "jack-com" ? "#1c1c1e" : "#c0262d"} roughness={0.5} polygonOffset polygonOffsetFactor={-2} />
+        {/* Red pointer knob, turned to the voltage position (upper left). */}
+        <group position={[dialC[0], dialC[1], FACE_Z + 3]} rotation={[0, 0, Math.PI * 0.72]}>
+          <RoundedBox args={[13, dialR * 1.7, 9]} radius={4} smoothness={3} castShadow>
+            <MouldMaterial color="#c0262d" roughness={0.45} clearcoat={0.4} />
+          </RoundedBox>
+          <mesh position={[0, dialR * 0.62, 5]}>
+            <cylinderGeometry args={[2, 2, 2, 16]} />
+            <meshStandardMaterial color="#f4f4f4" roughness={0.4} />
           </mesh>
-          <mesh position={[jackXs[id], H + 2.62, 62]} rotation={[-Math.PI / 2, 0, 0]}>
-            <circleGeometry args={[2.4, 24]} />
-            <meshStandardMaterial color="#060607" roughness={0.9} polygonOffset polygonOffsetFactor={-2} />
+        </group>
+        <mesh position={[dialC[0], dialC[1], FACE_Z + 4]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+          <cylinderGeometry args={[6, 6, 4, 24]} />
+          <MouldMaterial color="#17181b" roughness={0.5} />
+        </mesh>
+      </Part>
+
+      {jacks.map((j) => (
+        <Part key={j.id} id={j.id}>
+          {/* Coloured shroud ring and the recessed socket. */}
+          <mesh position={[j.x, j.y, FACE_Z]}>
+            <ringGeometry args={[3.2, 5.6, 40]} />
+            <meshStandardMaterial color={j.color} roughness={0.5} polygonOffset polygonOffsetFactor={-2} />
+          </mesh>
+          <mesh position={[j.x, j.y, FACE_Z - 0.3]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+            <cylinderGeometry args={[3.2, 3.2, 5, 24, 1, true]} />
+            <meshStandardMaterial color={j.color} roughness={0.5} side={2} />
+          </mesh>
+          <mesh position={[j.x, j.y, FACE_Z - 3]}>
+            <circleGeometry args={[3.2, 24]} />
+            <meshStandardMaterial color="#09090a" roughness={0.9} />
           </mesh>
         </Part>
       ))}
+
       <Part id="probe-black">
-        <Probe from={[jackXs["jack-com"], H + 2.5, 62]} color="#1b1b1e" end={[-40, 0, 110]} />
+        <Lead jack={[-24, 26, FACE_Z]} color="#1b1b1e" side={-1} />
       </Part>
       <Part id="probe-red">
-        <Probe from={[jackXs["jack-v"], H + 2.5, 62]} color="#c0262d" end={[44, 0, 104]} />
+        <Lead jack={[24, 26, FACE_Z]} color="#c0262d" side={1} />
       </Part>
-      </group>
     </group>
   );
 }
