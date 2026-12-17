@@ -11,7 +11,7 @@ const env = parseDatabaseEnv(process.env);
 
 export default defineConfig({
   dialect: "postgresql",
-  schema: "./src/server/db/schema.ts",
+  schema: "./src/server/db/schema/index.ts",
   out: "./drizzle",
   dbCredentials: { url: env.DATABASE_URL },
   strict: true,
