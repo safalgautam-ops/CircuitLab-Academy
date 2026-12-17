@@ -1,0 +1,117 @@
+import { expect, test, type Page } from "@playwright/test";
+
+/**
+ * Requires a migrated and seeded database: `bun run db:setup`.
+ */
+const lesson1 = "/learn/electronics-foundations/voltage-current-resistance";
+
+const isMobile = (page: Page) => (page.viewportSize()?.width ?? 1280) < 768;
+
+test.beforeAll(async ({ request }) => {
+  const health = await request.get("/api/health");
+  expect(health.status(), "Database unavailable — run `bun run db:setup` before e2e tests").toBe(200);
+});
+
+test("anonymous learner can browse paths and read a lesson", async ({ page }) => {
+  await page.goto("/learn");
+  await expect(page.getByRole("heading", { level: 2, name: "Electronics Foundations" })).toBeVisible();
+  // Planned paths are labelled and not linked.
+  const planned = page.getByRole("listitem").filter({ hasText: "Hardware Cybersecurity" });
+  await expect(planned.getByText("Planned")).toBeVisible();
+  await expect(planned.getByRole("link")).toHaveCount(0);
+
+  await page.getByRole("link", { name: "Electronics Foundations", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Electronics Foundations" })).toBeVisible();
+  await page.getByRole("link", { name: "Ohm's law" }).click();
+
+  await expect(page.getByRole("heading", { level: 1, name: "Ohm's law" })).toBeVisible();
+  await expect(page).toHaveTitle(/Ohm's law/);
+  await expect(page.getByText("Draft content")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Learning objectives" })).toBeVisible();
+  await expect(page.getByRole("img", { name: /battery connected across a single resistor/i })).toBeVisible();
+
+  // Interactive calculator: defaults are 9 V and 1 kΩ → 9 mA, 81 mW.
+  const calculator = page.getByRole("region", { name: "Ohm's law calculator" });
+  await expect(calculator.getByText("9 mA")).toBeVisible();
+  await expect(calculator.getByText("81 mW")).toBeVisible();
+  await calculator.getByRole("textbox", { name: "Resistance (R) value" }).fill("0");
+  await expect(calculator.getByRole("alert")).toContainText("greater than zero");
+
+  // Checkpoint is visible but submission needs an account.
+  await expect(page.getByText("to submit this checkpoint and save your progress")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Submit answers" })).toBeDisabled();
+});
+
+test("learner signs up, verifies theory with a checkpoint and keeps progress across sessions", async ({ page }) => {
+  const email = `e2e-${test.info().project.name}-${Date.now()}@example.test`;
+  const password = "e2e-password-1234";
+
+  // Sign up.
+  await page.goto("/sign-up");
+  await page.getByLabel("Name").fill("E2E Learner");
+  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Password").fill(password);
+  await page.getByRole("button", { name: "Create account" }).click();
+  await expect(page).toHaveURL(/\/dashboard$/);
+  await expect(page.getByText("Welcome back")).toBeVisible();
+  await expect(page.getByText("0 of 3")).toBeVisible();
+
+  // Start the first lesson from "Next up". Opening it records "Learning", not mastery.
+  await page.getByRole("link", { name: /^Start/ }).click();
+  await expect(page).toHaveURL(new RegExp(`${lesson1}$`));
+  const header = page.locator("header").filter({ has: page.getByRole("heading", { level: 1 }) });
+  await expect(header.locator('[data-status="learning"]')).toBeVisible();
+
+  // Fail the checkpoint: feedback shows correctness only, no answers or explanations.
+  await page.getByLabel("Volt", { exact: true }).check();
+  await page.getByRole("button", { name: "Submit answers" }).click();
+  await expect(page.getByText(/Not passed yet: 0 of 4 correct/)).toBeVisible();
+  await expect(page.getByText("Correct answer:")).toHaveCount(0);
+  await expect(page.getByText(/I = Q \/ t = 6 C/)).toHaveCount(0);
+  await expect(header.locator('[data-status="learning"]')).toBeVisible();
+
+  // Retry and pass.
+  await page.getByRole("button", { name: "Try again" }).click();
+  await page.getByLabel("Ampere", { exact: true }).check();
+  await page.getByLabel("One joule per coulomb", { exact: true }).check();
+  await page.getByLabel("From the positive terminal to the negative terminal", { exact: true }).check();
+  await page.getByLabel("Answer in A").fill("2");
+  await page.getByRole("button", { name: "Submit answers" }).click();
+  await expect(page.getByText(/Passed: 4 of 4 correct \(100%\)/)).toBeVisible();
+  await expect(page.getByText(/I = Q \/ t = 6 C \/ 3 s = 2 A/)).toBeVisible();
+  await expect(header.locator('[data-status="theory_verified"]')).toBeVisible();
+
+  // Dashboard reflects the verified lesson.
+  await page.goto("/dashboard");
+  await expect(page.getByText("1 of 3")).toBeVisible();
+
+  // Sign out, then sign back in through a hostile ?next= value.
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await page.goto("/dashboard");
+  await expect(page.getByText("Track your learning")).toBeVisible();
+
+  await page.goto("/sign-in?next=https://evil.example/phish");
+  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Password").fill(password);
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/dashboard$/);
+  await expect(page.getByText("1 of 3")).toBeVisible();
+
+  if (isMobile(page)) {
+    await expect(page.getByTestId("signed-in-name").first()).toBeVisible();
+  }
+});
+
+test("sign-in shows a generic error for wrong credentials", async ({ page }) => {
+  await page.goto("/sign-in");
+  await page.getByLabel("Email").fill(`nobody-${Date.now()}@example.test`);
+  await page.getByLabel("Password").fill("not-the-password");
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page.locator("form").getByRole("alert")).toHaveText("Email or password is incorrect.");
+});
+
+test("unknown lessons show a not-found message", async ({ page }) => {
+  await page.goto("/learn/electronics-foundations/does-not-exist");
+  await expect(page.getByRole("heading", { name: "Not found" })).toBeVisible();
+});
