@@ -1,13 +1,13 @@
 import { existsSync } from "node:fs";
 import { defineConfig } from "drizzle-kit";
-import { parseServerEnv } from "./src/lib/env-schema";
+import { parseDatabaseEnv } from "./src/lib/env-schema";
 
 // Load .env for Drizzle Kit under Node. Existing variables are not overridden.
 if (existsSync(".env") && typeof process.loadEnvFile === "function") {
   process.loadEnvFile(".env");
 }
 
-const env = parseServerEnv(process.env);
+const env = parseDatabaseEnv(process.env);
 
 export default defineConfig({
   dialect: "postgresql",
