@@ -100,11 +100,11 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
         )}
       </div>
 
-      <Button type="submit" disabled={pending}>
+      <Button type="submit" size="lg" disabled={pending}>
         {pending ? "Please wait…" : mode === "sign-in" ? "Sign in" : "Create account"}
       </Button>
 
-      <p className="text-sm text-muted-foreground">
+      <p className="text-center text-sm text-muted-foreground">
         {alternate.text}{" "}
         <Link href={alternateHref} className="font-medium text-foreground underline underline-offset-4">
           {alternate.label}
