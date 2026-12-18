@@ -20,5 +20,7 @@ export default defineConfig({
     url: baseURL,
     reuseExistingServer: !process.env.CI,
     timeout: 240_000,
+    // Auth origin must match the URL the browser uses; other values come from .env.
+    env: { BETTER_AUTH_URL: baseURL },
   },
 });
