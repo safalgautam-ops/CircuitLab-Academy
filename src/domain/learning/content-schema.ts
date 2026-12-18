@@ -118,6 +118,18 @@ export const lessonBlockSchema = z.discriminatedUnion("type", [
     steps: z.array(text).min(1),
     answer: text,
   }),
+  /**
+   * A source-code or terminal listing. `code` keeps its own whitespace and
+   * newlines, so it is not trimmed. Used by the programming and tooling paths.
+   */
+  z.object({
+    type: z.literal("code"),
+    language: z.enum(["c", "cpp", "asm", "bash", "makefile", "ld", "python", "text"]),
+    code: z.string().min(1),
+    caption: text.optional(),
+    /** Optional file name shown as a tab, e.g. "main.c". */
+    filename: text.optional(),
+  }),
 ]);
 
 export type LessonBlock = z.infer<typeof lessonBlockSchema>;
