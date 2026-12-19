@@ -15,6 +15,13 @@
       "when": 1793946180285,
       "tag": "0001_learning_platform",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793985055593,
+      "tag": "0002_textbook_resource_kind",
+      "breakpoints": true
     }
   ]
 }

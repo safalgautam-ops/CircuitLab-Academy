@@ -1,14 +1,19 @@
-import { AlertTriangle, Info, ShieldAlert, type LucideIcon } from "lucide-react";
+import { AlertTriangle, Calculator, History, Info, Lightbulb, ShieldAlert, Sigma, type LucideIcon } from "lucide-react";
 import type { LessonBlock } from "@/domain/learning/content-schema";
 import { cn } from "@/lib/utils";
 import { LessonDiagram } from "./diagrams";
 import { headingId } from "./heading-id";
 import { OhmsLawCalculator } from "./ohms-law-calculator";
 
-const calloutStyles: Record<"info" | "warning" | "safety", { icon: LucideIcon; label: string; className: string }> = {
+const calloutStyles: Record<
+  "info" | "warning" | "safety" | "application" | "history",
+  { icon: LucideIcon; label: string; className: string }
+> = {
   info: { icon: Info, label: "Note", className: "border-brand-200 bg-brand-50/70 [&_svg]:text-brand-700" },
   warning: { icon: AlertTriangle, label: "Caution", className: "border-status-warning/40 bg-status-warning/10 [&_svg]:text-status-warning" },
   safety: { icon: ShieldAlert, label: "Safety", className: "border-status-error/30 bg-status-error/5 [&_svg]:text-status-error" },
+  application: { icon: Lightbulb, label: "In practice", className: "border-border bg-card shadow-card [&_svg]:text-brand-700" },
+  history: { icon: History, label: "History", className: "border-border bg-secondary/60 [&_svg]:text-muted-foreground" },
 };
 
 /** Renders validated lesson blocks as plain React elements — no HTML injection. */
@@ -89,5 +94,43 @@ function Block({ block }: { block: LessonBlock }) {
       return <LessonDiagram diagram={block.diagram} alt={block.alt} caption={block.caption} />;
     case "interactive":
       return <OhmsLawCalculator />;
+    case "derivation":
+      return (
+        <section aria-label={`Derivation: ${block.title}`} className="surface-card overflow-hidden text-base leading-6">
+          <p className="flex items-center gap-2 border-b bg-secondary/50 px-4 py-3 font-semibold sm:px-5">
+            <Sigma className="size-4 text-brand-700" aria-hidden="true" />
+            <span><span className="eyebrow mr-2 align-middle">Derivation</span>{block.title}</span>
+          </p>
+          <ol className="flex flex-col divide-y">
+            {block.steps.map((step, i) => (
+              <li key={i} className="grid gap-1 px-4 py-3 sm:grid-cols-[2rem_minmax(0,1fr)_minmax(0,1fr)] sm:items-baseline sm:gap-4 sm:px-5">
+                <span className="font-mono text-xs text-muted-foreground" aria-hidden="true">{i + 1}</span>
+                <span className="font-mono text-[0.9375rem] break-words">{step.expression}</span>
+                <span className="text-sm text-muted-foreground">{step.reason}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="border-t bg-brand-50/60 px-4 py-3 font-mono text-[0.9375rem] font-semibold sm:px-5">
+            <span className="sr-only">Result: </span>
+            {block.result}
+          </p>
+        </section>
+      );
+    case "worked-example":
+      return (
+        <section aria-label={`Worked example: ${block.title}`} className="surface-card p-4 text-base leading-7 sm:p-5">
+          <p className="flex items-center gap-2 font-semibold">
+            <Calculator className="size-4 text-brand-700" aria-hidden="true" />
+            <span><span className="eyebrow mr-2 align-middle">Worked example</span>{block.title}</span>
+          </p>
+          <p className="mt-2">{block.problem}</p>
+          <ol className="mt-3 flex list-decimal flex-col gap-1 pl-6 font-mono text-[0.9375rem] leading-7">
+            {block.steps.map((step, i) => <li key={i} className="pl-1">{step}</li>)}
+          </ol>
+          <p className="mt-3 rounded-lg border bg-brand-50/60 px-3 py-2 text-[0.9375rem]">
+            <span className="font-semibold">Answer: </span>{block.answer}
+          </p>
+        </section>
+      );
   }
 }
