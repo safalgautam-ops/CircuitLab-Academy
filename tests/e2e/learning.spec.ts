@@ -14,7 +14,7 @@ test.beforeAll(async ({ request }) => {
 
 test("anonymous learner can browse paths and read a lesson", async ({ page }) => {
   await page.goto("/learn");
-  await expect(page.getByRole("heading", { level: 2, name: "Electronics Foundations" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Electronics Foundations" })).toBeVisible();
   // Planned paths are labelled and not linked.
   const planned = page.getByRole("listitem").filter({ hasText: "Hardware Cybersecurity" });
   await expect(planned.getByText("Planned")).toBeVisible();
@@ -26,7 +26,7 @@ test("anonymous learner can browse paths and read a lesson", async ({ page }) =>
 
   await expect(page.getByRole("heading", { level: 1, name: "Ohm's law" })).toBeVisible();
   await expect(page).toHaveTitle(/Ohm's law/);
-  await expect(page.getByText("Draft content")).toBeVisible();
+  await expect(page.getByText("Draft content", { exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Learning objectives" })).toBeVisible();
   await expect(page.getByRole("img", { name: /battery connected across a single resistor/i })).toBeVisible();
 
@@ -85,7 +85,8 @@ test("learner signs up, verifies theory with a checkpoint and keeps progress acr
   await page.goto("/dashboard");
   await expect(page.getByText("1 of 3")).toBeVisible();
 
-  // Sign out, then sign back in through a hostile ?next= value.
+  // Sign out (inside the menu sheet on mobile), then sign back in through a hostile ?next= value.
+  if (isMobile(page)) await page.getByRole("button", { name: "Open navigation menu" }).click();
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page).toHaveURL(/\/$/);
   await page.goto("/dashboard");
@@ -99,7 +100,9 @@ test("learner signs up, verifies theory with a checkpoint and keeps progress acr
   await expect(page.getByText("1 of 3")).toBeVisible();
 
   if (isMobile(page)) {
-    await expect(page.getByTestId("signed-in-name").first()).toBeVisible();
+    await expect(page.getByRole("link", { name: "Signed in as E2E Learner. Open dashboard" })).toBeVisible();
+  } else {
+    await expect(page.getByTestId("signed-in-name")).toHaveText("E2E Learner");
   }
 });
 
