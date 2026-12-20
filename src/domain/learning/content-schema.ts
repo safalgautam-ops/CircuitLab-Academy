@@ -33,7 +33,7 @@ export const lessonBlockSchema = z.discriminatedUnion("type", [
   }),
   z.object({
     type: z.literal("callout"),
-    tone: z.enum(["info", "warning", "safety", "application", "history"]),
+    tone: z.enum(["info", "warning", "safety", "application", "history", "security"]),
     title: text,
     text,
   }),
@@ -58,6 +58,22 @@ export const lessonBlockSchema = z.discriminatedUnion("type", [
     title: text,
     steps: z.array(z.object({ expression: text, reason: text })).min(2),
     result: text,
+  }),
+  /** A small data table, e.g. a truth table. Every row must match the header width. */
+  z
+    .object({
+      type: z.literal("table"),
+      caption: text,
+      headers: z.array(text).min(1).max(8),
+      rows: z.array(z.array(z.string().trim())).min(1).max(40),
+    })
+    .refine((t) => t.rows.every((r) => r.length === t.headers.length), "each table row must match the header width"),
+  /** A small monospace diagram. `alt` describes it for screen readers. */
+  z.object({
+    type: z.literal("ascii"),
+    art: z.string().min(1).max(2000),
+    alt: text,
+    caption: text,
   }),
   /** A worked example: problem statement, solution steps and final answer. */
   z.object({
@@ -93,7 +109,8 @@ export const questionSchema = z
     z.object({
       ...questionBase,
       type: z.literal("numeric"),
-      unit: text,
+      /** Empty for unitless answers such as counts or converted numbers. */
+      unit: z.string().trim().max(16),
       answer: z.number().finite(),
       /** Relative tolerance, e.g. 0.01 = ±1 %. */
       relativeTolerance: z.number().min(0).max(0.1),
