@@ -21,6 +21,36 @@ export const refs = {
   seriesParallel: openstax("10.2 Resistors in Series and Parallel", "10-2-resistors-in-series-and-parallel"),
   kirchhoff: openstax("10.3 Kirchhoff's Rules", "10-3-kirchhoffs-rules"),
   householdSafety: openstax("10.6 Household Wiring and Electrical Safety", "10-6-household-wiring-and-electrical-safety"),
+  capacitance: openstax("8.1 Capacitors and Capacitance", "8-1-capacitors-and-capacitance"),
+  capacitorEnergy: openstax("8.3 Energy Stored in a Capacitor", "8-3-energy-stored-in-a-capacitor"),
+  rcCircuits: openstax("10.5 RC Circuits", "10-5-rc-circuits"),
+  rlCircuits: openstax("14.4 RL Circuits", "14-4-rl-circuits"),
+  acSources: openstax("15.1 AC Sources", "15-1-ac-sources"),
+  doping: {
+    title: "University Physics Volume 3, §9.6 Semiconductors and Doping",
+    publisher: "OpenStax, Rice University",
+    url: "https://openstax.org/books/university-physics-volume-3/pages/9-6-semiconductors-and-doping",
+    kind: "textbook",
+  },
+  semiconductorDevices: {
+    title: "University Physics Volume 3, §9.7 Semiconductor Devices",
+    publisher: "OpenStax, Rice University",
+    url: "https://openstax.org/books/university-physics-volume-3/pages/9-7-semiconductor-devices",
+    kind: "textbook",
+  },
+  /** Bibliographic details from the Open Library catalogue records. */
+  malvino: {
+    title: "Electronic Principles, 6th edition (Albert Paul Malvino)",
+    publisher: "Glencoe/McGraw-Hill, 1999, ISBN 0-02-802833-3",
+    url: "https://openlibrary.org/books/OL701857M",
+    kind: "textbook",
+  },
+  sedraSmith: {
+    title: "Microelectronic Circuits (Adel S. Sedra, Kenneth C. Smith et al.)",
+    publisher: "Oxford University Press, 2020, ISBN 978-0-19-085346-4",
+    url: "https://openlibrary.org/books/OL28056488M",
+    kind: "textbook",
+  },
   siBrochure: {
     title: "The International System of Units (SI Brochure), 9th edition",
     publisher: "BIPM",
