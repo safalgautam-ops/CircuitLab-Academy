@@ -14,6 +14,19 @@ describe("authored curriculum", () => {
     expect(findCurriculumProblems(curriculum)).toEqual([]);
   });
 
+  it("never uses em dashes in learner-facing lesson text", () => {
+    for (const lesson of allLessons(curriculum)) {
+      const offenders = JSON.stringify(lesson).match(/.{0,30}\u2014.{0,30}/g) ?? [];
+      expect(offenders, lesson.slug).toEqual([]);
+    }
+  });
+
+  it("cites every lesson with at least one textbook reference", () => {
+    for (const lesson of allLessons(curriculum)) {
+      expect(lesson.resources.some((r) => r.kind === "textbook"), lesson.slug).toBe(true);
+    }
+  });
+
   it("includes the six planned learning paths", () => {
     expect(curriculum.paths).toHaveLength(6);
   });
