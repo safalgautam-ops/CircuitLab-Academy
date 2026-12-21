@@ -1,0 +1,90 @@
+import type { LessonContent } from "../../src/domain/learning/content-schema";
+import { ref } from "./shared";
+
+export const masksAndReadModifyWrite: LessonContent = {
+  slug: "masks-and-read-modify-write",
+  title: "Masks: set, clear, toggle, test and fields",
+  summary: "The five bit patterns every driver uses, how to read and write multi-bit fields, why read-modify-write can go wrong when an interrupt strikes, and how the RP2350's atomic register aliases avoid it.",
+  estimatedMinutes: 30,
+  reviewStatus: "draft",
+  objectives: [
+    "Set, clear, toggle and test bits with masks, and read or write a multi-bit field.",
+    "Explain a read-modify-write sequence and the race it creates with interrupts or a second core.",
+    "Use the RP2350's atomic set, clear and XOR register aliases.",
+  ],
+  prerequisites: ["bitwise-operators"],
+  blocks: [
+    { type: "heading", text: "Why masks are the core of every driver" },
+    { type: "paragraph", text: "A mask is a value with 1s in the bit positions you care about and 0s elsewhere. Combined with the bitwise operators, it lets you change exactly those bits and leave everything else in a register untouched. That matters because the other bits in the same register control other features, sometimes features another part of the program depends on. Almost every line of a hardware driver is one of the five patterns in this lesson." },
+    { type: "key-terms", terms: [
+      { term: "Mask", meaning: "A value with 1s in the bit positions you want to act on, such as (1u << 3) for bit 3 or (3u << 4) for bits 5 and 4." },
+      { term: "Field", meaning: "A group of neighbouring bits that together hold one number, such as a 2-bit drive-strength setting in bits 5:4." },
+      { term: "LSB position", meaning: "The lowest bit of a field, used as the shift amount to move the field to or from bit 0." },
+      { term: "Read-modify-write", meaning: "Reading a register, changing some bits in the copy, and writing it back. Three separate steps." },
+      { term: "Race condition", meaning: "A bug where the result depends on the exact timing of two pieces of code that touch the same data." },
+      { term: "Atomic operation", meaning: "An operation that happens all at once, so nothing else can run in the middle of it." },
+    ] },
+    { type: "heading", text: "The five patterns" },
+    { type: "table", caption: "Bit operations with a mask m (and a field at position LSB, width given by FIELD_MASK)", headers: ["Goal", "Code", "Why it works"], rows: [
+      ["Set bits", "reg |= m;", "OR with 1 forces a bit to 1; OR with 0 leaves it alone"],
+      ["Clear bits", "reg &= ~m;", "~m has 0s where m has 1s; AND with 0 clears, AND with 1 keeps"],
+      ["Toggle bits", "reg ^= m;", "XOR with 1 flips a bit; XOR with 0 leaves it alone"],
+      ["Test a bit", "if (reg & m)", "Non-zero only if the masked bit is 1"],
+      ["Read a field", "(reg & FIELD_MASK) >> LSB", "Keep only the field's bits, then move them down to bit 0"],
+      ["Write a field", "reg = (reg & ~FIELD_MASK) | (v << LSB);", "Clear the old field, then OR in the new value at its position"],
+    ] },
+    { type: "heading", text: "On a real register layout" },
+    { type: "paragraph", text: "The example below uses the bit layout of an RP2350 pad control register from the RP2350 datasheet (PADS_BANK0 GPIOx): bit 0 slew rate, bit 1 Schmitt trigger, bit 2 pull-down, bit 3 pull-up, bits 5:4 drive strength, bit 6 input enable, bit 7 output disable and bit 8 isolation. The datasheet gives the reset value bit by bit; together they make 0x116. Here it runs on a normal variable on your PC, so you can watch the bits change safely." },
+    { type: "code", language: "c", filename: "masks.c", code: "#include <stdio.h>\n#include <stdint.h>\n\n/* Bit positions in an RP2350 PADS_BANK0 GPIO register (RP2350 datasheet, PADS_BANK0 GPIOx). */\n#define PAD_SLEWFAST   (1u << 0)\n#define PAD_SCHMITT    (1u << 1)\n#define PAD_PDE        (1u << 2)   /* pull-down enable */\n#define PAD_PUE        (1u << 3)   /* pull-up enable */\n#define PAD_DRIVE_LSB  4u\n#define PAD_DRIVE_MASK (3u << PAD_DRIVE_LSB)   /* bits 5:4 */\n#define PAD_IE         (1u << 6)   /* input enable */\n#define PAD_OD         (1u << 7)   /* output disable */\n#define PAD_ISO        (1u << 8)   /* pad isolation */\n\nint main(void) {\n    uint32_t pad = 0x116;   /* reset value: ISO=1, DRIVE=1 (4 mA), PDE=1, SCHMITT=1 */\n    printf(\"reset value          0x%03X\\n\", (unsigned)pad);\n\n    pad |= PAD_IE;                       /* set one bit */\n    pad &= ~(PAD_ISO | PAD_PDE);         /* clear two bits */\n    pad |= PAD_PUE;                      /* enable the pull-up */\n    printf(\"input with pull-up   0x%03X\\n\", (unsigned)pad);\n\n    pad ^= PAD_SLEWFAST;                 /* toggle a bit */\n    printf(\"after toggle         0x%03X\\n\", (unsigned)pad);\n\n    unsigned drive = (pad & PAD_DRIVE_MASK) >> PAD_DRIVE_LSB;   /* read a field */\n    printf(\"drive field          %u\\n\", drive);\n\n    pad = (pad & ~PAD_DRIVE_MASK) | (3u << PAD_DRIVE_LSB);      /* write a field: 12 mA */\n    printf(\"drive set to 3       0x%03X\\n\", (unsigned)pad);\n\n    printf(\"pull-up enabled?     %s\\n\", (pad & PAD_PUE) ? \"yes\" : \"no\");   /* test a bit */\n    return 0;\n}\n", caption: "Configuring a pad as an input with a pull-up, using only masks. PAD_OD is defined for completeness but not used here." },
+    { type: "code", language: "bash", filename: "terminal", code: "$ gcc -std=c11 -Wall -Wextra masks.c -o masks && ./masks\nreset value          0x116\ninput with pull-up   0x05A\nafter toggle         0x05B\ndrive field          1\ndrive set to 3       0x07B\npull-up enabled?     yes\n", caption: "A real run. Every step changed only the intended bits." },
+    { type: "heading", text: "The hidden danger in read-modify-write" },
+    { type: "paragraph", text: "reg |= m looks like one operation, but the processor does three: read reg into a register, OR in m, write the result back. If an interrupt fires between the read and the write, and the interrupt handler changes a different bit of the same register, the main code then writes back its old copy and silently undoes the handler's change. The same happens when two processor cores touch one register. This is a race condition, and it is notoriously hard to find because it depends on timing." },
+    { type: "heading", text: "The RP2350's answer: atomic aliases" },
+    { type: "paragraph", text: "The RP2350 datasheet (section 2.1.3) explains that each peripheral register can be reached at four addresses. The normal address reads and writes as usual. The register's address plus 0x1000 performs an atomic XOR on write, plus 0x2000 an atomic bitmask set, and plus 0x3000 an atomic bitmask clear. Writing a mask to the set alias sets just those bits inside the peripheral itself, in a single bus write, with no read step for an interrupt to interrupt. The GPIO output registers in SIO offer the same idea through dedicated GPIO_OUT_SET, GPIO_OUT_CLR and GPIO_OUT_XOR registers." },
+    { type: "code", language: "c", filename: "atomic_fragment.c", code: "#include <stdint.h>\n\n#define REG_ALIAS_XOR_BITS 0x1000u   /* RP2350 datasheet, section 2.1.3 */\n#define REG_ALIAS_SET_BITS 0x2000u\n#define REG_ALIAS_CLR_BITS 0x3000u\n\n/* Set and clear bits in a peripheral register without read-modify-write. */\nstatic inline void reg_set_bits(uint32_t reg_addr, uint32_t mask) {\n    *(volatile uint32_t *)(reg_addr + REG_ALIAS_SET_BITS) = mask;\n}\n\nstatic inline void reg_clear_bits(uint32_t reg_addr, uint32_t mask) {\n    *(volatile uint32_t *)(reg_addr + REG_ALIAS_CLR_BITS) = mask;\n}\n", caption: "Each function is a single write, so it cannot be split by an interrupt. The volatile keyword, explained in the next module, makes sure the write really happens. Only valid on hardware with these aliases, so this block is not compiled for the PC." },
+    { type: "reasoning", title: "Why the atomic alias fixes the race", points: [
+      { claim: "A normal |= takes three steps.", explanation: "Read, modify, write: an interrupt can run between the read and the write and its change is lost when the stale copy is written back." },
+      { claim: "The set alias takes one step.", explanation: "The CPU only writes the mask; the peripheral sets those bits itself. There is no stale copy, so there is nothing to overwrite." },
+      { claim: "Other bits are never touched.", explanation: "Bits that are 0 in the mask are left exactly as they are, whoever changed them last." },
+    ] },
+    { type: "worked-example", title: "A lost update, step by step", problem: "A register holds 0x01. The main loop runs reg |= 0x04. Between its read and its write, an interrupt runs reg |= 0x10. What does the register end up holding? What if both used the set alias instead?", steps: [
+      "Main loop reads 0x01 into a CPU register.",
+      "The interrupt fires: it reads 0x01, ORs in 0x10 and writes 0x11. The register is now 0x11.",
+      "The main loop resumes with its stale copy 0x01, ORs in 0x04 to get 0x05, and writes 0x05.",
+      "The interrupt's bit 4 (0x10) has been wiped out: the final value is 0x05 instead of 0x15.",
+      "With the set alias, each side writes only its mask (0x04 and 0x10) and the peripheral sets those bits: the result is 0x15 whatever the timing.",
+    ], answer: "0x05: the interrupt's change is lost. Using the atomic set alias, the result is the correct 0x15 in every interleaving." },
+    { type: "callout", tone: "warning", title: "Common mistakes", text: "Writing reg = m instead of reg |= m, which clears every other bit. Writing reg &= m when you meant reg &= ~m. Forgetting to clear a field before ORing in a new value, which merges old and new bits. Using read-modify-write on registers that interrupts or the other core also change." },
+    { type: "callout", tone: "security", title: "Why this matters for security", text: "Races on shared registers and variables are also a security issue: a protection bit that one piece of code sets can be silently undone by another. Understanding atomic access helps you write firmware where security-relevant settings stay the way they were set." },
+    { type: "heading", text: "Key takeaways" },
+    { type: "list", style: "bullet", items: [
+      "Set with |= m, clear with &= ~m, toggle with ^= m, test with (reg & m).",
+      "Read a field with mask then shift; write it by clearing the field then ORing in the shifted value.",
+      "Read-modify-write is three steps and can lose updates made by interrupts or another core.",
+      "The RP2350's +0x2000 set, +0x3000 clear and +0x1000 XOR aliases change bits in one atomic write.",
+    ] },
+  ],
+  resources: [ref.rp2350Datasheet, ref.cRef("arithmetic and bitwise operators", "language/operator_arithmetic"), ref.knr],
+  assessment: {
+    title: "Checkpoint: masks",
+    passingPercent: 67,
+    questions: [
+      { id: "clear", type: "single-choice", prompt: "Which statement clears bit 3 of reg and leaves the other bits unchanged?", options: [
+        { id: "a", text: "reg &= ~(1u << 3);" },
+        { id: "b", text: "reg = ~(1u << 3);" },
+        { id: "c", text: "reg |= ~(1u << 3);" },
+      ], correctOptionId: "a", explanation: "~(1u << 3) has a 0 only at bit 3; ANDing clears that bit and keeps the rest." },
+      { id: "field", type: "numeric", prompt: "A register holds 0x2C. What is the value of the 2-bit field in bits 3:2, read as (reg & (3u << 2)) >> 2?", unit: "", answer: 3, relativeTolerance: 0, explanation: "0x2C is 0010 1100. Bits 3:2 are 11, which is 3." },
+      { id: "race", type: "single-choice", prompt: "Why can reg |= mask lose an update made by an interrupt?", options: [
+        { id: "a", text: "It is three steps (read, modify, write), and the interrupt's change can be overwritten by the stale copy" },
+        { id: "b", text: "The OR operator is slow" },
+        { id: "c", text: "Interrupts cannot read registers" },
+      ], correctOptionId: "a", explanation: "A read-modify-write writes back the value it read earlier, discarding changes made in between." },
+      { id: "alias", type: "single-choice", prompt: "On the RP2350, writing a mask to a peripheral register's address plus 0x2000 does what?", options: [
+        { id: "a", text: "Atomically sets the bits that are 1 in the mask" },
+        { id: "b", text: "Clears the whole register" },
+        { id: "c", text: "Reads the register twice" },
+      ], correctOptionId: "a", explanation: "The datasheet lists +0x2000 as the atomic bitmask-set alias (+0x3000 clears, +0x1000 XORs)." },
+    ],
+  },
+};
