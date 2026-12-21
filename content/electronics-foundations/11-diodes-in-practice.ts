@@ -34,6 +34,15 @@ export const diodesInPractice: LessonContent = {
       text: "A Zener diode is built to break down in reverse at a precise voltage, its Zener voltage V_Z, and hold close to that voltage over a range of currents. With a series resistor it can clamp a signal or provide a simple reference. The resistor sets the current: whatever voltage is not across the Zener appears across the resistor.",
     },
     {
+      type: "reasoning",
+      title: "Why the resistor sets the Zener current",
+      points: [
+        { claim: "The Zener holds a nearly fixed voltage.", explanation: "In breakdown it stays close to V_Z, so the Zener, not the resistor, sets the output." },
+        { claim: "The resistor takes the leftover voltage.", explanation: "Whatever the supply has above V_Z drops across it, and Ohm's law fixes its current." },
+        { claim: "That current gets shared.", explanation: "The load takes what it needs and the Zener takes the rest, so you size R for the load plus a minimum Zener current." },
+      ],
+    },
+    {
       type: "worked-example",
       title: "A Zener clamp",
       problem: "A 5.1 V Zener is fed from 12 V and must supply a 20 mA load while keeping at least 5 mA through the Zener. What series resistor do you need?",

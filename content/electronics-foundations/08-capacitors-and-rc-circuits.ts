@@ -64,6 +64,15 @@ export const capacitorsAndRcCircuits: LessonContent = {
       text: "The time constant τ = RC sets the speed. After one τ the capacitor reaches about 63 % of the supply, and after five τ it is above 99 %, which engineers treat as fully charged. Discharging follows the mirror image, v_C = V₀·e^(−t/τ).",
     },
     {
+      type: "reasoning",
+      title: "Why RC sets the speed",
+      points: [
+        { claim: "A bigger capacitor needs more charge.", explanation: "At the same voltage it holds more coulombs, so it takes longer to fill." },
+        { claim: "A bigger resistor slows the flow.", explanation: "Less current means the charge arrives more slowly." },
+        { claim: "So the time scales with R times C.", explanation: "Ohms times farads is seconds, and after one τ the capacitor has reached about 63 % of the supply." },
+      ],
+    },
+    {
       type: "worked-example",
       title: "A one-second delay",
       problem: "A 10 kΩ resistor charges a 100 µF capacitor from 5 V. What is τ, and what is the capacitor voltage after one τ?",
