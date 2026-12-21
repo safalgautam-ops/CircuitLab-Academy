@@ -44,6 +44,15 @@ export const registersShiftRegistersAndCounters: LessonContent = {
       text: "Feed a clock into a toggle flip-flop and its output runs at half the clock frequency. Feed that output into a second toggle flip-flop and you get a quarter. A chain of n stages counts in binary from 0 to 2ⁿ − 1 and then wraps around, and its last stage divides the input frequency by 2ⁿ. In a simple ripple counter each stage clocks the next, so the stages change one after another, briefly showing wrong values. Synchronous counters clock every stage together to avoid that. Adding logic that resets the count at a chosen value gives a modulo-N counter, such as a decade counter that counts 0 to 9.",
     },
     {
+      type: "reasoning",
+      title: "Why each stage halves the frequency",
+      points: [
+        { claim: "A toggle flip-flop changes once per clock cycle.", explanation: "It takes two clock cycles to complete one cycle of its own." },
+        { claim: "Stages multiply.", explanation: "Each stage halves the frequency again, so n stages divide by 2ⁿ." },
+        { claim: "32 768 is a power of two.", explanation: "That is what makes an exact one-second tick possible with a simple chain." },
+      ],
+    },
+    {
       type: "worked-example",
       title: "A one-second tick from a watch crystal",
       problem: "Watches use a 32 768 Hz crystal. How many divide-by-two stages give exactly one pulse per second?",

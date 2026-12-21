@@ -43,6 +43,22 @@ export const decodersAndMultiplexers: LessonContent = {
       ],
     },
     {
+      type: "reasoning",
+      title: "Why the top address bits pick the chip",
+      points: [
+        { claim: "Each chip covers one block of addresses.", explanation: "Splitting 64 KB into four 16 KB blocks needs two bits to say which block." },
+        { claim: "The top two bits stay fixed inside a block.", explanation: "Within any 16 KB block, A15 and A14 do not change while the lower bits pick bytes inside the chip." },
+        { claim: "A decoder turns those bits into one select line.", explanation: "Exactly one output is active, so exactly one chip responds." },
+      ],
+    },
+    {
+      type: "worked-example",
+      title: "Which chip answers?",
+      problem: "A 64 KB address space is split into four 16 KB blocks. Address lines A15 and A14 drive a 2-to-4 decoder whose outputs select the four chips. Which chip answers address 0x9000, and what range does it cover?",
+      steps: ["0x9000 = 1001 0000 0000 0000", "A15 = 1 and A14 = 0, binary 10, so decoder output 2 is active", "Output 2 covers 0x8000 to 0xBFFF"],
+      answer: "The third chip, on output 2, covering 0x8000 to 0xBFFF.",
+    },
+    {
       type: "callout",
       tone: "security",
       title: "Following the chip-selects",
