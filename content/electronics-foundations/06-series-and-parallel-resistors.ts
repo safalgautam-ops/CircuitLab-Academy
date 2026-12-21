@@ -73,6 +73,15 @@ export const seriesAndParallelResistors: LessonContent = {
       text: "Adding a resistor in parallel always gives the current one more path, so the equivalent resistance always goes down and is always smaller than the smallest resistor. Two equal resistors in parallel give half the value of one. 2 kΩ in parallel with 3 kΩ gives (2000 × 3000)/(2000 + 3000) = 1200 Ω.",
     },
     {
+      type: "reasoning",
+      title: "Why parallel branches act independently",
+      points: [
+        { claim: "Each branch sees the full voltage.", explanation: "Both resistors connect straight across the supply, so each one gets the whole 12 V." },
+        { claim: "So each current is just V/R.", explanation: "One branch does not change the other's current." },
+        { claim: "The supply provides the total.", explanation: "KCL adds the branch currents together, and that total is what defines the equivalent resistance." },
+      ],
+    },
+    {
       type: "worked-example",
       title: "Currents in parallel branches",
       problem: "A 12 V supply feeds a 6 kΩ resistor and a 3 kΩ resistor in parallel. Find each branch current, the total current and the equivalent resistance.",

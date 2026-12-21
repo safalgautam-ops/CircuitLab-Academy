@@ -61,6 +61,14 @@ export const electricalPowerAndEnergy: LessonContent = {
       text: "As electrons drift through a resistor they keep colliding with the metal ions and handing over the energy they picked up from the field. That energy ends up as heat, which is called Joule heating. It is exactly what you want in a kettle or a toaster and exactly what you do not want in a cable or a chip.",
     },
     {
+      type: "reasoning",
+      title: "Why P = VI tells you the heat",
+      points: [
+        { claim: "Voltage is joules per coulomb and current is coulombs per second.", explanation: "Multiply them and you get joules per second, which is watts." },
+        { claim: "In a resistor all of it becomes heat.", explanation: "Nothing is stored or turned into light or motion, so the power is exactly the heating rate." },
+      ],
+    },
+    {
       type: "worked-example",
       title: "How hot is that resistor working?",
       problem: "The 9 V source across a 1 kΩ resistor from the Ohm's law lesson drives 9 mA. How much power does the resistor dissipate?",
@@ -75,6 +83,14 @@ export const electricalPowerAndEnergy: LessonContent = {
     {
       type: "paragraph",
       text: "Energy is power multiplied by time, E = Pt. In joules that gives very large numbers for anything that runs for a while, so electricity companies bill in kilowatt-hours. One kilowatt-hour is 1000 W for 3600 s, which is 3.6 million joules.",
+    },
+    {
+      type: "reasoning",
+      title: "Why energy is power times time",
+      points: [
+        { claim: "Power is a rate.", explanation: "A 2 kW kettle uses 2 kJ for every second it runs." },
+        { claim: "A kilowatt-hour is just a bigger unit.", explanation: "Kilowatts times hours gives numbers that are easy to read on a bill. Multiply by 3.6 × 10⁶ to get back to joules." },
+      ],
     },
     {
       type: "worked-example",

@@ -56,6 +56,15 @@ export const ohmsLaw: LessonContent = {
       result: "V = I R  (valid while σ does not change with V or I)",
     },
     {
+      type: "reasoning",
+      title: "Why I = V/R works here",
+      points: [
+        { claim: "The whole source voltage is across the resistor.", explanation: "With ideal wires there is nowhere else for any voltage to drop." },
+        { claim: "Resistance is volts per amp.", explanation: "So dividing the voltage by the resistance gives the current directly." },
+        { claim: "Base units keep the answer honest.", explanation: "Writing 1 kΩ as 1000 Ω means the result comes out in amps." },
+      ],
+    },
+    {
       type: "worked-example",
       title: "Current through a resistor",
       problem: "A 9 V source is connected across a 1 kΩ resistor. What current flows?",
@@ -86,6 +95,15 @@ export const ohmsLaw: LessonContent = {
       text: "Dividing a supply voltage by an LED's “resistance” gives a meaningless answer. Treat the LED as a roughly fixed voltage drop taken from its datasheet, and use Ohm's law on the resistor in series with it, as in the example below.",
     },
     { type: "heading", text: "Ohm's law at work" },
+    {
+      type: "reasoning",
+      title: "Why the resistor only gets part of the supply",
+      points: [
+        { claim: "The LED takes a roughly fixed voltage.", explanation: "Its forward voltage hardly changes with current, so treat it as a fixed drop taken from the datasheet." },
+        { claim: "KVL shares out the supply.", explanation: "Whatever voltage the LED does not take has to appear across the resistor." },
+        { claim: "Series parts share one current.", explanation: "The resistor's current is the LED's current, so picking R sets how bright the LED is." },
+      ],
+    },
     {
       type: "worked-example",
       title: "Choosing a current-limiting resistor",
