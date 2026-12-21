@@ -62,6 +62,9 @@ import { memoryBugsWithSanitizersLab } from "./embedded-c/18-memory-bugs-with-sa
 import { bitwiseOperators } from "./embedded-c/19-bitwise-operators";
 import { masksAndReadModifyWrite } from "./embedded-c/20-masks-and-read-modify-write";
 import { registerMapsAndBitFields } from "./embedded-c/21-register-maps-and-bit-fields";
+import { memoryMappedIoAndVolatile } from "./embedded-c/22-memory-mapped-io-and-volatile";
+import { rp2350GpioRegisters } from "./embedded-c/23-rp2350-gpio-registers";
+import { blinkWithRegistersLab } from "./embedded-c/24-blink-with-registers-lab";
 
 /**
  * Authored curriculum. Validated with `curriculumSchema` and
@@ -230,6 +233,11 @@ export const curriculum: CurriculumContent = {
               slug: "bits-and-registers",
               title: "Bits, masks and register maps",
               lessons: [bitwiseOperators, masksAndReadModifyWrite, registerMapsAndBitFields],
+            },
+            {
+              slug: "memory-mapped-hardware",
+              title: "Memory-mapped I/O and RP2350 GPIO",
+              lessons: [memoryMappedIoAndVolatile, rp2350GpioRegisters, blinkWithRegistersLab],
             },
           ],
         },
