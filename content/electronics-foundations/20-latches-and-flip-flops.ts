@@ -34,6 +34,22 @@ export const latchesAndFlipFlops: LessonContent = {
         ["1", "1", "?", "not allowed"],
       ],
     },
+    {
+      type: "reasoning",
+      title: "Why the latch remembers",
+      points: [
+        { claim: "Each NOR output feeds the other gate.", explanation: "That loop holds whichever state it was last pushed into." },
+        { claim: "S and R only push.", explanation: "A pulse on S forces Q to 1 and a pulse on R forces it to 0." },
+        { claim: "With both at 0, nothing pushes.", explanation: "The feedback keeps the last state, and that is the memory." },
+      ],
+    },
+    {
+      type: "worked-example",
+      title: "Tracing an SR latch",
+      problem: "A NOR SR latch starts with Q = 0. The inputs (S, R) then go 10, 00, 01, 00. What is Q after each step?",
+      steps: ["S = 1: set, so Q = 1", "00: hold, Q stays 1", "R = 1: reset, so Q = 0", "00: hold, Q stays 0"],
+      answer: "Q goes 1, 1, 0, 0. The latch keeps its value whenever both inputs are 0.",
+    },
     { type: "heading", text: "The D latch" },
     {
       type: "paragraph",

@@ -57,6 +57,15 @@ export const resistanceAndResistivity: LessonContent = {
       text: "The result makes sense if you picture it. Double the length and charge has twice as far to push through, so resistance doubles. Double the cross-sectional area and there are twice as many parallel paths, so resistance halves. Doubling a round wire's diameter quadruples its area, so the resistance drops to a quarter.",
     },
     {
+      type: "reasoning",
+      title: "Why R = ρL/A gives the right answer",
+      points: [
+        { claim: "ρ is fixed for copper.", explanation: "The material decides how hard it is for charge to get through each small piece of it." },
+        { claim: "Length and area scale it.", explanation: "A longer path adds resistance in proportion, and a bigger cross-section gives more paths side by side." },
+        { claim: "The units have to be SI.", explanation: "ρ is in Ω·m, so convert mm² to m² before you divide." },
+      ],
+    },
+    {
       type: "worked-example",
       title: "Resistance of a copper wire",
       problem: "What is the resistance of 10 m of copper wire with a cross-section of 1.0 mm²?",
@@ -92,6 +101,14 @@ export const resistanceAndResistivity: LessonContent = {
         { symbol: "R₀", meaning: "resistance at the reference temperature", unit: "ohm (Ω)" },
         { symbol: "α", meaning: "temperature coefficient of resistivity", unit: "per degree Celsius (°C⁻¹)" },
         { symbol: "ΔT", meaning: "temperature change from the reference", unit: "degree Celsius (°C)" },
+      ],
+    },
+    {
+      type: "reasoning",
+      title: "Why resistance rises with temperature",
+      points: [
+        { claim: "Hot metal ions vibrate more.", explanation: "The drifting electrons hit them more often, so the metal resists current more." },
+        { claim: "The change is close to linear.", explanation: "Over moderate temperatures each degree adds about the same fraction α, so you multiply R₀ by (1 + αΔT)." },
       ],
     },
     {

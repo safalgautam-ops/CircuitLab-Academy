@@ -41,6 +41,21 @@ export const binaryAndHex: LessonContent = {
         ["0", "0000", "0"], ["5", "0101", "5"], ["9", "1001", "9"], ["A", "1010", "10"], ["C", "1100", "12"], ["F", "1111", "15"],
       ],
     },
+    {
+      type: "reasoning",
+      title: "Why grouping in fours gives hex",
+      points: [
+        { claim: "Each binary place is worth a power of two.", explanation: "Find the largest powers that fit into the number and mark them with 1s." },
+        { claim: "Four bits hold exactly 16 values.", explanation: "That is one hex digit, 0 to F, so every group of four bits becomes one hex digit." },
+      ],
+    },
+    {
+      type: "worked-example",
+      title: "Converting 200 to binary and hex",
+      problem: "Write the decimal number 200 in binary and in hex.",
+      steps: ["200 = 128 + 64 + 8", "Binary: 1100 1000", "Group in fours: 1100 = C and 1000 = 8"],
+      answer: "1100 1000 in binary, which is 0xC8 in hex.",
+    },
     { type: "heading", text: "Negative numbers" },
     {
       type: "paragraph",

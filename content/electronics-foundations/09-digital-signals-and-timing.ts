@@ -34,6 +34,15 @@ export const digitalSignalsAndTiming: LessonContent = {
       text: "Every wire and input has some capacitance, and whatever drives the signal has some resistance, so each edge is really an RC charging curve. Rise time is usually measured from 10 % to 90 % of the final voltage, and for an RC circuit it works out to about 2.2τ. That number comes straight from the charging equation: the curve passes 10 % at t = 0.105τ and 90 % at t = 2.303τ.",
     },
     {
+      type: "reasoning",
+      title: "Why pull-ups make rising edges slow",
+      points: [
+        { claim: "The line has capacitance.", explanation: "The wiring and every connected input store a little charge that has to be filled before the voltage can rise." },
+        { claim: "Only the pull-up resistor fills it.", explanation: "On an open-drain bus nothing actively drives the line high, so each rising edge is an RC charging curve." },
+        { claim: "Rise time is about 2.2τ.", explanation: "That is the time the RC curve takes to go from 10 % to 90 % of its final value." },
+      ],
+    },
+    {
       type: "worked-example",
       title: "A slow open-drain bus",
       problem: "A bus line is pulled up through 4.7 kΩ and has about 200 pF of capacitance from its wiring and connected inputs. How long does a rising edge take?",

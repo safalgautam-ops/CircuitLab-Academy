@@ -51,6 +51,15 @@ export const cmosLogicAndLogicLevels: LessonContent = {
       text: "A real input does not just test whether a voltage is above or below half the supply. The datasheet gives four numbers. V_IH is the lowest voltage guaranteed to be read as 1, and V_IL the highest guaranteed to be read as 0. Between them is a forbidden zone where the result is undefined. On the output side, V_OH is the lowest voltage a high output is guaranteed to produce and V_OL the highest voltage of a low output. The noise margins are the gaps: NM_H = V_OH − V_IH and NM_L = V_IL − V_OL. They show how much noise a signal can pick up and still be read correctly.",
     },
     {
+      type: "reasoning",
+      title: "Why you compare output and input specs",
+      points: [
+        { claim: "Outputs guarantee a worst case.", explanation: "A high output is at least V_OH and a low output is at most V_OL." },
+        { claim: "Inputs need a guaranteed range.", explanation: "Anything above V_IH reads as 1 and anything below V_IL reads as 0." },
+        { claim: "The gap is the room for noise.", explanation: "If noise moves the signal by less than the margin, it is still read correctly." },
+      ],
+    },
+    {
       type: "worked-example",
       title: "Can this output drive that input?",
       problem: "An output guarantees V_OH = 2.9 V and V_OL = 0.4 V. The input it drives needs V_IH = 2.3 V and V_IL = 1.0 V. What are the noise margins? (Example figures; use the datasheets for your parts.)",
