@@ -1,4 +1,4 @@
-import { AlertTriangle, Calculator, History, Info, Lightbulb, ShieldAlert, Sigma, type LucideIcon } from "lucide-react";
+import { AlertTriangle, Calculator, History, Info, Lightbulb, ShieldAlert, ShieldCheck, Sigma, type LucideIcon } from "lucide-react";
 import type { LessonBlock } from "@/domain/learning/content-schema";
 import { cn } from "@/lib/utils";
 import { LessonDiagram } from "./diagrams";
@@ -6,7 +6,7 @@ import { headingId } from "./heading-id";
 import { OhmsLawCalculator } from "./ohms-law-calculator";
 
 const calloutStyles: Record<
-  "info" | "warning" | "safety" | "application" | "history",
+  "info" | "warning" | "safety" | "application" | "history" | "security",
   { icon: LucideIcon; label: string; className: string }
 > = {
   info: { icon: Info, label: "Note", className: "border-brand-200 bg-brand-50/70 [&_svg]:text-brand-700" },
@@ -14,6 +14,7 @@ const calloutStyles: Record<
   safety: { icon: ShieldAlert, label: "Safety", className: "border-status-error/30 bg-status-error/5 [&_svg]:text-status-error" },
   application: { icon: Lightbulb, label: "In practice", className: "border-border bg-card shadow-card [&_svg]:text-brand-700" },
   history: { icon: History, label: "History", className: "border-border bg-secondary/60 [&_svg]:text-muted-foreground" },
+  security: { icon: ShieldCheck, label: "Hardware security", className: "border-brand-200 bg-card shadow-card [&_svg]:text-brand-700" },
 };
 
 /** Renders validated lesson blocks as plain React elements — no HTML injection. */
@@ -115,6 +116,37 @@ function Block({ block }: { block: LessonBlock }) {
             {block.result}
           </p>
         </section>
+      );
+    case "table":
+      return (
+        <div className="surface-card overflow-x-auto">
+          <table className="w-full text-left text-[0.9375rem] leading-6">
+            <caption className="border-b px-4 py-2.5 text-left text-sm text-muted-foreground">{block.caption}</caption>
+            <thead className="bg-secondary/50">
+              <tr>
+                {block.headers.map((h) => (
+                  <th key={h} scope="col" className="px-4 py-2 font-mono text-xs font-medium tracking-wide text-muted-foreground uppercase">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y">
+              {block.rows.map((row, i) => (
+                <tr key={i}>
+                  {row.map((cell, j) => (
+                    <td key={j} className="px-4 py-2 font-mono">{cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    case "ascii":
+      return (
+        <figure className="surface-card flex flex-col gap-2 p-4 sm:p-5">
+          <pre role="img" aria-label={block.alt} className="overflow-x-auto font-mono text-[0.8125rem] leading-5">{block.art}</pre>
+          <figcaption className="text-sm leading-6 text-muted-foreground">{block.caption}</figcaption>
+        </figure>
       );
     case "worked-example":
       return (

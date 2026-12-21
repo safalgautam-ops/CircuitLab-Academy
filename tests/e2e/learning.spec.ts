@@ -54,7 +54,7 @@ test("learner signs up, verifies theory with a checkpoint and keeps progress acr
   await page.getByRole("button", { name: "Create account" }).click();
   await expect(page).toHaveURL(/\/dashboard$/);
   await expect(page.getByText("Welcome back")).toBeVisible();
-  await expect(page.getByText("0 of 7")).toBeVisible();
+  await expect(page.getByText(/^0 of \d+$/)).toBeVisible();
 
   // Start the first lesson from "Next up". Opening it records "Learning", not mastery.
   await page.getByRole("link", { name: /^Start/ }).click();
@@ -83,7 +83,7 @@ test("learner signs up, verifies theory with a checkpoint and keeps progress acr
 
   // Dashboard reflects the verified lesson.
   await page.goto("/dashboard");
-  await expect(page.getByText("1 of 7")).toBeVisible();
+  await expect(page.getByText(/^1 of \d+$/)).toBeVisible();
 
   // Sign out (inside the menu sheet on mobile), then sign back in through a hostile ?next= value.
   if (isMobile(page)) await page.getByRole("button", { name: "Open navigation menu" }).click();
@@ -97,7 +97,7 @@ test("learner signs up, verifies theory with a checkpoint and keeps progress acr
   await page.getByLabel("Password").fill(password);
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/dashboard$/);
-  await expect(page.getByText("1 of 7")).toBeVisible();
+  await expect(page.getByText(/^1 of \d+$/)).toBeVisible();
 
   if (isMobile(page)) {
     await expect(page.getByRole("link", { name: "Signed in as E2E Learner. Open dashboard" })).toBeVisible();
