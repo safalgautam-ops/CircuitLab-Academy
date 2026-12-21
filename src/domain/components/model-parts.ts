@@ -31,6 +31,11 @@ export const modelParts = {
   "esp32-devkit": ["pcb", "header-pins", "module-shield", "pcb-antenna", "usb-port", "usb-uart-chip", "regulator", "button-en", "button-boot", "power-led"],
   "esp32s3-devkit": ["pcb", "header-pins", "module-shield", "pcb-antenna", "usb-uart-port", "usb-native-port", "usb-uart-chip", "regulator", "button-boot", "button-rst", "rgb-led", "power-led"],
   "rp-pico": ["pcb", "castellated-pins", "rp2040", "flash-chip", "crystal", "usb-port", "bootsel", "user-led", "regulator", "swd-pads"],
+  "rp-pico2w": ["pcb", "castellated-pins", "rp2350", "flash-chip", "wireless-shield", "antenna", "usb-port", "bootsel", "user-led", "regulator", "swd-pads"],
+  ldr: ["cds-track", "substrate", "electrodes", "leads"],
+  "rfid-rc522": ["pcb", "antenna-coil", "mfrc522-chip", "crystal", "power-led", "pin-sda", "pin-sck", "pin-mosi", "pin-miso", "pin-irq", "pin-gnd", "pin-rst", "pin-3v3", "tag"],
+  "oled-ssd1306": ["pcb", "glass-panel", "active-area", "fpc-ribbon", "regulator", "address-resistor", "pin-gnd", "pin-vcc", "pin-scl", "pin-sda"],
+  "soldering-iron": ["tip", "heater-barrel", "grip", "cable", "stand", "brass-wool"],
 } as const satisfies Record<string, readonly string[]>;
 
 export type ModelKind = keyof typeof modelParts;
