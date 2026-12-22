@@ -20,9 +20,19 @@ export const ohmsLaw: LessonContent = {
       text: "Ohm's law says that for many conductors, the current through them is proportional to the voltage across them. Double the voltage and the current doubles. The constant that links them is the resistance, and the relationship is usually written V = IR.",
     },
     {
+      type: "key-terms",
+      terms: [
+        { term: "Proportional", meaning: "Two quantities are proportional when doubling one doubles the other. On a graph they make a straight line through zero." },
+        { term: "Ohmic", meaning: "A component that follows Ohm's law, such as a resistor at a steady temperature." },
+        { term: "Non-ohmic", meaning: "A component whose current is not proportional to its voltage, such as a diode or LED." },
+        { term: "Current density (J) and electric field (E)", meaning: "Used in the derivation below: J is current per square metre of wire, and E is the push on charges inside the wire, equal to voltage per metre of length." },
+      ],
+    },
+    {
       type: "equation",
       expression: "V = I × R",
       description: "The voltage across a resistance equals the current through it multiplied by the resistance.",
+      inWords: "The voltage across a resistor equals the current through it times its resistance. More current, or more resistance, means more voltage. Turned around, the current equals the voltage divided by the resistance.",
       variables: [
         { symbol: "V", meaning: "voltage across the resistance", unit: "volt (V)" },
         { symbol: "I", meaning: "current through the resistance", unit: "ampere (A)" },
@@ -83,6 +93,12 @@ export const ohmsLaw: LessonContent = {
     {
       type: "paragraph",
       text: "Ohm's law is not a universal law of nature like conservation of charge. It describes a particular kind of material. The easy test is to measure current at several voltages and plot them. An ohmic component gives a straight line through the origin, and the slope tells you 1/R. Anything else is non-ohmic.",
+    },
+    {
+      type: "diagram",
+      diagram: "ohmic-vs-diode-curve",
+      alt: "A graph of current against voltage with two lines. A 50 ohm resistor gives a straight line rising steadily from zero. A diode gives a dashed line that stays near zero and then bends sharply upwards around 0.6 to 0.7 volts.",
+      caption: "An ohmic part (the resistor) gives a straight line: double the voltage, double the current. A diode does not, so it is non-ohmic. Both lines are plotted from their equations.",
     },
     {
       type: "paragraph",

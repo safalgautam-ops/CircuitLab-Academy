@@ -19,6 +19,15 @@ export const seriesAndParallelResistors: LessonContent = {
       type: "paragraph",
       text: "Most circuits contain more than one resistor. Two arrangements come up again and again, series and parallel, and each can be replaced by a single equivalent resistor that behaves the same as far as the rest of the circuit can tell. Both formulas come straight out of Kirchhoff's laws.",
     },
+    {
+      type: "key-terms",
+      terms: [
+        { term: "Series", meaning: "Connected end to end in a single path, so the same current flows through each part." },
+        { term: "Parallel", meaning: "Connected side by side between the same two nodes, so each part has the same voltage." },
+        { term: "Equivalent resistance", meaning: "The single resistor that would behave exactly like a whole group of resistors, as far as the rest of the circuit can tell." },
+        { term: "Reciprocal", meaning: "One divided by a number. The reciprocal of 4 is 1/4 = 0.25. Parallel resistors add as reciprocals." },
+      ],
+    },
     { type: "heading", text: "Series" },
     {
       type: "paragraph",

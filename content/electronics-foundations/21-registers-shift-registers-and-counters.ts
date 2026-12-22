@@ -18,6 +18,15 @@ export const registersShiftRegistersAndCounters: LessonContent = {
       type: "paragraph",
       text: "One flip-flop stores one bit. Put several side by side on a common clock and you have a register that stores a whole word. Connect them in different ways and the same flip-flops can shift data in and out one bit at a time, or count.",
     },
+    {
+      type: "key-terms",
+      terms: [
+        { term: "Register", meaning: "A row of flip-flops that stores a group of bits, such as one byte, all updated on the same clock edge." },
+        { term: "Shift register", meaning: "A register where each clock edge moves every bit one place along, so data can go in or out one bit at a time." },
+        { term: "Counter", meaning: "A chain of flip-flops that counts clock pulses in binary." },
+        { term: "Frequency divider", meaning: "A circuit whose output repeats a fixed number of times slower than its input." },
+      ],
+    },
     { type: "heading", text: "Registers" },
     {
       type: "paragraph",

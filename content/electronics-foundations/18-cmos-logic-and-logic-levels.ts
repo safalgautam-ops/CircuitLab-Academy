@@ -20,6 +20,16 @@ export const cmosLogicAndLogicLevels: LessonContent = {
       text: "Almost every digital chip is built from CMOS: complementary pairs of n-channel and p-channel MOSFETs. The simplest CMOS circuit is the inverter, and once you understand it, the other gates follow the same pattern.",
     },
     {
+      type: "key-terms",
+      terms: [
+        { term: "CMOS", meaning: "Complementary metal-oxide-semiconductor: logic built from matched pairs of n-channel and p-channel MOSFETs." },
+        { term: "Logic level", meaning: "The voltage that counts as a 0 or a 1 for a particular chip." },
+        { term: "Noise margin", meaning: "How much unwanted voltage a signal can pick up and still be read correctly." },
+        { term: "Open-drain", meaning: "An output that can only pull a wire low or let go of it. A pull-up resistor supplies the high level." },
+        { term: "Floating", meaning: "A wire or input that nothing is driving, so its voltage is undefined and can drift." },
+      ],
+    },
+    {
       type: "diagram",
       diagram: "cmos-inverter",
       alt: "A CMOS inverter. A p-channel MOSFET connects the supply V_DD to the output and an n-channel MOSFET connects the output to ground. Both gates are tied together to the input.",
@@ -49,6 +59,12 @@ export const cmosLogicAndLogicLevels: LessonContent = {
     {
       type: "paragraph",
       text: "A real input does not just test whether a voltage is above or below half the supply. The datasheet gives four numbers. V_IH is the lowest voltage guaranteed to be read as 1, and V_IL the highest guaranteed to be read as 0. Between them is a forbidden zone where the result is undefined. On the output side, V_OH is the lowest voltage a high output is guaranteed to produce and V_OL the highest voltage of a low output. The noise margins are the gaps: NM_H = V_OH − V_IH and NM_L = V_IL − V_OL. They show how much noise a signal can pick up and still be read correctly.",
+    },
+    {
+      type: "diagram",
+      diagram: "logic-levels",
+      alt: "Two voltage bars from 0 volts to the supply. The left bar shows what an output gives: high above V_OH and low below V_OL. The right bar shows how an input reads: as 1 above V_IH, as 0 below V_IL, and undefined in between. Dashed lines connect them, and the gaps are labelled noise margins NM_H and NM_L.",
+      caption: "Logic levels. An output promises to stay above V_OH or below V_OL; an input promises to read anything above V_IH as 1 and below V_IL as 0. The gaps between them are the noise margins.",
     },
     {
       type: "reasoning",
