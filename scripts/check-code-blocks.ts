@@ -22,7 +22,9 @@
  * folder and built for the Pico 2 W (PICO_BOARD=pico2_w; picotool is not
  * needed, so no UF2 is made). The build must succeed with no warnings in the
  * lesson's own files. C blocks that include SDK headers ("pico/..." or
- * "hardware/...") are only compiled this way.
+ * "hardware/...") are only compiled this way. A project whose CMakeLists.txt
+ * includes FreeRTOS_Kernel_import.cmake also needs FREERTOS_KERNEL_PATH to
+ * point at a FreeRTOS kernel with the RP2350 port.
  *
  * Usage: bun run content:check-code   (needs gcc on PATH)
  * Exits with code 1 when a block fails to compile.
@@ -40,6 +42,7 @@ const armAvailable = spawnSync("arm-none-eabi-gcc", ["--version"], { encoding: "
 const sdkPath = process.env.PICO_SDK_PATH;
 const sdkAvailable =
   armAvailable && !!sdkPath && spawnSync("cmake", ["--version"], { encoding: "utf8" }).status === 0;
+const freertosPath = process.env.FREERTOS_KERNEL_PATH;
 const usesSdk = (code: string) => /#include\s+"(pico|hardware)\//.test(code);
 
 let checked = 0;
@@ -103,7 +106,8 @@ for (const lesson of allLessons(curriculum)) {
     }
     const cmakeLists = lesson.blocks.find((b) => b.type === "code" && b.filename === "CMakeLists.txt");
     if (cmakeLists?.type === "code") {
-      if (!sdkAvailable || !sdkPath) {
+      const needsFreertos = cmakeLists.code.includes("FreeRTOS_Kernel_import.cmake");
+      if (!sdkAvailable || !sdkPath || (needsFreertos && !freertosPath)) {
         sdkSkipped++;
       } else {
         const proj = join(dir, "sdk-project");
@@ -113,6 +117,10 @@ for (const lesson of allLessons(curriculum)) {
           if (b.type === "code" && b.filename && !b.filename.includes("nocompile")) writeFileSync(join(proj, b.filename), b.code);
         }
         copyFileSync(join(sdkPath, "external", "pico_sdk_import.cmake"), join(proj, "pico_sdk_import.cmake"));
+        if (needsFreertos && freertosPath) {
+          const port = join(freertosPath, "portable", "ThirdParty", "GCC", "RP2350_ARM_NTZ", "FreeRTOS_Kernel_import.cmake");
+          copyFileSync(port, join(proj, "FreeRTOS_Kernel_import.cmake"));
+        }
         const cfg = spawnSync(
           "cmake",
           ["-S", proj, "-B", join(proj, "build"), "-DPICO_BOARD=pico2_w", `-DPICO_SDK_PATH=${sdkPath}`, "-DPICO_NO_PICOTOOL=1"],
@@ -133,7 +141,7 @@ for (const lesson of allLessons(curriculum)) {
 }
 
 for (const f of failures) console.error(`\nFAIL ${f}`);
-if (sdkSkipped > 0) console.log(`\n${sdkSkipped} Pico SDK projects not built: set PICO_SDK_PATH and put cmake and arm-none-eabi-gcc on PATH to build them.`);
+if (sdkSkipped > 0) console.log(`\n${sdkSkipped} Pico SDK projects not built: set PICO_SDK_PATH (and FREERTOS_KERNEL_PATH for FreeRTOS labs) and put cmake and arm-none-eabi-gcc on PATH to build them.`);
 console.log(`\nBuilt ${sdkBuilt} Pico SDK projects.`);
 console.log(`\nCompiled ${checked} C blocks for the host and ${armChecked} for Cortex-M33${armAvailable ? `, linked ${linked} bare-metal programs` : " (arm-none-eabi-gcc not found)"}: ${failures.length} failed, ${skipped} blocks skipped (deliberately non-compiling, or Arm-only without an Arm compiler).`);
 process.exit(failures.length > 0 ? 1 : 0);
