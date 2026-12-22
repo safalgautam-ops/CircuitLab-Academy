@@ -16,6 +16,7 @@ import {
   Text,
 } from "./diagram-parts";
 import { conceptDiagrams } from "./concept-diagrams";
+import { practicalDiagrams } from "./practical-diagrams";
 import { timingGeometry, TimingRows } from "./timing-diagram";
 
 /**
@@ -175,6 +176,7 @@ const pwm = pulseTrain(3, 8, 2, 2);
 
 const diagrams: Record<DiagramId, DiagramEntry> = {
   ...conceptDiagrams,
+  ...practicalDiagrams,
   "simple-circuit": { viewBox: "0 0 330 180", render: legacy["simple-circuit"] },
   "series-resistors": { viewBox: "0 0 330 180", render: legacy["series-resistors"] },
   "parallel-resistors": { viewBox: "0 0 330 180", render: legacy["parallel-resistors"] },
