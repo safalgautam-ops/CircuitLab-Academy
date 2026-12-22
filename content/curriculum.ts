@@ -71,6 +71,9 @@ import { bareMetalBlinkLab } from "./embedded-c/27-bare-metal-blink-lab";
 import { exceptionsAndInterrupts } from "./embedded-c/28-exceptions-and-interrupts";
 import { sharedDataAndRaceConditions } from "./embedded-c/29-shared-data-and-race-conditions";
 import { buttonInterruptLab } from "./embedded-c/30-button-interrupt-lab";
+import { hardwareTimersAndAlarms } from "./embedded-c/31-hardware-timers-and-alarms";
+import { pwmOnTheRp2350 } from "./embedded-c/32-pwm-on-the-rp2350";
+import { adcLightSensorLab } from "./embedded-c/33-adc-light-sensor-lab";
 
 /**
  * Authored curriculum. Validated with `curriculumSchema` and
@@ -261,6 +264,11 @@ export const curriculum: CurriculumContent = {
               slug: "interrupts-and-shared-data",
               title: "Interrupts and shared data",
               lessons: [exceptionsAndInterrupts, sharedDataAndRaceConditions, buttonInterruptLab],
+            },
+            {
+              slug: "timers-pwm-and-adc",
+              title: "Timers, PWM and the ADC",
+              lessons: [hardwareTimersAndAlarms, pwmOnTheRp2350, adcLightSensorLab],
             },
           ],
         },
