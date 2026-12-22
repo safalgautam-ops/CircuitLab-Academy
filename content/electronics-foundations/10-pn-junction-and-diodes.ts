@@ -32,10 +32,10 @@ export const pnJunctionAndDiodes: LessonContent = {
       text: "If you make the p side (the anode) more positive than the n side (the cathode), you push carriers towards the junction, shrink the depletion region and, once you overcome the barrier, current flows freely. That is forward bias. Reverse the voltage and the depletion region widens, so only a tiny leakage current flows. That is reverse bias, and it is why a diode acts as a one-way valve for current.",
     },
     {
-      type: "ascii",
-      art: "   anode         cathode\n     ─────▶|─────\n   (p side)     (n side)\n\n   conventional current flows in the direction of the arrow",
-      alt: "Diode symbol: a triangle pointing towards a bar. The triangle side is the anode, the bar side is the cathode.",
-      caption: "The diode symbol points in the direction conventional current can flow. On a real diode, a painted band marks the cathode.",
+      type: "diagram",
+      diagram: "diode-symbol",
+      alt: "On the left, the diode symbol: a filled triangle pointing at a bar, with the anode on the triangle side and the cathode on the bar side, and an arrow showing conventional current from anode to cathode. On the right, a real diode with a painted band at its cathode end.",
+      caption: "The symbol points the way conventional current flows. On a real diode, the painted band marks the cathode.",
     },
     { type: "heading", text: "Diode models" },
     {
