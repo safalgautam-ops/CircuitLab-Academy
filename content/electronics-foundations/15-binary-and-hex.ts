@@ -19,10 +19,12 @@ export const binaryAndHex: LessonContent = {
       text: "Digital circuits only have two states per wire, so they store numbers in base 2. Each binary digit, or bit, is worth twice the one to its right, just as each decimal digit is worth ten times the one to its right. Eight bits make a byte.",
     },
     {
-      type: "ascii",
-      art: "  bit value:  128  64  32  16   8   4   2   1\n  bits:         1   1   0   0   1   0   0   0\n\n  128 + 64 + 8 = 200",
-      alt: "The byte 11001000 with place values 128, 64, 32, 16, 8, 4, 2 and 1 above each bit, summing to 200.",
-      caption: "Reading a binary number: add up the place values where the bit is 1.",
+      type: "table",
+      caption: "1100 1000: add the place values where the bit is 1. 128 + 64 + 8 = 200.",
+      headers: ["128", "64", "32", "16", "8", "4", "2", "1"],
+      rows: [
+        ["1", "1", "0", "0", "1", "0", "0", "0"],
+      ],
     },
     {
       type: "paragraph",
