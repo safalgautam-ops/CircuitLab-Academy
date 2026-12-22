@@ -19,6 +19,20 @@ export const logicGates: LessonContent = {
       text: "A logic gate takes one or more binary inputs and produces one binary output according to a fixed rule. A truth table lists the output for every possible combination of inputs, and since each input is 0 or 1, a gate with n inputs has 2ⁿ rows.",
     },
     {
+      type: "key-terms",
+      terms: [
+        { term: "Logic gate", meaning: "A tiny circuit that takes one or more 0/1 inputs and produces a 0/1 output by a fixed rule." },
+        { term: "Truth table", meaning: "A table listing the output of a gate for every possible combination of inputs." },
+        { term: "Boolean", meaning: "Having only two values, true or false, 1 or 0. Named after the mathematician George Boole." },
+      ],
+    },
+    {
+      type: "diagram",
+      diagram: "logic-gate-symbols",
+      alt: "The standard symbols for six logic gates: NOT is a triangle with a small circle at its tip; AND is a D shape; OR is a curved shield shape; NAND and NOR are AND and OR with a small circle on the output; XOR is an OR shape with an extra curved line on its input side.",
+      caption: "Logic gate symbols as drawn on schematics. A small circle (a “bubble”) on an output always means NOT.",
+    },
+    {
       type: "table",
       caption: "Truth table for the two-input gates, plus NOT A",
       headers: ["A", "B", "NOT A", "AND", "OR", "NAND", "NOR", "XOR"],

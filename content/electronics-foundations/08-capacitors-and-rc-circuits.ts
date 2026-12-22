@@ -19,9 +19,25 @@ export const capacitorsAndRcCircuits: LessonContent = {
       text: "A capacitor is two conductors separated by an insulator. Push charge onto one plate and an equal charge leaves the other, so a voltage builds up between them. The amount of charge it stores per volt is its capacitance, measured in farads (F). Real parts are usually microfarads (µF), nanofarads (nF) or picofarads (pF).",
     },
     {
+      type: "key-terms",
+      terms: [
+        { term: "Capacitor", meaning: "A part made of two metal plates separated by an insulator. It stores electric charge." },
+        { term: "Capacitance (C)", meaning: "How much charge a capacitor stores for each volt across it. Measured in farads (F), usually µF, nF or pF." },
+        { term: "Dielectric", meaning: "The insulating material between a capacitor's plates." },
+        { term: "Time constant (τ, “tau”)", meaning: "τ = R × C. It tells you how quickly a capacitor charges or discharges through a resistor." },
+      ],
+    },
+    {
+      type: "diagram",
+      diagram: "capacitor-structure",
+      alt: "Two vertical metal plates with a shaded insulator between them. The left plate is marked with plus signs and labelled plus Q, the right plate with minus signs and labelled minus Q. Wires lead out from each plate.",
+      caption: "Inside a capacitor: two metal plates separated by an insulator. Charging pushes positive charge onto one plate and pulls the same amount off the other.",
+    },
+    {
       type: "equation",
       expression: "Q = C × V",
       description: "The charge on a capacitor is its capacitance times the voltage across it.",
+      inWords: "The charge stored equals the capacitance times the voltage. Capacitance is how many coulombs the capacitor holds for each volt, so doubling the voltage doubles the stored charge.",
       variables: [
         { symbol: "Q", meaning: "stored charge", unit: "coulomb (C)" },
         { symbol: "C", meaning: "capacitance", unit: "farad (F)" },
@@ -31,6 +47,14 @@ export const capacitorsAndRcCircuits: LessonContent = {
     {
       type: "paragraph",
       text: "Differentiate Q = CV and you get the most useful form: i = C·dv/dt. Current only flows while the voltage is changing, and a sudden jump in voltage would need infinite current. That is why a capacitor's voltage always changes smoothly, and why capacitors block steady DC but pass changing signals.",
+    },
+    {
+      type: "key-terms",
+      terms: [
+        { term: "Rate of change (dv/dt)", meaning: "How fast the voltage is changing each second. i = C·dv/dt means a capacitor only passes current while its voltage is changing." },
+        { term: "Integral (∫)", meaning: "A way of adding up lots of tiny pieces. Below, it adds up the tiny bits of energy needed to push each small amount of charge onto the plates." },
+        { term: "e", meaning: "A special number, about 2.718. e^(−t/τ) shrinks smoothly towards zero as time passes, which describes how a capacitor fills up and then levels off." },
+      ],
     },
     {
       type: "derivation",
@@ -58,6 +82,12 @@ export const capacitorsAndRcCircuits: LessonContent = {
         { expression: "v_C(t) = V_s (1 − e^(−t/RC))", reason: "Solve with v_C = 0 at t = 0. Substituting back confirms it satisfies the equation." },
       ],
       result: "v_C(t) = V_s (1 − e^(−t/τ)),  τ = RC",
+    },
+    {
+      type: "diagram",
+      diagram: "rc-charging-curve",
+      alt: "A graph of capacitor voltage as a percentage of the supply against time measured in time constants. The curve rises quickly at first, reaches 63 percent after one time constant, and levels off near 99 percent after five.",
+      caption: "How a capacitor charges through a resistor, plotted from v = V_s(1 − e^(−t/τ)). It rises fast, then slows as it gets close to the supply voltage.",
     },
     {
       type: "paragraph",

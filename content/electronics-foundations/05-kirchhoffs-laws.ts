@@ -19,6 +19,15 @@ export const kirchhoffsLaws: LessonContent = {
       type: "paragraph",
       text: "Ohm's law tells you about one component. To understand a whole circuit you need rules about how components connect, and Gustav Kirchhoff gave them in 1845 while he was still a student. There are only two, and each one is a conservation law in disguise.",
     },
+    {
+      type: "key-terms",
+      terms: [
+        { term: "Node", meaning: "A point in a circuit where two or more components connect." },
+        { term: "Branch", meaning: "A single path between two nodes that one current flows through." },
+        { term: "Loop", meaning: "Any closed path around a circuit that ends where it started." },
+        { term: "Conservation", meaning: "A rule of physics that something is never created or destroyed. Kirchhoff's laws come from conservation of charge and of energy." },
+      ],
+    },
     { type: "heading", text: "The current law" },
     {
       type: "paragraph",

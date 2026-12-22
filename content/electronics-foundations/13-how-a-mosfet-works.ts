@@ -19,8 +19,24 @@ export const howAMosfetWorks: LessonContent = {
       text: "The metal-oxide-semiconductor field-effect transistor, or MOSFET, is the most manufactured device in history. A modern processor contains billions of them. Where a BJT is controlled by a base current, a MOSFET is controlled by the voltage on its gate, and that gate is insulated from everything else.",
     },
     {
+      type: "key-terms",
+      terms: [
+        { term: "MOSFET", meaning: "Metal-oxide-semiconductor field-effect transistor: a transistor controlled by voltage instead of current." },
+        { term: "Gate, source and drain", meaning: "The MOSFET's terminals. The voltage on the gate controls current flowing between source and drain." },
+        { term: "Oxide", meaning: "A very thin layer of glass-like insulator (silicon dioxide) between the gate and the silicon. No current can flow through it." },
+        { term: "Threshold voltage (V_t)", meaning: "The gate voltage at which the MOSFET starts to conduct." },
+        { term: "Channel", meaning: "The thin conducting path that forms under the gate and connects source to drain." },
+      ],
+    },
+    {
       type: "paragraph",
       text: "An n-channel MOSFET has a source and a drain, both n-type regions, sitting in a p-type body. Above the gap between them is a very thin layer of silicon dioxide, and on top of that the gate electrode. Because the oxide is an insulator, no DC current flows into the gate. The gate and the silicon under it form a small capacitor.",
+    },
+    {
+      type: "diagram",
+      diagram: "mosfet-channel",
+      alt: "Two cross-sections of an n-channel MOSFET. Each shows a p-type body with an n-type source and drain at the top corners, and a gate sitting on a thin oxide layer between them. In the top picture, with the gate below threshold, there is no channel. In the bottom picture, with the gate above threshold, a thin channel of electrons connects source and drain under the oxide.",
+      caption: "A MOSFET seen from the side. A positive gate voltage pulls electrons up under the oxide. Above the threshold voltage they form a channel that connects source and drain.",
     },
     {
       type: "paragraph",

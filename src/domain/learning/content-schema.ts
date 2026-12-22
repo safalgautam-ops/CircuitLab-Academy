@@ -26,6 +26,19 @@ export const diagramIds = [
   "cmos-inverter",
   "pwm-duty-cycle",
   "d-flip-flop-timing",
+  "silicon-lattice",
+  "n-type-doping",
+  "p-type-doping",
+  "pn-junction",
+  "diode-bias",
+  "diode-iv-curve",
+  "ohmic-vs-diode-curve",
+  "capacitor-structure",
+  "rc-charging-curve",
+  "npn-layers",
+  "mosfet-channel",
+  "logic-levels",
+  "logic-gate-symbols",
 ] as const;
 export const widgetIds = ["ohms-law-calculator"] as const;
 
@@ -47,6 +60,8 @@ export const lessonBlockSchema = z.discriminatedUnion("type", [
     type: z.literal("equation"),
     expression: text,
     description: text,
+    /** The equation read aloud in plain language, for learners new to maths. */
+    inWords: text.optional(),
     variables: z
       .array(z.object({ symbol: text, meaning: text, unit: text }))
       .min(1),
@@ -74,6 +89,11 @@ export const lessonBlockSchema = z.discriminatedUnion("type", [
       rows: z.array(z.array(z.string().trim())).min(1).max(40),
     })
     .refine((t) => t.rows.every((r) => r.length === t.headers.length), "each table row must match the header width"),
+  /** Plain-language definitions of new terms, shown before they are used. */
+  z.object({
+    type: z.literal("key-terms"),
+    terms: z.array(z.object({ term: text, meaning: text })).min(1).max(8),
+  }),
   /** Two or three explained reasons that set up the idea before a worked example. */
   z.object({
     type: z.literal("reasoning"),

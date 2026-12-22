@@ -18,6 +18,16 @@ export const diodesInPractice: LessonContent = {
       type: "paragraph",
       text: "Most diodes on a circuit board are there to protect something or to steer current. Once you know the handful of standard patterns, you can look at an unfamiliar board and tell what most of them are for.",
     },
+    {
+      type: "key-terms",
+      terms: [
+        { term: "Schottky diode", meaning: "A diode built differently from a PN diode, with a lower forward voltage drop and faster switching." },
+        { term: "Inductor", meaning: "A coil of wire that resists changes in the current through it. Relay coils and motors behave like inductors." },
+        { term: "Zener diode", meaning: "A diode designed to conduct backwards at a precise voltage, used to clamp or set voltages." },
+        { term: "LED", meaning: "Light-emitting diode: a diode that gives off light when current flows forward through it." },
+        { term: "Rectifier", meaning: "A circuit that turns alternating current (AC), which reverses direction, into direct current (DC), which flows one way." },
+      ],
+    },
     { type: "heading", text: "Reverse-polarity protection" },
     {
       type: "paragraph",

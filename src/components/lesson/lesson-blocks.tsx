@@ -1,4 +1,4 @@
-import { AlertTriangle, Brain, Calculator, History, Info, Lightbulb, ShieldAlert, ShieldCheck, Sigma, type LucideIcon } from "lucide-react";
+import { AlertTriangle, BookA, Brain, Calculator, History, Info, Lightbulb, ShieldAlert, ShieldCheck, Sigma, type LucideIcon } from "lucide-react";
 import type { LessonBlock } from "@/domain/learning/content-schema";
 import { cn } from "@/lib/utils";
 import { LessonDiagram } from "./diagrams";
@@ -89,7 +89,30 @@ function Block({ block }: { block: LessonBlock }) {
               ))}
             </tbody>
           </table>
+          {block.inWords && (
+            <p className="border-t bg-secondary/40 px-4 py-3 text-[0.9375rem] leading-7">
+              <span className="font-semibold">In words: </span>
+              {block.inWords}
+            </p>
+          )}
         </figure>
+      );
+    case "key-terms":
+      return (
+        <section aria-label="New words" className="rounded-xl border bg-card p-4 text-base leading-7 shadow-card sm:p-5">
+          <p className="flex items-center gap-2 font-semibold">
+            <BookA className="size-4 text-brand-700" aria-hidden="true" />
+            <span className="eyebrow">New words</span>
+          </p>
+          <dl className="mt-3 flex flex-col gap-3">
+            {block.terms.map((t) => (
+              <div key={t.term}>
+                <dt className="font-semibold">{t.term}</dt>
+                <dd className="text-foreground/85">{t.meaning}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
       );
     case "diagram":
       return <LessonDiagram diagram={block.diagram} alt={block.alt} caption={block.caption} />;

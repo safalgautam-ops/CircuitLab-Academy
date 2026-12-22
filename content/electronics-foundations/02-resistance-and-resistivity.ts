@@ -19,6 +19,15 @@ export const resistanceAndResistivity: LessonContent = {
       type: "paragraph",
       text: "Two copper wires can have very different resistances. A long thin one resists current more than a short thick one, even though they are made of the same metal. So resistance depends on two separate things: what the object is made of, and its shape. Physics splits these apart with a quantity called resistivity.",
     },
+    {
+      type: "key-terms",
+      terms: [
+        { term: "Resistivity (ρ, “rho”)", meaning: "How strongly a material resists current, whatever shape it is made into. Measured in ohm-metres (Ω·m)." },
+        { term: "Cross-sectional area (A)", meaning: "The area of the face you would see if you cut a wire straight across. Bigger area means a thicker wire." },
+        { term: "Conductivity (σ, “sigma”)", meaning: "The opposite of resistivity: how easily a material conducts. σ = 1/ρ." },
+        { term: "Temperature coefficient (α, “alpha”)", meaning: "How much a material's resistance changes for each degree of temperature change, as a fraction." },
+      ],
+    },
     { type: "heading", text: "Resistivity is about the material" },
     {
       type: "paragraph",
@@ -97,6 +106,7 @@ export const resistanceAndResistivity: LessonContent = {
       type: "equation",
       expression: "R = R₀ (1 + α ΔT)",
       description: "Resistance at a new temperature, starting from R₀ at a reference temperature (usually 20 °C). The same form applies to resistivity.",
+      inWords: "The new resistance equals the starting resistance times one plus a small fraction for every degree of warming. For copper α is about 0.0039, so each extra degree adds about 0.39 % to the resistance.",
       variables: [
         { symbol: "R₀", meaning: "resistance at the reference temperature", unit: "ohm (Ω)" },
         { symbol: "α", meaning: "temperature coefficient of resistivity", unit: "per degree Celsius (°C⁻¹)" },

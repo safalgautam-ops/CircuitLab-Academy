@@ -19,6 +19,15 @@ export const binaryAndHex: LessonContent = {
       text: "Digital circuits only have two states per wire, so they store numbers in base 2. Each binary digit, or bit, is worth twice the one to its right, just as each decimal digit is worth ten times the one to its right. Eight bits make a byte.",
     },
     {
+      type: "key-terms",
+      terms: [
+        { term: "Bit", meaning: "A single binary digit, 0 or 1. On a wire it is a low or a high voltage." },
+        { term: "Byte", meaning: "A group of 8 bits." },
+        { term: "Binary", meaning: "Base 2: counting with only the digits 0 and 1, where each place is worth twice the one to its right." },
+        { term: "Hexadecimal (hex)", meaning: "Base 16: digits 0 to 9 and A to F. One hex digit stands for exactly four bits." },
+      ],
+    },
+    {
       type: "table",
       caption: "1100 1000: add the place values where the bit is 1. 128 + 64 + 8 = 200.",
       headers: ["128", "64", "32", "16", "8", "4", "2", "1"],

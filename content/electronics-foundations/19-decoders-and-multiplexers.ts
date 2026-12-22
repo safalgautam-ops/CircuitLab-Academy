@@ -18,6 +18,15 @@ export const decodersAndMultiplexers: LessonContent = {
       type: "paragraph",
       text: "Combinational circuits are logic whose output depends only on its current inputs, with no memory. Three of them appear inside nearly every digital system: decoders, multiplexers and adders.",
     },
+    {
+      type: "key-terms",
+      terms: [
+        { term: "Combinational logic", meaning: "Logic whose output depends only on its inputs right now, with no memory of the past." },
+        { term: "Decoder", meaning: "A circuit that turns a binary number into one active output line out of many." },
+        { term: "Multiplexer (mux)", meaning: "A selector that copies one of several inputs to a single output, chosen by select lines." },
+        { term: "Chip select", meaning: "A signal that tells one chip on a shared bus that it is the one being talked to." },
+      ],
+    },
     { type: "heading", text: "Decoders" },
     {
       type: "paragraph",

@@ -42,6 +42,22 @@ describe("authored curriculum", () => {
     }
   });
 
+  it("reads every equation out in plain words", () => {
+    for (const lesson of allLessons(curriculum)) {
+      for (const block of lesson.blocks) {
+        if (block.type === "equation") expect(block.inWords, `${lesson.slug}: ${block.expression}`).toBeTruthy();
+      }
+    }
+  });
+
+  it("introduces key terms near the start of every lesson", () => {
+    for (const lesson of allLessons(curriculum)) {
+      const first = lesson.blocks.findIndex((b) => b.type === "key-terms");
+      expect(first, lesson.slug).toBeGreaterThanOrEqual(0);
+      expect(first, lesson.slug).toBeLessThanOrEqual(2);
+    }
+  });
+
   it("includes the six planned learning paths", () => {
     expect(curriculum.paths).toHaveLength(6);
   });
