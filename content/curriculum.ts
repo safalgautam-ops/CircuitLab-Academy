@@ -68,6 +68,9 @@ import { blinkWithRegistersLab } from "./embedded-c/24-blink-with-registers-lab"
 import { linkerScriptsAndMemoryRegions } from "./embedded-c/25-linker-scripts-and-memory-regions";
 import { startupCodeAndVectorTable } from "./embedded-c/26-startup-code-and-the-vector-table";
 import { bareMetalBlinkLab } from "./embedded-c/27-bare-metal-blink-lab";
+import { exceptionsAndInterrupts } from "./embedded-c/28-exceptions-and-interrupts";
+import { sharedDataAndRaceConditions } from "./embedded-c/29-shared-data-and-race-conditions";
+import { buttonInterruptLab } from "./embedded-c/30-button-interrupt-lab";
 
 /**
  * Authored curriculum. Validated with `curriculumSchema` and
@@ -249,9 +252,18 @@ export const curriculum: CurriculumContent = {
             },
           ],
         },
-      ],
-      outline: [
-        { title: "Advanced Embedded C and Real-Time Programming", topics: ["Interrupts and shared data", "Timers, PWM and ADC in C", "DMA and watchdogs", "RTOS fundamentals"] },
+        {
+          slug: "advanced-embedded-c-and-real-time",
+          title: "Advanced Embedded C and Real-Time Programming",
+          summary: "Interrupts and shared data, hardware timers, PWM and the ADC driven from C, DMA and the watchdog, and the ideas behind a real-time operating system.",
+          modules: [
+            {
+              slug: "interrupts-and-shared-data",
+              title: "Interrupts and shared data",
+              lessons: [exceptionsAndInterrupts, sharedDataAndRaceConditions, buttonInterruptLab],
+            },
+          ],
+        },
       ],
     },
     {
