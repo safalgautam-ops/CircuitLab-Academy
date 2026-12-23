@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, topicVideos } from "./shared";
 
 export const kirchhoffsLaws: LessonContent = {
   slug: "kirchhoffs-laws",
@@ -123,7 +123,7 @@ export const kirchhoffsLaws: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.kirchhoff, refs.potential, refs.seriesParallel],
+  resources: [refs.kirchhoff, refs.potential, refs.seriesParallel, topicVideos.yt_OYerdzZPSI0, topicVideos.yt_lsqIyTAGJnA, topicVideos.yt_14Rcbm5m3dQ],
   assessment: {
     title: "Checkpoint: Kirchhoff's laws",
     passingPercent: 75,

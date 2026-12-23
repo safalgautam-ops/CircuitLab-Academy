@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, topicVideos, tutorials } from "./shared";
 
 export const ohmsLaw: LessonContent = {
   slug: "ohms-law",
@@ -141,7 +141,7 @@ export const ohmsLaw: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.ohm, refs.resistivity, refs.siBrochure],
+  resources: [refs.ohm, refs.resistivity, refs.siBrochure, tutorials.sf_voltage_current_resistance_and_ohms_law, topicVideos.yt_HsLLq6Rm5tU, topicVideos.yt_27AzHe5Qpj4],
   assessment: {
     title: "Checkpoint: Ohm's law",
     passingPercent: 75,

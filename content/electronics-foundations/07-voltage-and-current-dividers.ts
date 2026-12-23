@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, topicVideos, tutorials } from "./shared";
 
 export const voltageAndCurrentDividers: LessonContent = {
   slug: "voltage-and-current-dividers",
@@ -141,7 +141,7 @@ export const voltageAndCurrentDividers: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.seriesParallel, refs.kirchhoff, refs.ohm],
+  resources: [refs.seriesParallel, refs.kirchhoff, refs.ohm, tutorials.sf_voltage_dividers, topicVideos.yt_t_hPrz7rs34, topicVideos.yt_dRfs8l_uTUY],
   assessment: {
     title: "Checkpoint: dividers",
     passingPercent: 75,
