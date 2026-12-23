@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, videos } from "./shared";
 
 export const multimetersAndMeasurement: LessonContent = {
   slug: "multimeters-and-measurement",
@@ -79,7 +79,7 @@ export const multimetersAndMeasurement: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.measuringInstruments, refs.ohm],
+  resources: [refs.measuringInstruments, refs.ohm, videos.multimeterSparkfun, videos.multimeterEevblog],
   assessment: {
     title: "Checkpoint: measurement",
     passingPercent: 75,

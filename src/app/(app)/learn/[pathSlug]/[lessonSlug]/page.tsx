@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ArrowLeft, ArrowRight, BookMarked, CheckCircle2, ChevronRight, Clock, ExternalLink, Target } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookMarked, CheckCircle2, ChevronRight, Clock, ExternalLink, PlayCircle, Target } from "lucide-react";
 import { CheckpointForm } from "@/components/lesson/checkpoint-form";
 import { LessonBlocks } from "@/components/lesson/lesson-blocks";
 import { buildOutline, LessonOutline } from "@/components/lesson/lesson-outline";
@@ -29,7 +29,7 @@ export default function LessonPage({ params }: PageProps<"/learn/[pathSlug]/[les
   );
 }
 
-const kindLabel = { standard: "Standard", reference: "Reference", datasheet: "Datasheet", textbook: "Textbook" } as const;
+const kindLabel = { standard: "Standard", reference: "Reference", datasheet: "Datasheet", textbook: "Textbook", video: "Video" } as const;
 
 async function LessonContent({ params }: { params: Promise<{ pathSlug: string; lessonSlug: string }> }) {
   const { pathSlug, lessonSlug } = await params;
@@ -40,7 +40,13 @@ async function LessonContent({ params }: { params: Promise<{ pathSlug: string; l
   const status = progress?.get(lesson.id) ?? "not_started";
   const lessonPath = `/learn/${lesson.path.slug}/${lesson.slug}`;
   const signInHref = `/sign-in?next=${encodeURIComponent(lessonPath)}`;
-  const outline = buildOutline(lesson.blocks, { resources: lesson.resources.length > 0, checkpoint: Boolean(lesson.assessment) });
+  const videos = lesson.resources.filter((r) => r.kind === "video");
+  const references = lesson.resources.filter((r) => r.kind !== "video");
+  const outline = buildOutline(lesson.blocks, {
+    videos: videos.length > 0,
+    resources: references.length > 0,
+    checkpoint: Boolean(lesson.assessment),
+  });
 
   return (
     <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_15rem]">
@@ -116,11 +122,41 @@ async function LessonContent({ params }: { params: Promise<{ pathSlug: string; l
           <LessonBlocks blocks={lesson.blocks} />
         </article>
 
-        {lesson.resources.length > 0 && (
+        {videos.length > 0 && (
+          <section aria-labelledby="videos" className="scroll-mt-24">
+            <h2 id="videos" className="text-2xl font-semibold tracking-tight">Watch</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Videos from established electronics channels that show this skill being done. They open on YouTube.
+            </p>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              {videos.map((v) => (
+                <li key={v.url}>
+                  <a
+                    href={v.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="surface-card focus-ring group flex h-full gap-3 p-4 transition-shadow hover:shadow-raised"
+                  >
+                    <PlayCircle className="mt-0.5 size-5 shrink-0 text-brand-600" aria-hidden="true" />
+                    <span className="min-w-0">
+                      <span className="block text-sm font-medium group-hover:underline">
+                        {v.title}
+                        <span className="sr-only"> (video, opens YouTube in a new tab)</span>
+                      </span>
+                      <span className="mt-0.5 block text-xs text-muted-foreground">{v.publisher} · YouTube</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {references.length > 0 && (
           <section aria-labelledby="resources" className="scroll-mt-24">
             <h2 id="resources" className="flex items-center gap-2 text-2xl font-semibold tracking-tight">References</h2>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-              {lesson.resources.map((r) => (
+              {references.map((r) => (
                 <li key={r.url}>
                   <a
                     href={r.url}

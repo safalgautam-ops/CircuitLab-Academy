@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, videos } from "./shared";
 
 export const readingDatasheets: LessonContent = {
   slug: "reading-datasheets",
@@ -80,7 +80,7 @@ export const readingDatasheets: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.hc00Datasheet, refs.sedraSmith],
+  resources: [refs.hc00Datasheet, refs.sedraSmith, videos.datasheetPhilsLab, videos.datasheetDigikey, videos.datasheetLogicHeads],
   assessment: {
     title: "Checkpoint: datasheets",
     passingPercent: 75,

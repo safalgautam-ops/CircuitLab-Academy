@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, videos } from "./shared";
 
 export const benchPowerSupplies: LessonContent = {
   slug: "bench-power-supplies",
@@ -63,7 +63,7 @@ export const benchPowerSupplies: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.householdSafety, refs.emf, refs.malvino],
+  resources: [refs.householdSafety, refs.emf, refs.malvino, videos.psuRohdeSchwarz, videos.psuElement14],
   assessment: {
     title: "Checkpoint: bench supplies",
     passingPercent: 75,

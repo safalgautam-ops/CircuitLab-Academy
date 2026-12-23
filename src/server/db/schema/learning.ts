@@ -25,7 +25,7 @@ const timestamps = {
 
 export const pathStatus = pgEnum("path_status", ["available", "planned"]);
 export const reviewStatus = pgEnum("content_review_status", ["draft", "reviewed"]);
-export const resourceKind = pgEnum("resource_kind", ["standard", "reference", "datasheet", "textbook"]);
+export const resourceKind = pgEnum("resource_kind", ["standard", "reference", "datasheet", "textbook", "video"]);
 export const questionType = pgEnum("question_type", ["single-choice", "multiple-choice", "numeric"]);
 export const verificationStatus = pgEnum("verification_status", verificationStatuses);
 

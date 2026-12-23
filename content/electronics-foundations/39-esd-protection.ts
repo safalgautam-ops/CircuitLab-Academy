@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, videos } from "./shared";
 
 export const esdProtection: LessonContent = {
   slug: "esd-protection",
@@ -64,7 +64,7 @@ export const esdProtection: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.esdFundamentals, refs.semiconductorDevices],
+  resources: [refs.esdFundamentals, refs.semiconductorDevices, videos.esdNexperia, videos.esdMatMyth],
   assessment: {
     title: "Checkpoint: ESD",
     passingPercent: 75,
