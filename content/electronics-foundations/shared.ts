@@ -99,6 +99,31 @@ export const refs = {
   },
 } satisfies Record<string, Resource>;
 
+/**
+ * YouTube videos for bench skills. Each one was checked through YouTube's
+ * oEmbed endpoint on 2026-11-07: the video is public, and the title and
+ * channel below are the ones YouTube returned (hashtags removed).
+ */
+export const videos = {
+  multimeterSparkfun: { title: "How to Use a Multimeter", publisher: "SparkFun Electronics", url: "https://www.youtube.com/watch?v=SLkPtmnglOI", kind: "video" },
+  multimeterEevblog: { title: "EEVblog 1636 - Ultimate Multimeter Beginners Guide!", publisher: "EEVblog", url: "https://www.youtube.com/watch?v=52w3xeXrMU8", kind: "video" },
+  breadboardParallax: { title: "How To: The Basics of Breadboarding", publisher: "Parallax Inc.", url: "https://www.youtube.com/watch?v=q_Q5s9AhCR0", kind: "video" },
+  breadboardLeftyMaker: { title: "Breadboard tutorial: How to use a breadboard (for beginners)", publisher: "LeftyMaker", url: "https://www.youtube.com/watch?v=W6mixXsn-Vc", kind: "video" },
+  psuRohdeSchwarz: { title: "Understanding Constant Voltage and Constant Current", publisher: "Rohde & Schwarz", url: "https://www.youtube.com/watch?v=mkjDTCnz4s8", kind: "video" },
+  psuElement14: { title: "Instrument Basics: Bench Power Supplies - Workbench Wednesdays", publisher: "element14 presents", url: "https://www.youtube.com/watch?v=FfI3GRQbV0s", kind: "video" },
+  solderingPart1: { title: "EEVblog #180 - Soldering Tutorial Part 1 - Tools", publisher: "EEVblog", url: "https://www.youtube.com/watch?v=J5Sb21qbpEQ", kind: "video" },
+  solderingPart2: { title: "EEVblog #183 - Soldering Tutorial Part 2", publisher: "EEVblog", url: "https://www.youtube.com/watch?v=fYz5nIHH0iY", kind: "video" },
+  solderingPart3: { title: "EEVblog #186 - Soldering Tutorial Part 3 - Surface Mount", publisher: "EEVblog", url: "https://www.youtube.com/watch?v=b9FC9fAlfQE", kind: "video" },
+  esdNexperia: { title: "Fundamentals of ESD protection", publisher: "Nexperia", url: "https://www.youtube.com/watch?v=Mb7V6QL_Bpk", kind: "video" },
+  esdMatMyth: { title: "EEVblog #250 - Anti-Static Mat Myth", publisher: "EEVblog", url: "https://www.youtube.com/watch?v=7FFrZl9ymFw", kind: "video" },
+  troubleshootAnalog: { title: "How To Troubleshoot Electronic Circuits", publisher: "Dr Sasha Nikolic", url: "https://www.youtube.com/watch?v=2nQ_pqbb1Tg", kind: "video" },
+  troubleshootDigital: { title: "How To Fault Find: Digital Circuits", publisher: "Dr Sasha Nikolic", url: "https://www.youtube.com/watch?v=s1HY1pLgnlk", kind: "video" },
+  troubleshootNoSchematic: { title: "In 7 steps when NO schematic is available: fault finding and troubleshooting electronics", publisher: "Accidental Science", url: "https://www.youtube.com/watch?v=yjxuMwLN7zI", kind: "video" },
+  datasheetPhilsLab: { title: "How To Read A Datasheet - Phil's Lab #123", publisher: "Phil’s Lab", url: "https://www.youtube.com/watch?v=1EXXqWweTkI", kind: "video" },
+  datasheetDigikey: { title: "How To Read A Datasheet - Electronics with Becky Stern", publisher: "DigiKey", url: "https://www.youtube.com/watch?v=v2d5H5k_SAc", kind: "video" },
+  datasheetLogicHeads: { title: "Episode 5: How do I read a datasheet?", publisher: "LogicHeads", url: "https://www.youtube.com/watch?v=DZIFlV6wAZA", kind: "video" },
+} satisfies Record<string, Resource>;
+
 export const lowVoltageSafety: LessonBlock = {
   type: "callout",
   tone: "safety",

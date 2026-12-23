@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, videos } from "./shared";
 
 export const troubleshooting: LessonContent = {
   slug: "troubleshooting",
@@ -64,7 +64,7 @@ export const troubleshooting: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.measuringInstruments, refs.kirchhoff],
+  resources: [refs.measuringInstruments, refs.kirchhoff, videos.troubleshootAnalog, videos.troubleshootDigital, videos.troubleshootNoSchematic],
   assessment: {
     title: "Checkpoint: troubleshooting",
     passingPercent: 75,
