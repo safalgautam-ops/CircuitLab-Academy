@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CircuitBoard, Cpu, GraduationCap, LayoutDashboard, type LucideIcon } from "lucide-react";
+import { CircuitBoard, Cpu, FlaskConical, GraduationCap, LayoutDashboard, type LucideIcon } from "lucide-react";
 import { isNavItemActive, navGroups, primaryNav, type NavItem } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
@@ -11,6 +11,7 @@ const icons: Record<NavItem["href"], LucideIcon> = {
   "/learn": GraduationCap,
   "/components": Cpu,
   "/circuit-lab": CircuitBoard,
+  "/hardware-lab": FlaskConical,
 };
 
 function NavList({ activeHref, onNavigate }: { activeHref: string | null; onNavigate?: () => void }) {

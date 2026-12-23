@@ -24,12 +24,13 @@ describe("isNavItemActive", () => {
 });
 
 describe("primaryNav", () => {
-  it("lists the four MVP app sections with unique routes", () => {
+  it("lists the app sections with unique routes", () => {
     expect(primaryNav.map((item) => item.href)).toEqual([
       "/dashboard",
       "/learn",
       "/components",
       "/circuit-lab",
+      "/hardware-lab",
     ]);
   });
 });

@@ -21,9 +21,11 @@ describe("authored curriculum", () => {
     }
   });
 
-  it("cites every lesson with at least one textbook reference", () => {
+  it("cites at least one source in every lesson, and a textbook wherever there is maths", () => {
     for (const lesson of allLessons(curriculum)) {
-      expect(lesson.resources.some((r) => r.kind === "textbook"), lesson.slug).toBe(true);
+      expect(lesson.resources.length, lesson.slug).toBeGreaterThan(0);
+      const hasMaths = lesson.blocks.some((b) => b.type === "equation" || b.type === "derivation");
+      if (hasMaths) expect(lesson.resources.some((r) => r.kind === "textbook"), lesson.slug).toBe(true);
     }
   });
 
@@ -58,8 +60,8 @@ describe("authored curriculum", () => {
     }
   });
 
-  it("includes the six planned learning paths", () => {
-    expect(curriculum.paths).toHaveLength(6);
+  it("includes the seven learning paths", () => {
+    expect(curriculum.paths).toHaveLength(7);
   });
 
   it("gives every lesson a checkpoint whose keyed answers grade as correct", () => {

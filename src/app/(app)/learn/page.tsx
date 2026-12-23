@@ -61,14 +61,20 @@ async function PathList() {
       {planned.length > 0 && (
         <section aria-labelledby="planned-heading" className="flex flex-col gap-4">
           <div>
-            <h2 id="planned-heading" className="eyebrow">Coming later</h2>
-            <p className="mt-1 text-sm text-muted-foreground">These paths build on Electronics Foundations.</p>
+            <h2 id="planned-heading" className="eyebrow">Coming later, in recommended order</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Each path builds on the ones before it. Hardware Cybersecurity comes last, once you can program
+              microcontrollers, talk to chips, read boards and use debugging tools.
+            </p>
           </div>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {planned.map((path) => (
+            {planned.map((path, index) => (
               <li key={path.slug} className="flex flex-col gap-2 rounded-xl border border-dashed bg-card/60 p-4">
                 <div className="flex items-start justify-between gap-3">
-                  <h3 className="font-medium">{path.title}</h3>
+                  <h3 className="font-medium">
+                    <span className="mr-2 font-mono text-xs text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>
+                    {path.title}
+                  </h3>
                   <StatusBadge tone="neutral">Planned</StatusBadge>
                 </div>
                 <p className="text-sm text-muted-foreground">{path.summary}</p>
