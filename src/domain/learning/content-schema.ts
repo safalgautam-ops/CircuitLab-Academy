@@ -182,12 +182,17 @@ export const assessmentSchema = z
 
 export type AssessmentContent = z.infer<typeof assessmentSchema>;
 
-export const resourceSchema = z.object({
-  title: text,
-  publisher: text,
-  url: z.url({ protocol: /^https$/ }),
-  kind: z.enum(["standard", "reference", "datasheet", "textbook"]),
-});
+const YOUTUBE_WATCH = /^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/;
+
+export const resourceSchema = z
+  .object({
+    title: text,
+    /** For videos, the channel that published it. */
+    publisher: text,
+    url: z.url({ protocol: /^https$/ }),
+    kind: z.enum(["standard", "reference", "datasheet", "textbook", "video"]),
+  })
+  .refine((r) => r.kind !== "video" || YOUTUBE_WATCH.test(r.url), "videos must be https://www.youtube.com/watch?v=… links");
 
 export const lessonSchema = z.object({
   slug,

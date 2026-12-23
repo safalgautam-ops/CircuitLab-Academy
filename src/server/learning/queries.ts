@@ -126,7 +126,7 @@ export type LessonPage = {
   course: { title: string };
   module: { title: string };
   prerequisites: { id: string; slug: string; title: string }[];
-  resources: { title: string; publisher: string; url: string; kind: "standard" | "reference" | "datasheet" | "textbook" }[];
+  resources: { title: string; publisher: string; url: string; kind: "standard" | "reference" | "datasheet" | "textbook" | "video" }[];
   assessment: { id: string; title: string; passingPercent: number; questions: PublicQuestion[] } | null;
   previous: { slug: string; title: string } | null;
   next: { slug: string; title: string } | null;
