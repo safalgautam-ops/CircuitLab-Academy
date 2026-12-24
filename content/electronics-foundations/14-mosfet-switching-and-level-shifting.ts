@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, topicVideos, tutorials } from "./shared";
 
 export const mosfetSwitchingAndLevelShifting: LessonContent = {
   slug: "mosfet-switching-and-level-shifting",
@@ -79,7 +79,7 @@ export const mosfetSwitchingAndLevelShifting: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.semiconductorDevices, refs.sedraSmith, refs.malvino],
+  resources: [refs.semiconductorDevices, refs.sedraSmith, refs.malvino, tutorials.sf_bi_directional_logic_level_converter_hookup_guide, tutorials.sf_logic_levels, topicVideos.yt_rawUx0WYpDA, topicVideos.yt_FwdwzMTmcsU],
   assessment: {
     title: "Checkpoint: MOSFET switching",
     passingPercent: 75,

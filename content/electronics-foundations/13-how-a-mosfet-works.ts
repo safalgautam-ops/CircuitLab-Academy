@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, topicVideos, tutorials } from "./shared";
 
 export const howAMosfetWorks: LessonContent = {
   slug: "how-a-mosfet-works",
@@ -100,7 +100,7 @@ export const howAMosfetWorks: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.semiconductorDevices, refs.sedraSmith, refs.malvino],
+  resources: [refs.semiconductorDevices, refs.sedraSmith, refs.malvino, tutorials.sf_transistors, topicVideos.yt_Bfvyj88Hs_o],
   assessment: {
     title: "Checkpoint: MOSFET operation",
     passingPercent: 75,
