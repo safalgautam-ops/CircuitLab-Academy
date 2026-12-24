@@ -171,7 +171,10 @@ export function CheckpointForm({ assessment }: Props) {
                       {feedback.correct ? "Correct" : feedback.answered ? "Incorrect" : "Not answered"}
                     </p>
                     {feedback.correctAnswer && !feedback.correct && <p>Correct answer: {feedback.correctAnswer}</p>}
-                    {feedback.explanation && <p className="mt-1 text-muted-foreground">{feedback.explanation}</p>}
+                    <p className="mt-1 text-muted-foreground">
+                      <span className="font-medium text-foreground">Why: </span>
+                      {feedback.explanation}
+                    </p>
                   </div>
                 </div>
               )}
@@ -205,8 +208,8 @@ export function CheckpointForm({ assessment }: Props) {
               </p>
               <p className="mt-1 text-sm">
                 {result.passed
-                  ? "Theory verified for this lesson. Explanations are shown above."
-                  : `You need ${result.passingPercent}% to pass. Review the lesson, then try again — explanations are shown once you pass.`}
+                  ? "Theory verified for this lesson. Each answer is explained above."
+                  : `You need ${result.passingPercent}% to pass. Read the explanations above, review the lesson, then try again.`}
               </p>
               </div>
             </div>

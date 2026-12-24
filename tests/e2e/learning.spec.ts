@@ -70,12 +70,12 @@ test("learner signs up, verifies theory with a checkpoint and keeps progress acr
   const header = page.locator("header").filter({ has: page.getByRole("heading", { level: 1 }) });
   await expect(header.locator('[data-status="learning"]')).toBeVisible();
 
-  // Fail the checkpoint: feedback shows correctness only, no answers or explanations.
+  // Fail the checkpoint: every question is explained, but the answer key stays hidden.
   await page.getByLabel("Volt", { exact: true }).check();
   await page.getByRole("button", { name: "Submit answers" }).click();
   await expect(page.getByText(/Not passed yet: 0 of 4 correct/)).toBeVisible();
+  await expect(page.getByText("Why:")).toHaveCount(4);
   await expect(page.getByText("Correct answer:")).toHaveCount(0);
-  await expect(page.getByText(/I = Q \/ t = 6 C/)).toHaveCount(0);
   await expect(header.locator('[data-status="learning"]')).toBeVisible();
 
   // Retry and pass.
