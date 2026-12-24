@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, topicVideos, tutorials } from "./shared";
 
 export const cmosLogicAndLogicLevels: LessonContent = {
   slug: "cmos-logic-and-logic-levels",
@@ -99,7 +99,7 @@ export const cmosLogicAndLogicLevels: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.sedraSmith, refs.semiconductorDevices],
+  resources: [refs.sedraSmith, refs.semiconductorDevices, tutorials.sf_logic_levels, tutorials.sf_pull_up_resistors, topicVideos.yt_W40l_Kvzb1A],
   assessment: {
     title: "Checkpoint: CMOS and logic levels",
     passingPercent: 75,

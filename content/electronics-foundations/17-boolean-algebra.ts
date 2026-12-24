@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { refs } from "./shared";
+import { refs, topicVideos, tutorials } from "./shared";
 
 export const booleanAlgebra: LessonContent = {
   slug: "boolean-algebra",
@@ -93,7 +93,7 @@ export const booleanAlgebra: LessonContent = {
       text: "Datasheets and schematics are full of active-low signals, written with a bar or a trailing slash or #, such as RESET#, CS or OE with a bar over them. They are true when the wire is low. De Morgan's laws are how you reason about them: a chip select that is “active when CS1 is low or CS2 is low” is the same as a NAND of the two signals. Getting this wrong is a common reason a chip will not respond when you try to talk to it off-board.",
     },
   ],
-  resources: [refs.sedraSmith],
+  resources: [refs.sedraSmith, tutorials.sf_digital_logic, topicVideos.yt_W4KICOSIQGs],
   assessment: {
     title: "Checkpoint: Boolean algebra",
     passingPercent: 75,
