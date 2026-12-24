@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, topicVideos } from "./shared";
 
 export const filters: LessonContent = {
   slug: "filters",
@@ -79,7 +79,7 @@ export const filters: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.rlcAc, refs.malvino],
+  resources: [refs.rlcAc, refs.malvino, topicVideos.yt_OBM5T5_kgdI],
   assessment: {
     title: "Checkpoint: filters",
     passingPercent: 75,

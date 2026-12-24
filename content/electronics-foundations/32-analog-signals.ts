@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, topicVideos, tutorials } from "./shared";
 
 export const analogSignals: LessonContent = {
   slug: "analog-signals",
@@ -82,7 +82,7 @@ export const analogSignals: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.acSources, refs.malvino],
+  resources: [refs.acSources, refs.malvino, tutorials.sf_analog_vs_digital, tutorials.sf_alternating_current_ac_vs_direct_current_dc, topicVideos.yt_ue0wtlrmCJE, topicVideos.yt_SUMecxGfw7E],
   assessment: {
     title: "Checkpoint: analog signals",
     passingPercent: 75,

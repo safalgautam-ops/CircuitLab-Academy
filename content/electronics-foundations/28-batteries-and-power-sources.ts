@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, topicVideos, tutorials } from "./shared";
 
 export const batteriesAndPowerSources: LessonContent = {
   slug: "batteries-and-power-sources",
@@ -76,7 +76,7 @@ export const batteriesAndPowerSources: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.emf, refs.power],
+  resources: [refs.emf, refs.power, tutorials.sf_battery_technologies, topicVideos.yt_a8d22YQ2qEw, topicVideos.yt_8GNKgFB2T30],
   assessment: {
     title: "Checkpoint: batteries",
     passingPercent: 75,

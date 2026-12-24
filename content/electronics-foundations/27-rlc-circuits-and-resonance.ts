@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, topicVideos } from "./shared";
 
 export const rlcCircuitsAndResonance: LessonContent = {
   slug: "rlc-circuits-and-resonance",
@@ -99,7 +99,7 @@ export const rlcCircuitsAndResonance: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.rlcAc, refs.resonance, refs.rlcSeries],
+  resources: [refs.rlcAc, refs.resonance, refs.rlcSeries, topicVideos.yt_jacrT6mISm0],
   assessment: {
     title: "Checkpoint: RLC and resonance",
     passingPercent: 75,

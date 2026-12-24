@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, topicVideos, tutorials } from "./shared";
 
 export const linearRegulatorsAndLdos: LessonContent = {
   slug: "linear-regulators-and-ldos",
@@ -80,7 +80,7 @@ export const linearRegulatorsAndLdos: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.malvino, refs.power],
+  resources: [refs.malvino, refs.power, tutorials.sf_how_to_power_a_project, topicVideos.yt_cM7t1Mpu7s4],
   assessment: {
     title: "Checkpoint: linear regulators",
     passingPercent: 75,

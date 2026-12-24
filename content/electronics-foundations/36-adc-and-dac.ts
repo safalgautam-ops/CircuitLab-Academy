@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, topicVideos, tutorials } from "./shared";
 
 export const adcAndDac: LessonContent = {
   slug: "adc-and-dac",
@@ -83,7 +83,7 @@ export const adcAndDac: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.tiDataConverters, refs.sedraSmith],
+  resources: [refs.tiDataConverters, refs.sedraSmith, tutorials.sf_analog_to_digital_conversion, topicVideos.yt_mG8td8mqF3Y, topicVideos.yt_a8pPQdaNc3I],
   assessment: {
     title: "Checkpoint: ADC and DAC",
     passingPercent: 75,
