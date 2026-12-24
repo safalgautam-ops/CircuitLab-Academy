@@ -6,6 +6,7 @@ import { ArrowRight, BookOpen, CheckCircle2, ChevronLeft, Clock, Info, Layers } 
 import { PageHeader } from "@/components/design/page-header";
 import { Meter } from "@/components/design/meter";
 import { LoadingBlock } from "@/components/loading-block";
+import { PlannedOutline } from "@/components/learning/planned-outline";
 import { VerificationBadge } from "@/components/learning/verification-badge";
 import { Button } from "@/components/ui/button";
 import { hasTheoryVerification, type VerificationStatus } from "@/domain/learning/verification-status";
@@ -54,7 +55,10 @@ async function PathContent({ params }: { params: Promise<{ pathSlug: string }> }
     return (
       <>
         <PageHeader eyebrow="Learning path" title={outline.title} description={outline.summary} />
-        <p className="rounded-xl border border-dashed p-6 text-muted-foreground">This path is planned for a later phase.</p>
+        <p className="rounded-xl border border-dashed p-6 text-muted-foreground">
+          This path is planned for a later phase. Here is what it will cover.
+        </p>
+        {outline.plannedCourses.length > 0 && <PlannedOutline courses={outline.plannedCourses} />}
       </>
     );
   }

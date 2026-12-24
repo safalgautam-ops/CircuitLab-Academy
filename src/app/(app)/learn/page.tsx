@@ -7,6 +7,7 @@ import { PageHeader } from "@/components/design/page-header";
 import { Meter } from "@/components/design/meter";
 import { CircuitTraces } from "@/components/design/circuit-art";
 import { LoadingBlock } from "@/components/loading-block";
+import { PlannedOutline } from "@/components/learning/planned-outline";
 import { StatusBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
 import { hasTheoryVerification } from "@/domain/learning/verification-status";
@@ -77,6 +78,16 @@ async function PathList() {
                   <StatusBadge tone="neutral">Planned</StatusBadge>
                 </div>
                 <p className="text-sm text-muted-foreground">{path.summary}</p>
+                {path.outline.length > 0 && (
+                  <details className="group mt-auto border-t pt-3">
+                    <summary className="focus-ring cursor-pointer rounded-sm text-sm font-medium">
+                      Planned courses ({path.outline.length})
+                    </summary>
+                    <div className="mt-3">
+                      <PlannedOutline courses={path.outline} compact />
+                    </div>
+                  </details>
+                )}
               </li>
             ))}
           </ul>
