@@ -223,13 +223,28 @@ export const courseSchema = z.object({
   modules: z.array(moduleSchema).min(1),
 });
 
-export const learningPathSchema = z.object({
-  slug,
+/** A course announced for a planned path, before its lessons are written. */
+export const plannedCourseSchema = z.object({
   title: text,
-  summary: text,
-  status: z.enum(["available", "planned"]),
-  courses: z.array(courseSchema),
+  topics: z.array(text).min(2).max(10),
 });
+
+export type PlannedCourse = z.infer<typeof plannedCourseSchema>;
+
+export const learningPathSchema = z
+  .object({
+    slug,
+    title: text,
+    summary: text,
+    status: z.enum(["available", "planned"]),
+    courses: z.array(courseSchema),
+    /** Outline of the courses to come. Required for planned paths. */
+    outline: z.array(plannedCourseSchema).max(12).optional(),
+  })
+  .refine((p) => p.status !== "planned" || (p.outline?.length ?? 0) > 0, {
+    message: "planned paths need an outline",
+    path: ["outline"],
+  });
 
 export type LearningPathContent = z.infer<typeof learningPathSchema>;
 

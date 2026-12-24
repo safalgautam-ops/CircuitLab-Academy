@@ -1,0 +1,1 @@
+ALTER TABLE "learning_paths" ADD COLUMN "outline" jsonb DEFAULT '[]'::jsonb NOT NULL;
