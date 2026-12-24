@@ -1,9 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useId, useState, useSyncExternalStore, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { CheckCircle2, CircleDashed, ClipboardCheck, Lock, XCircle } from "lucide-react";
+import { CheckCircle2, CircleDashed, ClipboardCheck, XCircle } from "lucide-react";
 import type { PublicQuestion } from "@/domain/learning/public-question";
 import { submitAssessment, type SubmitAssessmentResult } from "@/server/learning/actions";
 import { Button } from "@/components/ui/button";
@@ -16,11 +15,9 @@ const subscribeNoop = () => () => {};
 
 type Props = {
   assessment: { id: string; title: string; passingPercent: number; questions: PublicQuestion[] };
-  signedIn: boolean;
-  signInHref: string;
 };
 
-export function CheckpointForm({ assessment, signedIn, signInHref }: Props) {
+export function CheckpointForm({ assessment }: Props) {
   const id = useId();
   const router = useRouter();
   const [answers, setAnswers] = useState<Record<string, string | string[]>>({});
@@ -82,28 +79,18 @@ export function CheckpointForm({ assessment, signedIn, signInHref }: Props) {
             </p>
           </div>
         </div>
-        {signedIn && !result && (
+        {!result && (
           <p className="shrink-0 font-mono text-xs text-muted-foreground" aria-live="polite">
             {answeredCount} of {assessment.questions.length} answered
           </p>
         )}
       </div>
 
-      {!signedIn && (
-        <p className="mx-5 mt-5 flex items-start gap-2.5 rounded-lg border border-status-warning/40 bg-status-warning/10 p-3 text-sm sm:mx-6">
-          <Lock className="mt-0.5 size-4 shrink-0 text-status-warning" aria-hidden="true" />
-          <span>
-            <Link href={signInHref} className="font-medium underline underline-offset-4">Sign in</Link> to submit this
-            checkpoint and save your progress.
-          </span>
-        </p>
-      )}
-
       <form onSubmit={onSubmit} className="flex flex-col gap-4 p-5 sm:p-6">
         {assessment.questions.map((q, index) => {
           const feedback = feedbackFor(q.id);
           return (
-            <fieldset key={q.id} className="flex flex-col gap-3 rounded-xl border p-4 disabled:opacity-100" disabled={locked || !signedIn}>
+            <fieldset key={q.id} className="flex flex-col gap-3 rounded-xl border p-4 disabled:opacity-100" disabled={locked}>
               <legend className="float-left mb-1 flex w-full gap-3 font-medium leading-6">
                 <span aria-hidden="true" className="flex size-6 shrink-0 items-center justify-center rounded-md bg-muted font-mono text-xs text-muted-foreground">
                   {index + 1}
@@ -136,7 +123,7 @@ export function CheckpointForm({ assessment, signedIn, signInHref }: Props) {
                         className={cn(
                           "flex cursor-pointer items-start gap-2.5 rounded-lg border px-3 py-2.5 text-sm transition-colors",
                           checked ? "border-brand-500 bg-brand-50" : "hover:bg-secondary/60",
-                          (locked || !signedIn) && "cursor-default",
+                          locked && "cursor-default",
                         )}
                       >
                         <input
@@ -234,7 +221,7 @@ export function CheckpointForm({ assessment, signedIn, signInHref }: Props) {
               Try again
             </Button>
           ) : (
-            <Button key="submit" type="submit" size="lg" disabled={!hydrated || pending || !signedIn}>
+            <Button key="submit" type="submit" size="lg" disabled={!hydrated || pending}>
               {pending ? "Checking…" : "Submit answers"}
             </Button>
           )}

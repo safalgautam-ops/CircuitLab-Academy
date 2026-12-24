@@ -10,7 +10,7 @@ import { LoadingBlock } from "@/components/loading-block";
 import { StatusBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
 import { hasTheoryVerification } from "@/domain/learning/verification-status";
-import { getCurrentUser } from "@/server/auth/session";
+import { requireUser } from "@/server/auth/session";
 import { getProgressMap, listPaths, type PathSummary } from "@/server/learning/queries";
 
 export const metadata: Metadata = { title: "Learn" };
@@ -32,7 +32,8 @@ export default function LearnPage() {
 
 async function PathList() {
   await connection();
-  const [paths, user] = await Promise.all([listPaths(), getCurrentUser()]);
+  const user = await requireUser("/learn");
+  const paths = await listPaths();
   if (paths.length === 0) {
     return (
       <p className="text-muted-foreground">
@@ -40,7 +41,7 @@ async function PathList() {
       </p>
     );
   }
-  const progress = user ? await getProgressMap(user.id) : null;
+  const progress = await getProgressMap(user.id);
   const available = paths.filter((p) => p.status === "available");
   const planned = paths.filter((p) => p.status === "planned");
 
@@ -50,9 +51,7 @@ async function PathList() {
         <h2 id="available-heading" className="eyebrow">Available now</h2>
         <ul className="flex flex-col gap-4">
           {available.map((path) => {
-            const verified = progress
-              ? path.lessonIds.filter((id) => hasTheoryVerification(progress.get(id) ?? "not_started")).length
-              : null;
+            const verified = path.lessonIds.filter((id) => hasTheoryVerification(progress.get(id) ?? "not_started")).length;
             return <FeaturedPath key={path.slug} path={path} verified={verified} />;
           })}
         </ul>
@@ -87,7 +86,7 @@ async function PathList() {
   );
 }
 
-function FeaturedPath({ path, verified }: { path: PathSummary; verified: number | null }) {
+function FeaturedPath({ path, verified }: { path: PathSummary; verified: number }) {
   const href = `/learn/${path.slug}`;
   return (
     <li className="surface-card relative overflow-hidden">
@@ -105,9 +104,7 @@ function FeaturedPath({ path, verified }: { path: PathSummary; verified: number 
           </ul>
         </div>
         <div className="flex flex-col gap-4">
-          {verified !== null && (
-            <Meter label="Theory verified" value={verified} max={path.lessonCount} valueText={`${verified} of ${path.lessonCount}`} />
-          )}
+          <Meter label="Theory verified" value={verified} max={path.lessonCount} valueText={`${verified} of ${path.lessonCount}`} />
           <Button asChild>
             <Link href={href} aria-label={`Open ${path.title}`}>
               {verified ? "Continue path" : "Open path"} <ArrowRight aria-hidden="true" />

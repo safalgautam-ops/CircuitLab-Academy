@@ -5,7 +5,7 @@ import { z } from "zod";
 import { questionSchema } from "@/domain/learning/content-schema";
 import { describeCorrectAnswer, gradeAssessment } from "@/domain/learning/grading";
 import type { VerificationStatus } from "@/domain/learning/verification-status";
-import { getCurrentUser } from "@/server/auth/session";
+import { getVerifiedUser } from "@/server/auth/session";
 import { getDb } from "@/server/db/client";
 import { assessmentAttempts, assessments, lessons, questions } from "@/server/db/schema";
 import { applyProgress } from "./progress-store";
@@ -16,7 +16,7 @@ const lessonOpenedInput = z.object({ lessonId: z.uuid() });
 export async function recordLessonOpened(input: unknown): Promise<{ status: VerificationStatus } | null> {
   const parsed = lessonOpenedInput.safeParse(input);
   if (!parsed.success) return null;
-  const user = await getCurrentUser();
+  const user = await getVerifiedUser();
   if (!user) return null;
 
   const db = getDb();
@@ -65,7 +65,7 @@ export async function submitAssessment(input: unknown): Promise<SubmitAssessment
   const parsed = submitInput.safeParse(input);
   if (!parsed.success) return { ok: false, reason: "invalid-input" };
 
-  const user = await getCurrentUser();
+  const user = await getVerifiedUser();
   if (!user) return { ok: false, reason: "unauthenticated" };
 
   const db = getDb();

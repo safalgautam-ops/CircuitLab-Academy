@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { RequireUser } from "@/components/auth/require-user";
 import { Battery, Cable, CircleDot, Grid3x3, Lightbulb, ToggleLeft, type LucideIcon } from "lucide-react";
 import { PageHeader } from "@/components/design/page-header";
 import { StatusBadge } from "@/components/status-badge";
@@ -15,6 +16,14 @@ const planned: { name: string; category: string; icon: LucideIcon }[] = [
 ];
 
 export default function ComponentsPage() {
+  return (
+    <RequireUser next="/components">
+      <ComponentsPageContent />
+    </RequireUser>
+  );
+}
+
+function ComponentsPageContent() {
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-8 sm:px-8 sm:py-10">
       <PageHeader

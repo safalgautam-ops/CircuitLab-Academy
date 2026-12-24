@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { RequireUser } from "@/components/auth/require-user";
 import { Battery, CircleDot, Minus, Play, RotateCcw, Save, ToggleLeft } from "lucide-react";
 import { PageHeader } from "@/components/design/page-header";
 import { StatusBadge } from "@/components/status-badge";
@@ -13,6 +14,14 @@ const palette = [
 ];
 
 export default function CircuitLabPage() {
+  return (
+    <RequireUser next="/circuit-lab">
+      <CircuitLabPageContent />
+    </RequireUser>
+  );
+}
+
+function CircuitLabPageContent() {
   return (
     // The engineering workspace uses the dark graphite/navy surface.
     <div className="dark flex flex-1 flex-col bg-background text-foreground">

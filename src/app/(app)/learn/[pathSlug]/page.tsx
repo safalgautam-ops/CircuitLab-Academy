@@ -10,11 +10,12 @@ import { VerificationBadge } from "@/components/learning/verification-badge";
 import { Button } from "@/components/ui/button";
 import { hasTheoryVerification, type VerificationStatus } from "@/domain/learning/verification-status";
 import { cn } from "@/lib/utils";
-import { getCurrentUser } from "@/server/auth/session";
+import { getCurrentUser, requireUser } from "@/server/auth/session";
 import { flattenLessons, getPathOutline, getProgressMap } from "@/server/learning/queries";
 
 export async function generateMetadata({ params }: PageProps<"/learn/[pathSlug]">): Promise<Metadata> {
   const { pathSlug } = await params;
+  if (!(await getCurrentUser())) return { title: "Sign in" };
   const outline = await getPathOutline(pathSlug);
   return outline ? { title: outline.title, description: outline.summary } : { title: "Path not found" };
 }
@@ -36,12 +37,13 @@ export default function PathPage({ params }: PageProps<"/learn/[pathSlug]">) {
 
 async function PathContent({ params }: { params: Promise<{ pathSlug: string }> }) {
   const { pathSlug } = await params;
-  const [outline, user] = await Promise.all([getPathOutline(pathSlug), getCurrentUser()]);
+  const user = await requireUser(`/learn/${pathSlug}`);
+  const outline = await getPathOutline(pathSlug);
   if (!outline) notFound();
 
   const lessons = flattenLessons(outline);
-  const progress = user ? await getProgressMap(user.id, lessons.map((l) => l.id)) : null;
-  const statusOf = (id: string): VerificationStatus => progress?.get(id) ?? "not_started";
+  const progress = await getProgressMap(user.id, lessons.map((l) => l.id));
+  const statusOf = (id: string): VerificationStatus => progress.get(id) ?? "not_started";
   const verified = lessons.filter((l) => hasTheoryVerification(statusOf(l.id))).length;
   const next = lessons.find((l) => !hasTheoryVerification(statusOf(l.id))) ?? lessons[0];
   const totalMinutes = lessons.reduce((sum, l) => sum + l.estimatedMinutes, 0);
@@ -70,16 +72,7 @@ async function PathContent({ params }: { params: Promise<{ pathSlug: string }> }
           </ul>
         </PageHeader>
         <div className="flex flex-col justify-end gap-4 md:border-l md:pl-6">
-          {user ? (
-            <Meter label="Theory verified" value={verified} max={lessons.length} />
-          ) : (
-            <p className="text-sm text-muted-foreground">
-              <Link href={`/sign-in?next=${encodeURIComponent(`/learn/${outline.slug}`)}`} className="font-medium text-foreground underline underline-offset-4">
-                Sign in
-              </Link>{" "}
-              to track your progress.
-            </p>
-          )}
+          <Meter label="Theory verified" value={verified} max={lessons.length} />
           {next && (
             <Button asChild>
               <Link href={`/learn/${outline.slug}/${next.slug}`}>
@@ -144,7 +137,7 @@ async function PathContent({ params }: { params: Promise<{ pathSlug: string }> }
                             <Clock className="size-3.5" aria-hidden="true" />
                             {lesson.estimatedMinutes} min
                           </span>
-                          {progress && <VerificationBadge status={status} />}
+                          <VerificationBadge status={status} />
                         </span>
                       </Link>
                     </li>
