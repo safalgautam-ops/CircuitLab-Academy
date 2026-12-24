@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { refs } from "./shared";
+import { refs, topicVideos } from "./shared";
 
 export const latchesAndFlipFlops: LessonContent = {
   slug: "latches-and-flip-flops",
@@ -90,7 +90,7 @@ export const latchesAndFlipFlops: LessonContent = {
       text: "Clock glitching attacks inject an extra-short clock pulse so that some flip-flops capture a value before the logic feeding them has settled, violating setup time on purpose. A processor might then skip or corrupt an instruction, such as a comparison in a password or signature check. Understanding setup and hold time is what makes that attack, and the defences against it, make sense.",
     },
   ],
-  resources: [refs.sedraSmith],
+  resources: [refs.sedraSmith, topicVideos.yt_KM0DdEaY5sY, topicVideos.yt_peCh_859q7Q, topicVideos.yt_YW__GkUguMM],
   assessment: {
     title: "Checkpoint: latches and flip-flops",
     passingPercent: 75,

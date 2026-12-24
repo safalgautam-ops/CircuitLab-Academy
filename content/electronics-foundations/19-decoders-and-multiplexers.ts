@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { refs } from "./shared";
+import { refs, topicVideos } from "./shared";
 
 export const decodersAndMultiplexers: LessonContent = {
   slug: "decoders-and-multiplexers",
@@ -74,7 +74,7 @@ export const decodersAndMultiplexers: LessonContent = {
       text: "On a board with external memory, the decoder and chip-select lines tell you which chip answers to which address range. Probing a chip-select with a logic analyser while a device boots shows when the processor reads its flash or talks to a peripheral, which helps you time captures and find where interesting data lives.",
     },
   ],
-  resources: [refs.sedraSmith],
+  resources: [refs.sedraSmith, topicVideos.yt_g1Lfz1XgrH8, topicVideos.yt_vMvvggyriCc],
   assessment: {
     title: "Checkpoint: combinational blocks",
     passingPercent: 75,

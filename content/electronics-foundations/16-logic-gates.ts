@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { refs } from "./shared";
+import { refs, topicVideos, tutorials } from "./shared";
 
 export const logicGates: LessonContent = {
   slug: "logic-gates",
@@ -78,7 +78,7 @@ export const logicGates: LessonContent = {
       text: "Discrete logic chips such as the 74HC family still show up on boards, gluing larger parts together, for example combining a reset signal or an enable line. Reading their part numbers and looking up their truth tables tells you how a board's control signals are combined. Firmware also leans on XOR: simple obfuscation of strings or keys with a repeating XOR byte is common, and spotting it in a dump is often the first step to recovering them.",
     },
   ],
-  resources: [refs.sedraSmith],
+  resources: [refs.sedraSmith, tutorials.sf_digital_logic, topicVideos.yt_sTu3LwpF6XI],
   assessment: {
     title: "Checkpoint: logic gates",
     passingPercent: 75,

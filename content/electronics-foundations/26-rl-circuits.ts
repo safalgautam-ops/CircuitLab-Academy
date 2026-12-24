@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, topicVideos } from "./shared";
 
 export const rlCircuits: LessonContent = {
   slug: "rl-circuits",
@@ -73,7 +73,7 @@ export const rlCircuits: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.rlCircuits, refs.selfInductance],
+  resources: [refs.rlCircuits, refs.selfInductance, topicVideos.yt_iPtlIxaPG94, topicVideos.yt_OeaSZPTYClA],
   assessment: {
     title: "Checkpoint: RL circuits",
     passingPercent: 75,

@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, topicVideos } from "./shared";
 
 export const powerManagement: LessonContent = {
   slug: "power-management",
@@ -73,7 +73,7 @@ export const powerManagement: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.power, refs.malvino],
+  resources: [refs.power, refs.malvino, topicVideos.yt_HmXfyLyN38c, topicVideos.yt__769_YIeGmI],
   assessment: {
     title: "Checkpoint: power management",
     passingPercent: 75,

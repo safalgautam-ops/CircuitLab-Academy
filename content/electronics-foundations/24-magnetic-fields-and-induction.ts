@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, topicVideos } from "./shared";
 
 export const magneticFieldsAndInduction: LessonContent = {
   slug: "magnetic-fields-and-induction",
@@ -88,7 +88,7 @@ export const magneticFieldsAndInduction: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.magneticFields, refs.faraday, refs.lenz, refs.transformers],
+  resources: [refs.magneticFields, refs.faraday, refs.lenz, refs.transformers, topicVideos.yt_xxZenoBs2Pg, topicVideos.yt_MHRBjGCgb4U],
   assessment: {
     title: "Checkpoint: magnetism and induction",
     passingPercent: 75,

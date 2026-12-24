@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, topicVideos, tutorials } from "./shared";
 
 export const electricalPowerAndEnergy: LessonContent = {
   slug: "electrical-power-and-energy",
@@ -125,7 +125,7 @@ export const electricalPowerAndEnergy: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.power, refs.householdSafety, refs.siBrochure],
+  resources: [refs.power, refs.householdSafety, refs.siBrochure, tutorials.sf_electric_power, topicVideos.yt_MkENLF6hRRk, topicVideos.yt_fxPf9Im0XWE],
   assessment: {
     title: "Checkpoint: power and energy",
     passingPercent: 75,

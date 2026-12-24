@@ -1,5 +1,5 @@
 import type { LessonContent } from "../../src/domain/learning/content-schema";
-import { lowVoltageSafety, refs } from "./shared";
+import { lowVoltageSafety, refs, topicVideos, tutorials } from "./shared";
 
 export const pnJunctionAndDiodes: LessonContent = {
   slug: "pn-junction-and-diodes",
@@ -233,7 +233,7 @@ export const pnJunctionAndDiodes: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.doping, refs.semiconductorDevices, refs.malvino, refs.sedraSmith],
+  resources: [refs.doping, refs.semiconductorDevices, refs.malvino, refs.sedraSmith, tutorials.sf_diodes, topicVideos.yt_60Qz051rD_w, topicVideos.yt_btOIDQeMrMg],
   assessment: {
     title: "Checkpoint: diodes",
     passingPercent: 75,
