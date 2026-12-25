@@ -36,7 +36,7 @@ export const diodesInPractice: LessonContent = {
     { type: "heading", text: "Flyback diodes" },
     {
       type: "paragraph",
-      text: "An inductor, such as a relay coil or motor winding, resists changes in its current: v = L·di/dt. When a transistor switches the coil off, the current tries to stop almost instantly, so di/dt is huge and so is the voltage. Even 10 mH with 1 A stopping in 1 µs would theoretically produce 10 000 V, more than enough to destroy the transistor. A diode across the coil, pointing back towards the supply, gives the current a path to keep circulating and die away safely. If you see a diode across a relay coil, that is what it is for.",
+      text: "An inductor, such as a relay coil or motor winding, resists changes in its current: v = L·di/dt. When a transistor switches the coil off, the current tries to stop almost instantly, so di/dt is huge and so is the voltage. Even 10 mH with 1 A stopping in 1 µs would theoretically produce 10 000 V, more than enough to destroy the transistor. A diode across the coil, pointing back towards the supply, gives the current a path to keep circulating and die away safely. Pointing back towards the supply means the cathode (the end with the stripe) goes to the positive supply side of the coil and the anode goes to the side the transistor switches. Fitted the other way round, the diode conducts as soon as the transistor turns on and shorts the supply through the transistor. If you see a diode across a relay coil, that is what it is for.",
     },
     { type: "heading", text: "Zener diodes and clamps" },
     {
@@ -61,8 +61,9 @@ export const diodesInPractice: LessonContent = {
         "Voltage across the resistor: 12 − 5.1 = 6.9 V",
         "R = 6.9 / 0.025 = 276 Ω, so use the next value down, 270 Ω",
         "With no load, the Zener takes all 25.6 mA and dissipates 5.1 × 0.0256 ≈ 0.13 W",
+        "The resistor dissipates 6.9² / 270 ≈ 0.18 W whatever the load",
       ],
-      answer: "270 Ω, with a Zener rated for well above 0.13 W.",
+      answer: "270 Ω rated 0.25 W or more, with a Zener rated for well above 0.13 W.",
     },
     {
       type: "paragraph",

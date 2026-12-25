@@ -67,7 +67,7 @@ export const digitalSignalsAndTiming: LessonContent = {
       type: "callout",
       tone: "security",
       title: "Reading signals on a target",
-      text: "When you probe an unknown header, these numbers tell you what you are looking at. A steady square wave suggests a clock. Bursts with pulses that are whole multiples of one bit time suggest UART. A clock line paired with a data line that changes on its edges suggests SPI or I²C. Make sure your logic analyser samples at least four to ten times faster than the fastest signal, or short pulses will be missed or misread.",
+      text: "When you probe an unknown header, these numbers tell you what you are looking at. A steady square wave suggests a clock. Bursts with pulses that are whole multiples of one bit time suggest UART. A clock line paired with a data line synchronised to it suggests SPI or I²C. Make sure your logic analyser samples at least four to ten times faster than the fastest signal, or short pulses will be missed or misread.",
     },
     {
       type: "paragraph",
