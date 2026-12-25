@@ -41,6 +41,7 @@ curl -s localhost:3000/api/health    # {"status":"ok","database":{"status":"ok",
 | `bun run db:seed` | Load/update curriculum from `content/curriculum.ts` (idempotent) |
 | `bun run db:setup` | `db:up` + `db:migrate` + `db:seed` |
 | `bun run db:studio` | Drizzle Studio |
+| `bun run content:check-links` | Check that every video and reference linked from the lessons still resolves |
 
 ## Access and sessions
 Everything except the landing page and the sign-in and sign-up pages requires an account. Accounts use email and password; email verification and password reset are not built yet.
@@ -59,7 +60,7 @@ src/domain/              framework-independent logic: electronics calculations, 
 src/lib/                 framework-light helpers (env schema, navigation, safe redirects, auth client)
 src/server/              server-only: db (schema, client), auth (Better Auth), learning (queries, actions)
 content/                 authored curriculum (validated before seeding)
-scripts/                 operational scripts (seed)
+scripts/                 operational scripts (seed, link check)
 drizzle/                 committed SQL migrations
 tests/unit, tests/e2e    Vitest and Playwright tests
 ```
