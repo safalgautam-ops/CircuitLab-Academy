@@ -66,7 +66,7 @@ export const batteriesAndPowerSources: LessonContent = {
       type: "callout",
       tone: "safety",
       title: "Lithium cells deserve respect",
-      text: "Lithium-ion cells store a lot of energy and have a very low internal resistance, so a short circuit can deliver an enormous current, overheat the cell and start a fire. Never short, puncture, crush or overcharge them, use a proper charger with protection, and treat swollen or damaged cells as hazardous.",
+      text: "Lithium-ion cells store a lot of energy and have a very low internal resistance, so a short circuit can deliver an enormous current, overheat the cell and start a fire. Never short, puncture, crush or overcharge them, use a proper charger with protection, and treat swollen or damaged cells as hazardous. A pack of lithium cells in series needs a protection and balancing circuit (a battery management system, or BMS), and cells must be at matching voltages before you ever connect them in parallel, or a large current rushes between them. As a beginner, buy ready-made protected packs rather than building your own.",
     },
     {
       type: "callout",
@@ -95,7 +95,7 @@ export const batteriesAndPowerSources: LessonContent = {
         type: "single-choice",
         prompt: "Three identical 3.7 V cells are connected in series. What is the pack voltage?",
         options: [
-          { id: "11", text: "About 11.1 V, with the same capacity as one cell" },
+          { id: "11", text: "About 11.1 V, with the same capacity in mAh as one cell" },
           { id: "single-cell", text: "3.7 V, with three times the capacity" },
           { id: "one-point-two", text: "About 1.2 V" },
         ],
