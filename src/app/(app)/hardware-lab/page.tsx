@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { RequireUser } from "@/components/auth/require-user";
 import { Binary, CircuitBoard, Cpu, FolderKanban, Trophy, type LucideIcon } from "lucide-react";
 import { PageHeader } from "@/components/design/page-header";
 import { StatusBadge } from "@/components/status-badge";
@@ -14,6 +15,14 @@ const areas: { title: string; description: string; icon: LucideIcon }[] = [
 ];
 
 export default function HardwareLabPage() {
+  return (
+    <RequireUser next="/hardware-lab">
+      <HardwareLabPageContent />
+    </RequireUser>
+  );
+}
+
+function HardwareLabPageContent() {
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-8 sm:px-8 sm:py-10">
       <PageHeader

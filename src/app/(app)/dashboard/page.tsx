@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowRight, BookOpen, CheckCircle2, Clock, GraduationCap, LineChart } from "lucide-react";
+import { ArrowRight, BookOpen, CheckCircle2, Clock, GraduationCap } from "lucide-react";
 import { EmptyState } from "@/components/design/empty-state";
 import { Meter } from "@/components/design/meter";
 import { PageHeader } from "@/components/design/page-header";
@@ -10,7 +10,7 @@ import { LoadingBlock } from "@/components/loading-block";
 import { VerificationBadge } from "@/components/learning/verification-badge";
 import { Button } from "@/components/ui/button";
 import { hasTheoryVerification } from "@/domain/learning/verification-status";
-import { getCurrentUser } from "@/server/auth/session";
+import { requireUser } from "@/server/auth/session";
 import { getDashboardLessons } from "@/server/learning/queries";
 
 export const metadata: Metadata = { title: "Dashboard" };
@@ -38,27 +38,7 @@ function greeting(): string {
 }
 
 async function DashboardContent() {
-  const user = await getCurrentUser();
-  if (!user) {
-    return (
-      <>
-        <PageHeader eyebrow="Overview" title="Dashboard" description="Your learning progress, checkpoints and next steps." />
-        <EmptyState
-          icon={LineChart}
-          title="Track your learning"
-          actions={
-            <>
-              <Button asChild><Link href="/sign-in?next=/dashboard">Sign in</Link></Button>
-              <Button asChild variant="outline"><Link href="/learn">Browse lessons</Link></Button>
-            </>
-          }
-        >
-          Sign in to save lesson progress and checkpoint results. You can read every lesson without an account.
-        </EmptyState>
-      </>
-    );
-  }
-
+  const user = await requireUser("/dashboard");
   const lessons = await getDashboardLessons(user.id);
   const verified = lessons.filter((l) => hasTheoryVerification(l.status)).length;
   const inProgress = lessons.filter((l) => l.status === "learning").length;

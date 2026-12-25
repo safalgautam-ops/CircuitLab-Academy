@@ -10,11 +10,12 @@ import { LessonVisitTracker } from "@/components/lesson/lesson-visit-tracker";
 import { LoadingBlock } from "@/components/loading-block";
 import { StatusBadge } from "@/components/status-badge";
 import { VerificationBadge } from "@/components/learning/verification-badge";
-import { getCurrentUser } from "@/server/auth/session";
+import { getCurrentUser, requireUser } from "@/server/auth/session";
 import { getLessonPage, getProgressMap } from "@/server/learning/queries";
 
 export async function generateMetadata({ params }: PageProps<"/learn/[pathSlug]/[lessonSlug]">): Promise<Metadata> {
   const { pathSlug, lessonSlug } = await params;
+  if (!(await getCurrentUser())) return { title: "Sign in" };
   const lesson = await getLessonPage(pathSlug, lessonSlug);
   return lesson ? { title: lesson.title, description: lesson.summary } : { title: "Lesson not found" };
 }
@@ -33,13 +34,12 @@ const kindLabel = { standard: "Standard", reference: "Reference", datasheet: "Da
 
 async function LessonContent({ params }: { params: Promise<{ pathSlug: string; lessonSlug: string }> }) {
   const { pathSlug, lessonSlug } = await params;
-  const [lesson, user] = await Promise.all([getLessonPage(pathSlug, lessonSlug), getCurrentUser()]);
+  const user = await requireUser(`/learn/${pathSlug}/${lessonSlug}`);
+  const lesson = await getLessonPage(pathSlug, lessonSlug);
   if (!lesson) notFound();
 
-  const progress = user ? await getProgressMap(user.id, [lesson.id, ...lesson.prerequisites.map((p) => p.id)]) : null;
-  const status = progress?.get(lesson.id) ?? "not_started";
-  const lessonPath = `/learn/${lesson.path.slug}/${lesson.slug}`;
-  const signInHref = `/sign-in?next=${encodeURIComponent(lessonPath)}`;
+  const progress = await getProgressMap(user.id, [lesson.id, ...lesson.prerequisites.map((p) => p.id)]);
+  const status = progress.get(lesson.id) ?? "not_started";
   const videos = lesson.resources.filter((r) => r.kind === "video");
   const references = lesson.resources.filter((r) => r.kind !== "video");
   const outline = buildOutline(lesson.blocks, {
@@ -50,7 +50,7 @@ async function LessonContent({ params }: { params: Promise<{ pathSlug: string; l
 
   return (
     <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_15rem]">
-      {user && <LessonVisitTracker lessonId={lesson.id} initialStatus={status} />}
+      <LessonVisitTracker lessonId={lesson.id} initialStatus={status} />
 
       <div className="flex min-w-0 max-w-3xl flex-col gap-8">
         <header className="flex flex-col gap-4">
@@ -74,11 +74,7 @@ async function LessonContent({ params }: { params: Promise<{ pathSlug: string; l
                 <CheckCircle2 className="size-4" aria-hidden="true" /> {lesson.assessment.questions.length}-question checkpoint
               </span>
             )}
-            {user ? (
-              <VerificationBadge status={status} />
-            ) : (
-              <Link href={signInHref} className="font-medium underline underline-offset-4">Sign in to track progress</Link>
-            )}
+            <VerificationBadge status={status} />
           </div>
           {lesson.reviewStatus === "draft" && (
             <p className="flex flex-wrap items-center gap-2 text-sm">
@@ -110,7 +106,7 @@ async function LessonContent({ params }: { params: Promise<{ pathSlug: string; l
                 {lesson.prerequisites.map((p) => (
                   <li key={p.slug} className="flex flex-wrap items-center justify-between gap-2 text-sm">
                     <Link href={`/learn/${lesson.path.slug}/${p.slug}`} className="font-medium hover:underline">{p.title}</Link>
-                    {progress && <VerificationBadge status={progress.get(p.id) ?? "not_started"} />}
+                    <VerificationBadge status={progress.get(p.id) ?? "not_started"} />
                   </li>
                 ))}
               </ul>
@@ -182,7 +178,7 @@ async function LessonContent({ params }: { params: Promise<{ pathSlug: string; l
 
         {lesson.assessment && (
           <div id="checkpoint" className="scroll-mt-24">
-            <CheckpointForm assessment={lesson.assessment} signedIn={Boolean(user)} signInHref={signInHref} />
+            <CheckpointForm assessment={lesson.assessment} />
           </div>
         )}
 
@@ -207,7 +203,7 @@ async function LessonContent({ params }: { params: Promise<{ pathSlug: string; l
           <LessonOutline items={outline} variant="rail" />
           <div className="surface-card flex flex-col gap-2 p-4 text-sm">
             <p className="eyebrow">Your status</p>
-            {user ? <VerificationBadge status={status} /> : <Link href={signInHref} className="font-medium underline underline-offset-4">Sign in to track</Link>}
+            <VerificationBadge status={status} />
             {lesson.assessment && (
               <a href="#checkpoint" className="mt-1 inline-flex items-center gap-1 font-medium text-brand-700 hover:underline">
                 Go to checkpoint <ArrowRight className="size-3.5" aria-hidden="true" />

@@ -1,4 +1,5 @@
 import { Suspense, type ReactNode } from "react";
+import { SessionKeeper } from "@/components/auth/session-keeper";
 import { UserMenu, UserMenuCompact, UserMenuSheet } from "@/components/auth/user-menu";
 import { Brand } from "./brand";
 import { MobileNav } from "./mobile-nav";
@@ -7,6 +8,9 @@ import { NavLinks, NavLinksFallback } from "./nav-links";
 export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col md:flex-row">
+      <Suspense fallback={null}>
+        <SessionKeeper />
+      </Suspense>
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground md:flex">
         <div className="flex h-16 items-center px-4">
           <Brand href="/dashboard" />

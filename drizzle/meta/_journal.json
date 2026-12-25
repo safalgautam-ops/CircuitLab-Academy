@@ -29,6 +29,13 @@
       "when": 1794042716684,
       "tag": "0003_video_resource_kind",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1794049313345,
+      "tag": "0004_planned_path_outline",
+      "breakpoints": true
     }
   ]
 }
