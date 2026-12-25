@@ -49,11 +49,11 @@ export const logicGates: LessonContent = {
     },
     {
       type: "paragraph",
-      text: "NAND is called a universal gate because any logic function can be built from NAND gates alone. Tie both inputs together and you get NOT. Put NOT after NAND and you get AND. Invert both inputs of a NAND and, by De Morgan's law from the next lesson, you get OR. Once you have NOT, AND and OR you can build anything. NOR is universal in the same way. This matters in practice because in CMOS, NAND and NOR are the simplest gates to make, as the CMOS lesson shows.",
+      text: "NAND is called a universal gate because any logic function can be built from NAND gates alone. Tie both inputs together and you get NOT. Put NOT after NAND and you get AND. Invert both inputs of a NAND and, by De Morgan's law from the next lesson, you get OR. Once you have NOT, AND and OR you can build anything. NOR is universal in the same way. This matters in practice because in CMOS, after the plain inverter, NAND and NOR are the simplest gates to make: four transistors each, while AND and OR need an extra inverter on the output, six transistors in all. The CMOS lesson shows the NAND gate.",
     },
     {
       type: "paragraph",
-      text: "XOR has two habits worth remembering. A ⊕ B is 1 exactly when the bits differ, so it compares values. And A ⊕ 1 flips A while A ⊕ 0 leaves it alone, so XOR with a mask toggles chosen bits. XOR-ing anything twice with the same value gives back the original, which is why it appears in parity checks, checksums and simple ciphers.",
+      text: "XOR has two habits worth remembering. A ⊕ B is 1 exactly when the bits differ, so it compares values. And A ⊕ 1 flips A while A ⊕ 0 leaves it alone, so XOR with a mask toggles chosen bits. XOR-ing anything twice with the same value gives back the original, which is why it appears in checksums and simple ciphers. XOR-ing all the bits of a value together gives 1 when the number of 1s is odd, which is how parity bits are computed.",
     },
     {
       type: "reasoning",
@@ -78,7 +78,7 @@ export const logicGates: LessonContent = {
       text: "Discrete logic chips such as the 74HC family still show up on boards, gluing larger parts together, for example combining a reset signal or an enable line. Reading their part numbers and looking up their truth tables tells you how a board's control signals are combined. Firmware also leans on XOR: simple obfuscation of strings or keys with a repeating XOR byte is common, and spotting it in a dump is often the first step to recovering them.",
     },
   ],
-  resources: [refs.sedraSmith, tutorials.sf_digital_logic, topicVideos.yt_sTu3LwpF6XI],
+  resources: [refs.harrisDigital, refs.sedraSmith, tutorials.sf_digital_logic, topicVideos.yt_sTu3LwpF6XI],
   assessment: {
     title: "Checkpoint: logic gates",
     passingPercent: 75,
