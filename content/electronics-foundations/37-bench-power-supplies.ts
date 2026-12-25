@@ -16,7 +16,7 @@ export const benchPowerSupplies: LessonContent = {
   blocks: [
     {
       type: "paragraph",
-      text: "A bench power supply is an adjustable source you can set to any voltage, with one feature that makes it far safer than a battery or a wall adapter: a current limit. Used properly, it turns a short circuit or a reversed chip from a disaster into a harmless warning.",
+      text: "A bench power supply is an adjustable source you can set to any voltage, with one feature that makes it far safer than a battery or a wall adapter: a current limit. Used properly, it greatly reduces the damage from a short circuit or a chip fitted the wrong way round, though it cannot always prevent it.",
     },
     {
       type: "key-terms",
@@ -44,7 +44,7 @@ export const benchPowerSupplies: LessonContent = {
       title: "Powering an unknown board safely",
       problem: "A board should run from 3.3 V and draw about 40 mA. How do you set up the supply, and what does it mean if the display shows 3.3 V and 41 mA, or 0.4 V and 100 mA?",
       steps: [
-        "With the output off, set the voltage to 3.3 V and the current limit to around 100 mA",
+        "With nothing connected, set the voltage to 3.3 V and the current limit to around 100 mA, then turn the output off (some supplies only show the setting while the output is on)",
         "Connect ground first, then the supply, then switch the output on",
         "3.3 V and 41 mA: normal, the supply is in constant-voltage mode",
         "0.4 V and 100 mA: the supply has hit its limit and is in constant-current mode, so there is probably a short",
@@ -54,6 +54,12 @@ export const benchPowerSupplies: LessonContent = {
     {
       type: "paragraph",
       text: "Always set the voltage before connecting anything, because turning the knob the wrong way with a board attached can overvolt it instantly. Watch the current reading when you first power a board: it tells you a lot about whether the circuit is healthy, and its changes over time tell you when the board is doing something.",
+    },
+    {
+      type: "callout",
+      tone: "safety",
+      title: "The supply itself plugs into the mains",
+      text: "Check that the mains lead is undamaged and never open the supply's case. Many bench supplies can output 30 V or more, and two channels in series can reach double that, so keep the output at the low voltage your board needs and do not connect channels in series as a beginner.",
     },
     {
       type: "callout",

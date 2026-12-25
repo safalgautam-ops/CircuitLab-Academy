@@ -29,7 +29,7 @@ export const comparators: LessonContent = {
     },
     {
       type: "paragraph",
-      text: "A comparator has the same + and − inputs as an op-amp but no feedback. If the + input is higher than the − input, the output goes high; otherwise it goes low. With its huge gain and no feedback to tame it, the output slams to one extreme or the other, which is just what you want for a yes-or-no answer. A threshold is usually set with a voltage divider on one input: two 10 kΩ resistors across 5 V give a 2.5 V reference.",
+      text: "A comparator has the same + and − inputs as an op-amp but no feedback. If the + input is higher than the − input, the output goes high; otherwise it goes low. With its huge gain and no feedback to tame it, the output slams to one extreme or the other, which is just what you want for a yes-or-no answer. (Hysteresis, below, is the exception: it adds a little positive feedback, a resistor from the output back to the + input, or comes built into the chip.) A threshold is usually set with a voltage divider on one input: two 10 kΩ resistors across 5 V give a 2.5 V reference.",
     },
     {
       type: "paragraph",
