@@ -60,9 +60,9 @@ export const voltageAndCurrentDividers: LessonContent = {
     {
       type: "worked-example",
       title: "Reading a 5 V signal with a 3.3 V microcontroller",
-      problem: "A sensor outputs 5 V logic, but your microcontroller's input is only safe up to 3.3 V. Use R₁ = 1 kΩ and R₂ = 2 kΩ. What does the input see when the sensor outputs 5 V?",
-      steps: ["V_out = 5 × 2000 / (1000 + 2000)", "V_out = 5 × 2/3 ≈ 3.33 V"],
-      answer: "About 3.3 V, which is within range. 10 kΩ and 20 kΩ give the same ratio and draw ten times less current from the sensor.",
+      problem: "A sensor outputs 5 V logic, but your microcontroller's input is only safe up to 3.3 V. Use R₁ = 2.2 kΩ and R₂ = 3.3 kΩ. What does the input see when the sensor outputs 5 V?",
+      steps: ["V_out = 5 × 3300 / (2200 + 3300)", "V_out = 5 × 3.3 / 5.5 = 3.0 V"],
+      answer: "3.0 V, safely below the 3.3 V limit. Check that it is also above the input-high voltage (V_IH) in the microcontroller's datasheet, so the pin still reads it as a 1. The tempting pair 1 kΩ and 2 kΩ gives 3.33 V, a little over the limit. 22 kΩ and 33 kΩ give the same 3.0 V and draw ten times less current from the sensor.",
     },
     { type: "heading", text: "The loading trap" },
     {
