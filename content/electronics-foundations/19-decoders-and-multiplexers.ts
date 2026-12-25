@@ -30,7 +30,7 @@ export const decodersAndMultiplexers: LessonContent = {
     { type: "heading", text: "Decoders" },
     {
       type: "paragraph",
-      text: "A decoder takes an n-bit binary number and activates exactly one of its 2ⁿ outputs. A 3-to-8 decoder has three inputs and eight outputs, and an input of 101 activates output 5. Decoders are how a processor picks which chip to talk to: some address lines feed a decoder, and each decoder output drives the chip-select of one memory or peripheral chip. Four address lines into a decoder can select one of sixteen devices.",
+      text: "A decoder takes an n-bit binary number and activates exactly one of its 2ⁿ outputs, as long as it is enabled. Real decoders such as the 74HC138 have enable inputs, and their outputs are usually active-low, so the selected output goes to 0 V. A 3-to-8 decoder has three inputs and eight outputs, and an input of 101 activates output 5. Decoders are how a processor picks which chip to talk to: some address lines feed a decoder, and each decoder output drives the chip-select of one memory or peripheral chip. Four address lines into a decoder can select one of sixteen devices.",
     },
     { type: "heading", text: "Multiplexers" },
     {
@@ -74,7 +74,7 @@ export const decodersAndMultiplexers: LessonContent = {
       text: "On a board with external memory, the decoder and chip-select lines tell you which chip answers to which address range. Probing a chip-select with a logic analyser while a device boots shows when the processor reads its flash or talks to a peripheral, which helps you time captures and find where interesting data lives.",
     },
   ],
-  resources: [refs.sedraSmith, topicVideos.yt_g1Lfz1XgrH8, topicVideos.yt_vMvvggyriCc],
+  resources: [refs.harrisDigital, topicVideos.yt_g1Lfz1XgrH8, topicVideos.yt_vMvvggyriCc],
   assessment: {
     title: "Checkpoint: combinational blocks",
     passingPercent: 75,

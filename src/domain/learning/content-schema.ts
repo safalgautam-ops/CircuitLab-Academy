@@ -45,6 +45,7 @@ export const diagramIds = [
   "rl-current-curve",
   "rlc-resonance",
   "buck-converter",
+  "boost-converter",
   "op-amp-inverting",
   "rc-lowpass-response",
   "adc-quantization",

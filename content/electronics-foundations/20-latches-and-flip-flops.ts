@@ -77,11 +77,11 @@ export const latchesAndFlipFlops: LessonContent = {
     },
     {
       type: "paragraph",
-      text: "The JK and T flip-flops are variations. A T (toggle) flip-flop flips its output on every clock edge when T is 1, which divides a frequency by two and is the basis of counters in the next lesson. Most modern designs build everything from D flip-flops.",
+      text: "The JK and T flip-flops are variations. A T (toggle) flip-flop flips its output on every active clock edge (for example every rising edge) when T is 1, which divides a frequency by two and is the basis of counters in the next lesson. Most modern designs build everything from D flip-flops.",
     },
     {
       type: "paragraph",
-      text: "A flip-flop needs D to be stable for a short setup time before the clock edge and a short hold time after it. If D changes inside that window, the flip-flop can become metastable: its output hovers between 0 and 1 for an unpredictable time before settling either way. That is why signals coming from outside a chip's clock domain are passed through two flip-flops in a row, giving any metastability time to resolve.",
+      text: "A flip-flop needs D to be stable for a short setup time before the clock edge and a short hold time after it. If D changes inside that window, the flip-flop can become metastable: its output hovers between 0 and 1 for an unpredictable time before settling either way. That is why signals coming from outside a chip's clock domain are passed through two flip-flops in a row, which makes it very unlikely that metastability spreads further into the chip.",
     },
     {
       type: "callout",
@@ -90,7 +90,7 @@ export const latchesAndFlipFlops: LessonContent = {
       text: "Clock glitching attacks inject an extra-short clock pulse so that some flip-flops capture a value before the logic feeding them has settled, violating setup time on purpose. A processor might then skip or corrupt an instruction, such as a comparison in a password or signature check. Understanding setup and hold time is what makes that attack, and the defences against it, make sense.",
     },
   ],
-  resources: [refs.sedraSmith, topicVideos.yt_KM0DdEaY5sY, topicVideos.yt_peCh_859q7Q, topicVideos.yt_YW__GkUguMM],
+  resources: [refs.harrisDigital, refs.sedraSmith, topicVideos.yt_KM0DdEaY5sY, topicVideos.yt_peCh_859q7Q, topicVideos.yt_YW__GkUguMM],
   assessment: {
     title: "Checkpoint: latches and flip-flops",
     passingPercent: 75,
@@ -122,14 +122,14 @@ export const latchesAndFlipFlops: LessonContent = {
       {
         id: "toggle",
         type: "single-choice",
-        prompt: "A T flip-flop with T = 1 is clocked at 1 MHz. What frequency appears at its output?",
+        prompt: "A rising-edge T flip-flop with T = 1 is clocked at 1 MHz. What frequency appears at its output?",
         options: [
           { id: "half", text: "500 kHz" },
           { id: "same", text: "1 MHz" },
           { id: "double", text: "2 MHz" },
         ],
         correctOptionId: "half",
-        explanation: "The output toggles once per clock edge, so it completes one cycle every two clock cycles.",
+        explanation: "The output toggles once per rising clock edge, so it completes one cycle every two clock cycles.",
       },
       {
         id: "setup",

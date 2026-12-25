@@ -88,7 +88,7 @@ export const pnJunctionAndDiodes: LessonContent = {
     },
     {
       type: "paragraph",
-      text: "A diode is made by forming p-type and n-type silicon right next to each other in one piece of crystal. The boundary between them is called the PN junction. The n side is crowded with free electrons and the p side is crowded with holes, so just like perfume spreading, electrons near the boundary drift across into the p side. When an electron meets a hole, it drops into it and both disappear as free carriers.",
+      text: "A diode is made by forming p-type and n-type silicon right next to each other in one piece of crystal. The boundary between them is called the PN junction. The n side is crowded with free electrons and the p side is crowded with holes, so just like perfume spreading, electrons near the boundary diffuse across into the p side. When an electron meets a hole, it drops into it and both disappear as free carriers.",
     },
     {
       type: "diagram",
@@ -98,14 +98,14 @@ export const pnJunctionAndDiodes: LessonContent = {
     },
     {
       type: "paragraph",
-      text: "This leaves a thin strip near the boundary with no free carriers at all, the depletion region. The atoms there are not neutral any more. On the p side, the boron atoms have gained an electron and are now negative. On the n side, the phosphorus atoms have lost their spare electron and are now positive. These charged atoms cannot move, and together they create an electric push across the junction that stops any more electrons from crossing. That built-in voltage is the barrier potential. For silicon it is about 0.7 V at room temperature, and it is where the familiar “0.7 V diode drop” comes from: to get current flowing easily you first have to supply about 0.7 V to get over the hill.",
+      text: "This leaves a thin strip near the boundary with no free carriers at all, the depletion region. The atoms there are not neutral any more. On the p side, the boron atoms have gained an electron and are now negative. On the n side, the phosphorus atoms have lost their spare electron and are now positive. These charged atoms cannot move, and together they create an electric push across the junction that stops any more electrons from crossing. That built-in voltage is the barrier potential. For silicon it is roughly 0.6 to 0.8 V at room temperature, depending on the doping, and it is where the familiar “0.7 V diode drop” comes from: to get current flowing easily you first have to supply enough voltage to get over the hill. The 0.7 V figure is a convenient approximation; the real drop depends on the current, as the graph below shows.",
     },
     { type: "heading", text: "Forward and reverse bias" },
     {
       type: "key-terms",
       terms: [
         { term: "Bias", meaning: "The voltage you apply across a diode, and which way round you apply it." },
-        { term: "Anode and cathode", meaning: "The diode's two terminals. The anode is the p side and the cathode is the n side. Current flows from anode to cathode." },
+        { term: "Anode and cathode", meaning: "The diode's two terminals. The anode is the p side and the cathode is the n side. When forward biased, current flows from anode to cathode." },
       ],
     },
     {
@@ -137,7 +137,7 @@ export const pnJunctionAndDiodes: LessonContent = {
     },
     {
       type: "paragraph",
-      text: "The line is almost flat at first: at 0.5 V barely 0.02 mA flows. Then it turns sharply upwards, reaching about 7 mA at 0.65 V and nearly 50 mA at 0.7 V. That sudden rise is why a diode seems to switch on at around 0.6 to 0.7 V, and why below that it looks switched off. Notice the left side too. With the voltage reversed, the current stays at practically zero.",
+      text: "The line is almost flat at first: at 0.5 V barely 0.02 mA flows. Then it turns sharply upwards, reaching about 7 mA at 0.65 V and about 48 mA at 0.7 V. That sudden rise is why a diode seems to switch on at around 0.6 to 0.7 V, and why below that it looks switched off. Notice the left side too. With the voltage reversed, the current stays at practically zero.",
     },
     { type: "heading", text: "The equation behind the curve" },
     {
@@ -149,7 +149,7 @@ export const pnJunctionAndDiodes: LessonContent = {
       terms: [
         { term: "e", meaning: "A special number, about 2.718, that shows up whenever something grows in proportion to its own size, like compound interest." },
         { term: "Exponential growth", meaning: "Growth where every equal step multiplies the amount by the same factor. Each step up adds far more than the step before, so it starts slow and then shoots up." },
-        { term: "e^x", meaning: "e multiplied by itself x times. It is small when x is small and huge when x is large: e¹ ≈ 2.7, e¹⁰ ≈ 22 000, e²⁰ ≈ 485 million." },
+        { term: "e^x", meaning: "e multiplied by itself x times, for whole numbers x; the idea extends smoothly to any x. It is small when x is small and huge when x is large: e¹ ≈ 2.7, e¹⁰ ≈ 22 000, e²⁰ ≈ 485 million." },
       ],
     },
     {
@@ -182,7 +182,7 @@ export const pnJunctionAndDiodes: LessonContent = {
         { expression: "V₂ − V₁ = V_T · ln(I₂ / I₁)", reason: "Use ln to undo the e on the right-hand side." },
         { expression: "ΔV = 0.0259 V × ln(10) ≈ 0.060 V", reason: "For ten times more current, I₂/I₁ = 10, and ln(10) ≈ 2.3." },
       ],
-      result: "Ten times more current needs only about 60 mV (0.06 V) more voltage.",
+      result: "Ten times more current needs only about 60 mV (0.06 V) more voltage, for n ≈ 1. With n = 2 it is about 120 mV.",
     },
     { type: "heading", text: "Simple models for everyday use" },
     {
@@ -229,7 +229,7 @@ export const pnJunctionAndDiodes: LessonContent = {
       type: "callout",
       tone: "security",
       title: "Where diodes hide on a board",
-      text: "The multimeter's diode test applies a small current and shows the forward drop, roughly 0.5 to 0.7 V for silicon junctions, which is a quick way to identify diodes, find which pin is the cathode, and check whether a pin has protection diodes behind it. Every input pin of a chip has such diodes internally. That is why driving a 3.3 V pin with 5 V can push current through them into the supply and damage the chip, something you have to think about every time you connect your tools to a target.",
+      text: "The multimeter's diode test applies a small current and shows the forward drop, roughly 0.5 to 0.7 V for silicon junctions, which is a quick way to identify diodes, find which pin is the cathode, and check whether a pin has protection diodes behind it. Most CMOS input pins have such diodes internally, though some 5 V-tolerant and open-drain pins do not, so check the datasheet rather than relying on them. That is why driving a 3.3 V pin with 5 V can push current through them into the supply and damage the chip, something you have to think about every time you connect your tools to a target.",
     },
     lowVoltageSafety,
   ],
@@ -281,7 +281,7 @@ export const pnJunctionAndDiodes: LessonContent = {
           { id: "ten-times", text: "Ten times" },
         ],
         correctOptionId: "60mv",
-        explanation: "From the exponential model, ΔV = V_T ln(10) ≈ 60 mV per decade at room temperature.",
+        explanation: "From the exponential model with n ≈ 1, ΔV = V_T ln(10) ≈ 60 mV per decade at room temperature.",
       },
     ],
   },

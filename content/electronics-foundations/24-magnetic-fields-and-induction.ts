@@ -50,7 +50,7 @@ export const magneticFieldsAndInduction: LessonContent = {
       variables: [
         { symbol: "ε (epsilon)", meaning: "induced voltage", unit: "volt (V)" },
         { symbol: "N", meaning: "number of turns in the coil", unit: "no unit" },
-        { symbol: "ΔΦ", meaning: "change in magnetic flux through the coil", unit: "weber (Wb)" },
+        { symbol: "ΔΦ", meaning: "change in magnetic flux through each turn of the coil", unit: "weber (Wb)" },
         { symbol: "Δt", meaning: "time the change takes", unit: "second (s)" },
       ],
       inWords: "The voltage induced in a coil equals the number of turns times how fast the magnetic flux through it is changing. Change the field twice as fast and you get twice the voltage. The minus sign says the voltage pushes against the change that caused it.",
@@ -84,7 +84,7 @@ export const magneticFieldsAndInduction: LessonContent = {
       type: "callout",
       tone: "security",
       title: "Fields leak information",
-      text: "Every switching current on a chip makes a tiny changing magnetic field, and a small coil held close to the chip picks it up by induction. Security researchers use such near-field probes to watch a chip's activity from the outside, a form of electromagnetic side-channel analysis, and to inject faults with strong magnetic pulses. Both start from exactly the law in this lesson.",
+      text: "Every switching current on a chip makes a tiny changing magnetic field, and a small coil held close to the chip picks it up by induction. Security researchers use such near-field probes to watch a chip's activity from the outside, a form of electromagnetic side-channel analysis, and to inject faults with strong magnetic pulses. Both start from exactly the law in this lesson. Fault-injection probes are driven by capacitors charged to hundreds of volts, so they are specialist equipment and well outside beginner bench work.",
     },
     lowVoltageSafety,
   ],

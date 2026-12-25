@@ -69,7 +69,7 @@ export const voltageCurrentResistance: LessonContent = {
       type: "diagram",
       diagram: "conductor-geometry",
       alt: "A cylindrical wire of length L and cross-sectional area A, with an arrow showing current I flowing along it.",
-      caption: "A piece of wire with cross-sectional area A. The charge carriers drift along it at an average speed v_d.",
+      caption: "A piece of wire of length L and cross-sectional area A carrying a current I. Inside it, the charge carriers drift along at an average speed v_d.",
     },
     {
       type: "key-terms",
@@ -100,7 +100,7 @@ export const voltageCurrentResistance: LessonContent = {
     {
       type: "worked-example",
       title: "How fast do electrons drift?",
-      problem: "A copper wire with a cross-section of 1.0 mm² carries 1.0 A. Copper has about 8.34 × 10²⁸ free electrons per cubic metre, one per atom (OpenStax Example 9.3 derives this from copper's density). How fast do the electrons drift?",
+      problem: "A copper wire with a cross-section of 1.0 mm² carries 1.0 A. Copper has about 8.34 × 10²⁸ free electrons per cubic metre, one per atom (OpenStax Example 9.3 derives this from a copper density of 8.80 g/cm³; tables that use 8.96 g/cm³ give about 8.5 × 10²⁸, which changes the answer by about 2%). How fast do the electrons drift?",
       steps: [
         "A = 1.0 mm² = 1.0 × 10⁻⁶ m²",
         "v_d = I / (n·e·A) = 1.0 / (8.34 × 10²⁸ × 1.602 × 10⁻¹⁹ × 1.0 × 10⁻⁶)",

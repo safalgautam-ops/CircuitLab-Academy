@@ -178,9 +178,9 @@ export const conceptDiagrams = {
         xMin={-0.2}
         xMax={0.8}
         yMin={0}
-        yMax={40}
+        yMax={50}
         xTicks={[-0.2, 0, 0.2, 0.4, 0.6, 0.8]}
-        yTicks={[0, 10, 20, 30, 40]}
+        yTicks={[0, 10, 20, 30, 40, 50]}
         xLabel="voltage across the diode (V)"
         yLabel="current (mA)"
         guides={[{ x: 0.7, label: "≈ 0.7 V" }]}
@@ -240,8 +240,8 @@ export const conceptDiagrams = {
         <circle cx={344} cy={100} r={4} className="fill-background" />
         {[54, 82, 110, 138].map((y) => (
           <g key={y}>
-            <Text x={138} y={y + 4} anchor="middle">+</Text>
-            <Text x={224} y={y + 4} anchor="middle">−</Text>
+            <Text x={166} y={y + 4} anchor="middle">+</Text>
+            <Text x={194} y={y + 4} anchor="middle">−</Text>
           </g>
         ))}
         <Text x={180} y={24} anchor="middle" small>two metal plates</Text>

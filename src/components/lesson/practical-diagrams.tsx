@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ArrowAlong, CapacitorV, Dot, Ground, InductorH, Meter, OpAmp, resistorH, resistorV, SwitchH, Terminal, Text } from "./diagram-parts";
+import { ArrowAlong, CapacitorV, DiodeH, Dot, Ground, InductorH, Meter, OpAmp, resistorH, resistorV, SwitchH, SwitchV, Terminal, Text } from "./diagram-parts";
 import { Plot } from "./plot";
 
 /**
@@ -172,6 +172,37 @@ export const practicalDiagrams = {
         <Terminal x={400} y={60} />
         <path d="M380,60 H396" />
         <Text x={400} y={46} anchor="middle" small>V_out</Text>
+      </>
+    ),
+  },
+
+  "boost-converter": {
+    viewBox: "0 0 460 220",
+    render: () => (
+      <>
+        <Cell x={40} y1={60} y2={170} />
+        <Text x={58} y={120} small>V_in</Text>
+        <path d="M40,60 H80" />
+        <InductorH x1={80} x2={180} y={60} />
+        <Text x={130} y={44} anchor="middle" small>inductor</Text>
+        <path d="M180,60 H200" />
+        <Dot x={200} y={60} />
+        <SwitchV x={200} y1={60} y2={170} />
+        <Text x={222} y={120} small>switch (PWM)</Text>
+        <DiodeH x1={200} x2={300} y={60} />
+        <Text x={250} y={36} anchor="middle" small>diode</Text>
+        <Dot x={330} y={60} />
+        <path d="M300,60 H420" />
+        <CapacitorV x={330} y1={60} y2={170} />
+        <path d={resistorV(400, 60, 170)} />
+        <Text x={412} y={120} small>load</Text>
+        <path d="M40,170 H400" />
+        <Dot x={200} y={170} />
+        <Dot x={330} y={170} />
+        <Ground x={120} y={170} />
+        <Terminal x={440} y={60} />
+        <path d="M420,60 H436" />
+        <Text x={440} y={46} anchor="middle" small>V_out</Text>
       </>
     ),
   },

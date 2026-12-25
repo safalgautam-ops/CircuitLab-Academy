@@ -24,7 +24,7 @@ export const esdProtection: LessonContent = {
         { term: "Static electricity", meaning: "Charge built up on an object or a person, usually by rubbing materials together, that has nowhere to flow." },
         { term: "ESD", meaning: "Electrostatic discharge: the sudden flow of that charge when a charged object touches or gets close to another." },
         { term: "Wrist strap", meaning: "A band worn on the wrist and connected to ground through a high-value resistor, which drains your charge slowly and safely." },
-        { term: "Antistatic bag", meaning: "A shielding bag that protects sensitive parts from static fields and discharges." },
+        { term: "Static-shielding bag", meaning: "A metallised bag, usually grey and slightly see-through, that protects the parts inside from static discharges. Pink antistatic bags only stop charge building up on the bag itself and do not shield what is inside." },
       ],
     },
     {
@@ -43,7 +43,7 @@ export const esdProtection: LessonContent = {
     {
       type: "worked-example",
       title: "Setting up an ESD-safe bench",
-      problem: "You are about to open a device and work on its circuit board. What do you put in place first?",
+      problem: "You are about to open a battery or USB-powered device, already unplugged, and work on its circuit board. What do you put in place first?",
       steps: [
         "Lay down an antistatic mat connected to ground",
         "Put on a wrist strap and connect it to the same ground point",
@@ -60,7 +60,7 @@ export const esdProtection: LessonContent = {
       type: "callout",
       tone: "security",
       title: "Protecting the target",
-      text: "Many devices you will study cost money, are hard to replace, or are the only sample you have. Killing one with a static spark before you have read its firmware is an expensive way to learn. Wear a wrist strap when probing pins, desoldering chips or connecting your tools, and store loose chips in antistatic bags or foam.",
+      text: "Many devices you will study cost money, are hard to replace, or are the only sample you have. Killing one with a static spark before you have read its firmware is an expensive way to learn. Wear a wrist strap when probing pins, desoldering chips or connecting your tools, and store loose chips in static-shielding bags or conductive foam. Connect a mat and strap only through their own ground cords to a proper ESD ground point, and never wear a grounded wrist strap while working on anything connected to the mains.",
     },
     lowVoltageSafety,
   ],

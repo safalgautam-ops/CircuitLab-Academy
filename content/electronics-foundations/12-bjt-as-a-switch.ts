@@ -72,7 +72,7 @@ export const bjtAsASwitch: LessonContent = {
     { type: "heading", text: "Designing the switch" },
     {
       type: "paragraph",
-      text: "For a switch you want the transistor fully off or fully on. Fully on means saturation: the collector-emitter voltage drops to a few tenths of a volt and the load gets nearly the whole supply. To be sure of saturation despite β varying, designers give the base about ten times less than β alone would suggest, in other words a forced β of 10. A load is placed between the supply and the collector, and the emitter goes to ground. This is called a low-side switch.",
+      text: "For a switch you want the transistor fully off or fully on. Fully on means saturation: the collector-emitter voltage drops to a few tenths of a volt and the load gets nearly the whole supply. To be sure of saturation despite β varying, designers size the base current as if β were only 10, even though a typical β is closer to 100. The base then gets about ten times more current than a typical β would need. This design choice is called a forced β of 10. Transistor datasheets give V_CE(sat) and V_BE(sat) measured at I_C/I_B = 10 for this reason, so check those values and the maximum collector current for your part. A load is placed between the supply and the collector, and the emitter goes to ground. This is called a low-side switch.",
     },
     {
       type: "reasoning",
@@ -97,7 +97,7 @@ export const bjtAsASwitch: LessonContent = {
     },
     {
       type: "paragraph",
-      text: "If the load is a relay coil or motor, add a flyback diode across it, as in the diodes lesson. Without it, the voltage spike at turn-off can destroy the transistor. A PNP transistor works the same way with all polarities reversed and is used as a high-side switch between the supply and the load.",
+      text: "If the load is a relay coil or motor, add a flyback diode across it, as in the diodes lesson. Without it, the voltage spike at turn-off can destroy the transistor. A PNP transistor works the same way with all polarities reversed and is used as a high-side switch between the supply and the load. A microcontroller pin can only turn a PNP off if the supply on its emitter is no higher than the pin's high voltage; with a 3.3 V pin and a 5 V load supply, the PNP never turns off, so a small NPN is added to drive its base.",
     },
     {
       type: "callout",

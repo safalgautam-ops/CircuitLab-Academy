@@ -34,7 +34,7 @@ export const mosfetSwitchingAndLevelShifting: LessonContent = {
     },
     {
       type: "paragraph",
-      text: "When choosing a MOSFET, check two numbers in the datasheet. The first is how fully it turns on at the gate voltage you have. A “logic-level” MOSFET is specified at low gate voltages such as 4.5 V or lower, while others need around 10 V and will only half turn on from a 3.3 V pin. The threshold voltage alone is not enough, because it is only where conduction starts. The second number is R_DS(on), the resistance when fully on at that gate voltage.",
+      text: "When choosing a MOSFET, check two numbers in the datasheet. The first is how fully it turns on at the gate voltage you have. A “logic-level” MOSFET is specified at lower gate voltages, while others need around 10 V and will only half turn on from a 3.3 V pin. Make sure R_DS(on) is specified at or below the gate voltage you actually have: a part rated at 4.5 V promises nothing at 3.3 V, and a pin's high voltage under load can be a little below its supply. The threshold voltage alone is not enough, because it is only where conduction starts. The second number is R_DS(on), the resistance when fully on at that gate voltage.",
     },
     {
       type: "reasoning",
@@ -50,7 +50,7 @@ export const mosfetSwitchingAndLevelShifting: LessonContent = {
       title: "How hot does the switch get?",
       problem: "A MOSFET with R_DS(on) = 0.05 Ω at your gate voltage carries a 2 A load. How much power does it dissipate, and how much voltage does the load lose? (0.05 Ω is an example. Use the datasheet value for your part.)",
       steps: ["P = I² · R_DS(on) = 2² × 0.05 = 0.2 W", "V_DS = I · R_DS(on) = 2 × 0.05 = 0.1 V"],
-      answer: "0.2 W of heat and a 0.1 V drop.",
+      answer: "0.2 W of heat and a 0.1 V drop. Datasheet R_DS(on) is usually given at 25 °C and rises as the MOSFET warms up, so check the datasheet's curve of R_DS(on) against temperature and allow some margin.",
     },
     {
       type: "paragraph",
@@ -59,7 +59,7 @@ export const mosfetSwitchingAndLevelShifting: LessonContent = {
     { type: "heading", text: "Level shifting" },
     {
       type: "paragraph",
-      text: "A device powered at 3.3 V should not see 5 V on its inputs, and a 5 V device may not reliably read 3.3 V as a high. When two sides of a bus run at different voltages you need a level shifter. For open-drain buses such as I²C, a single n-channel MOSFET does the job in both directions.",
+      text: "A device powered at 3.3 V should not see 5 V on its inputs unless its datasheet says the pin is 5 V tolerant, and a 5 V device may not reliably read 3.3 V as a high. When two sides of a bus run at different voltages you need a level shifter. For open-drain buses such as I²C, a single n-channel MOSFET does the job in both directions.",
     },
     {
       type: "diagram",
@@ -69,7 +69,7 @@ export const mosfetSwitchingAndLevelShifting: LessonContent = {
     },
     {
       type: "paragraph",
-      text: "When nobody drives the bus, the MOSFET's gate and source are both at 3.3 V, so V_GS is zero and it stays off. Each side is pulled up to its own supply. If the low-voltage side pulls its line low, V_GS rises to 3.3 V, the MOSFET turns on and pulls the high side low too. If the high side pulls low, the body diode pulls the low side down far enough that V_GS exceeds the threshold, the MOSFET turns on, and both sides go low. The circuit works for slow and medium-speed open-drain signals. Fast push-pull signals such as SPI usually need a dedicated level-translator chip.",
+      text: "When nobody drives the bus, the MOSFET's gate and source are both at 3.3 V, so V_GS is zero and it stays off. Each side is pulled up to its own supply. If the low-voltage side pulls its line low, V_GS rises to 3.3 V, the MOSFET turns on and pulls the high side low too. If the high side pulls low, the body diode pulls the low side down far enough that V_GS exceeds the threshold, the MOSFET turns on, and both sides go low. It needs a MOSFET whose threshold voltage V_GS(th) is well below the low-side supply; the Philips application note AN97055 suggests about 1 V below it, which is why boards use low-threshold parts such as the BSS138. The circuit works for slow and medium-speed open-drain signals. Fast push-pull signals such as SPI usually need a dedicated level-translator chip.",
     },
     {
       type: "callout",
@@ -79,7 +79,7 @@ export const mosfetSwitchingAndLevelShifting: LessonContent = {
     },
     lowVoltageSafety,
   ],
-  resources: [refs.semiconductorDevices, refs.sedraSmith, refs.malvino, tutorials.sf_bi_directional_logic_level_converter_hookup_guide, tutorials.sf_logic_levels, topicVideos.yt_rawUx0WYpDA, topicVideos.yt_FwdwzMTmcsU],
+  resources: [refs.semiconductorDevices, refs.sedraSmith, refs.malvino, refs.an97055, tutorials.sf_bi_directional_logic_level_converter_hookup_guide, tutorials.sf_logic_levels, topicVideos.yt_rawUx0WYpDA, topicVideos.yt_FwdwzMTmcsU],
   assessment: {
     title: "Checkpoint: MOSFET switching",
     passingPercent: 75,
