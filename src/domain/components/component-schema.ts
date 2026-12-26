@@ -19,6 +19,8 @@ export const componentCategories = [
   { id: "electromechanical", label: "Switches and relays" },
   { id: "power", label: "Power sources" },
   { id: "prototyping", label: "Prototyping and connectors" },
+  { id: "tools", label: "Test and debug tools" },
+  { id: "dev-board", label: "Development boards" },
 ] as const;
 
 export type ComponentCategory = (typeof componentCategories)[number]["id"];

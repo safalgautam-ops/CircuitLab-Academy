@@ -1,8 +1,10 @@
 import type { ComponentEntry } from "../../src/domain/components/component-schema";
+import { esp32Devkit, esp32s3Devkit, raspberryPiPico } from "./boards";
 import { aaCell, breadboard, coinCell, jumperWire, pinHeader, relay, tactileSwitch } from "./hardware";
 import { spiFlash, timer555, voltageRegulator } from "./integrated";
 import { ceramicCapacitor, crystal, electrolyticCapacitor, inductor, potentiometer, resistor } from "./passive";
 import { diode, led, mosfet, npnTransistor } from "./semiconductor";
+import { ch341aProgrammer, logicAnalyzer, multimeter, usbUartAdapter } from "./tools";
 
 /** The component catalog, in display order. */
 export const catalog: ComponentEntry[] = [
@@ -26,4 +28,11 @@ export const catalog: ComponentEntry[] = [
   breadboard,
   jumperWire,
   pinHeader,
+  multimeter,
+  usbUartAdapter,
+  ch341aProgrammer,
+  logicAnalyzer,
+  esp32Devkit,
+  esp32s3Devkit,
+  raspberryPiPico,
 ];
