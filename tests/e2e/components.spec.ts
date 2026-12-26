@@ -14,27 +14,41 @@ test.describe("component catalog", () => {
 
   test("searches by part number and filters by category", async ({ page }) => {
     await page.goto("/components");
-    await expect(page.getByText("20 components")).toBeVisible();
+    await expect(page.getByText("27 components")).toBeVisible();
 
     await page.getByRole("searchbox", { name: "Search components" }).fill("2N3904");
     await page.getByRole("button", { name: "Search" }).click();
     await expect(page).toHaveURL(/q=2N3904/);
     await expect(page.getByRole("heading", { level: 2, name: "NPN transistor" })).toBeVisible();
-    await expect(page.getByText("1 of 20 components")).toBeVisible();
+    await expect(page.getByText("1 of 27 components")).toBeVisible();
 
     await page.goto("/components");
     await page.getByRole("navigation", { name: "Filter by category" }).getByRole("link", { name: "Power sources" }).click();
     await expect(page).toHaveURL(/category=power/);
     await expect(page.getByRole("heading", { level: 2, name: "AA alkaline cell" })).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: "CR2032 coin cell" })).toBeVisible();
-    await expect(page.getByText("2 of 20 components")).toBeVisible();
+    await expect(page.getByText("2 of 27 components")).toBeVisible();
+  });
+
+  test("lists the test tools and development boards", async ({ page }) => {
+    await page.goto("/components");
+    await page.getByRole("navigation", { name: "Filter by category" }).getByRole("link", { name: "Development boards" }).click();
+    await expect(page).toHaveURL(/category=dev-board/);
+    await expect(page.getByRole("heading", { level: 2, name: "Raspberry Pi Pico" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "ESP32 dev board" })).toBeVisible();
+    await expect(page.getByText("3 of 27 components")).toBeVisible();
+
+    await page.goto("/components");
+    await page.getByRole("searchbox", { name: "Search components" }).fill("logic analyzer");
+    await page.getByRole("button", { name: "Search" }).click();
+    await expect(page.getByRole("heading", { level: 2, name: "Logic analyzer" })).toBeVisible();
   });
 
   test("shows a clear message when nothing matches", async ({ page }) => {
     await page.goto("/components?q=flux-capacitor");
     await expect(page.getByRole("heading", { name: "No components match" })).toBeVisible();
     await page.getByRole("link", { name: "Show all components" }).click();
-    await expect(page.getByText("20 components")).toBeVisible();
+    await expect(page.getByText("27 components")).toBeVisible();
   });
 
   test("detail page teaches each part, its pins and its sources", async ({ page }) => {
