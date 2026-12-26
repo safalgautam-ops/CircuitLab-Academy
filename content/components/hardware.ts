@@ -1,0 +1,246 @@
+import type { ComponentEntry } from "../../src/domain/components/component-schema";
+import { src } from "./sources";
+
+export const tactileSwitch: ComponentEntry = {
+  slug: "tactile-switch",
+  name: "Tactile push button",
+  category: "electromechanical",
+  summary: "A small momentary button that connects while pressed. Used for resets, menus and inputs.",
+  keywords: ["push button", "pushbutton", "tact switch", "momentary", "6x6", "B3F", "button", "debounce"],
+  reviewStatus: "draft",
+  examplePart: "Omron B3F, 6 × 6 mm through-hole tactile switch",
+  model: { kind: "tactile-switch" },
+  symbol: "push-button",
+  anatomy: [
+    { part: "actuator", name: "Plunger", description: "The part you press. It pushes down on a small domed metal disc inside, which snaps over with a click and bridges the contacts." },
+    { part: "housing", name: "Housing", description: "The plastic base holding the contacts and the snap dome." },
+    { part: "frame", name: "Metal cover", description: "A metal plate that holds the plunger and dome in place. Its side tabs clip it to the housing." },
+    { part: "legs-a", name: "Legs on one side (joined)", description: "The two legs that leave the same side of the switch are joined inside, so they are always connected. In Omron's drawing these are terminals 2 and 4." },
+    { part: "legs-b", name: "Legs on the other side (joined)", description: "These two legs are also joined to each other. Pressing the button connects this pair to the other pair. If you are not sure which legs pair up, check with a multimeter's continuity mode." },
+  ],
+  terminals: [
+    { name: "1 and 3", role: "One side, always joined", identify: "The two legs that leave the same side of the body." },
+    { name: "2 and 4", role: "Other side, always joined", identify: "The two legs on the opposite side. Pressing connects 1/3 to 2/4." },
+  ],
+  properties: [
+    { label: "Switch rating", value: "1 mA to 50 mA at 3 V to 24 V DC", basis: "datasheet", sourceId: "omron-b3f", note: "resistive load" },
+    { label: "Contact resistance", value: "100 mΩ maximum", basis: "datasheet", sourceId: "omron-b3f", note: "initial value" },
+    { label: "Size", value: "6 × 6 mm", basis: "datasheet", sourceId: "omron-b3f" },
+    { label: "Action", value: "Momentary, normally open", basis: "definition", note: "connects only while pressed" },
+  ],
+  blocks: [
+    { type: "heading", text: "What it does" },
+    { type: "paragraph", text: "A tactile switch is a normally open, momentary switch: it connects only while held down. It is rated for signal currents, not loads, so it is used as an input to a microcontroller or logic circuit rather than to switch a motor or lamp directly." },
+    { type: "paragraph", text: "To read it with a microcontroller, connect one side to an input pin and the other to ground, and enable a pull-up resistor. The pin reads high when released and low when pressed. Without the pull-up, the pin floats and reads random values." },
+    { type: "callout", tone: "info", title: "Contact bounce", text: "When the metal contacts meet, they bounce for a few milliseconds, so one press can look like several. Software usually ignores changes for a short time after the first one, which is called debouncing." },
+    { type: "callout", tone: "warning", title: "Common mistakes", text: "Placing the switch on a breadboard so both pins of a joined pair sit in the same strip, which means the button does nothing or is always on. Fit it across the centre gap. Forgetting the pull-up resistor." },
+  ],
+  sources: [src.omronB3f, src.sfButtons],
+  lessons: ["digital-signals-and-timing", "breadboards-and-prototyping"],
+  circuitLab: "planned",
+};
+
+export const relay: ComponentEntry = {
+  slug: "relay",
+  name: "Signal relay",
+  category: "electromechanical",
+  summary: "An electrically operated switch: a small coil current moves a separate set of contacts.",
+  keywords: ["relay", "SPDT", "coil", "COM", "NO", "NC", "sugar cube", "electromechanical", "isolation"],
+  reviewStatus: "draft",
+  examplePart: "5-pin, 5 V coil, SPDT \"sugar cube\" relay",
+  model: { kind: "relay", marking: "5VDC\nSPDT" },
+  symbol: "relay",
+  anatomy: [
+    { part: "case", name: "Sealed case", description: "Inside is a coil of wire around an iron core, a hinged iron armature, a spring and a set of contacts. When current flows through the coil, the core becomes a magnet and pulls the armature, which moves the common contact. The top usually shows the coil voltage and a pin diagram." },
+    { part: "pin-coil-1", name: "Coil pin", description: "One end of the coil. Coil and contacts are electrically separate, which is the point of a relay: a low-voltage circuit controls a separate circuit." },
+    { part: "pin-coil-2", name: "Coil pin", description: "The other end of the coil. Driving the coil takes more current than a microcontroller pin can give, so use a transistor, and always put a flyback diode across the coil." },
+    { part: "pin-com", name: "COM (common)", description: "The moving contact. It is connected to NC at rest and to NO while the coil is powered." },
+    { part: "pin-no", name: "NO (normally open)", description: "Connected to COM only while the coil is powered." },
+    { part: "pin-nc", name: "NC (normally closed)", description: "Connected to COM while the coil is off. It opens when the coil is powered." },
+  ],
+  terminals: [
+    { name: "Coil +", role: "Coil", identify: "Check the diagram on the case; coil pins have no polarity unless the relay has a built-in diode." },
+    { name: "Coil −", role: "Coil", identify: "The other coil pin." },
+    { name: "COM", role: "Common contact", identify: "Usually alone at one end. Layouts vary, so check the case or datasheet." },
+    { name: "NO", role: "Normally open", identify: "Shown open in the case diagram." },
+    { name: "NC", role: "Normally closed", identify: "Shown touching COM in the case diagram." },
+  ],
+  properties: [
+    { label: "Coil voltage", value: "5 V DC", basis: "definition", note: "printed on the case of this example" },
+    { label: "Coil current", value: "Varies", basis: "varies", note: "often tens of milliamps for this size; check the datasheet" },
+    { label: "Contact rating", value: "Varies", basis: "varies", note: "printed on the case; mains figures printed there are not an invitation to switch mains" },
+    { label: "Contact form", value: "SPDT (single pole, double throw)", basis: "definition" },
+  ],
+  blocks: [
+    { type: "heading", text: "What it does" },
+    { type: "paragraph", text: "A relay lets one circuit switch another without any electrical connection between them. The coil side is driven by your control circuit; the contact side behaves like a manual switch. Relays click, wear out after many operations and switch slowly compared with transistors, but they can switch AC or DC and fully isolate the two circuits." },
+    { type: "paragraph", text: "The pin layout in this model follows a common 5-pin arrangement, but relays differ. Before wiring, find the diagram on the case or in the datasheet, and confirm with a multimeter: with no power, COM and NC show continuity." },
+    { type: "callout", tone: "safety", title: "Do not switch mains", text: "Many small relays are printed with mains ratings such as 250 V AC. Mains wiring can kill and needs proper enclosures, spacing and training. In this course, switch only low-voltage loads such as an LED or a small DC motor." },
+    { type: "callout", tone: "warning", title: "Common mistakes", text: "Driving the coil straight from a microcontroller pin. Leaving out the flyback diode, so the coil's voltage spike damages the transistor. Assuming the pin layout without checking." },
+  ],
+  sources: [src.sfButtons],
+  lessons: ["magnetic-fields-and-induction", "diodes-in-practice", "bjt-as-a-switch"],
+  circuitLab: "not-planned",
+};
+
+export const aaCell: ComponentEntry = {
+  slug: "aa-battery",
+  name: "AA alkaline cell",
+  category: "power",
+  summary: "A common 1.5 V cell. Two or more in series make a safe, simple supply for learning.",
+  keywords: ["battery", "LR6", "alkaline", "1.5V", "AA", "cell", "power"],
+  reviewStatus: "draft",
+  examplePart: "AA (LR6) alkaline cell",
+  model: { kind: "battery-aa", marking: "AA  1.5 V" },
+  symbol: "battery",
+  anatomy: [
+    { part: "wrapper", name: "Label and can", description: "A steel can with a printed plastic label. Inside, a paste of manganese dioxide surrounds a zinc gel in an alkaline electrolyte. A chemical reaction between them pushes electrons out of the negative end." },
+    { part: "positive-terminal", name: "Positive terminal (+)", description: "The raised button at one end. Conventional current flows out of here, through your circuit, and back into the negative end." },
+    { part: "negative-terminal", name: "Negative terminal (−)", description: "The flat end. In a battery holder it presses against the spring." },
+  ],
+  terminals: [
+    { name: "+", role: "Positive", identify: "The end with the raised button." },
+    { name: "−", role: "Negative", identify: "The flat end." },
+  ],
+  properties: [
+    { label: "Nominal voltage", value: "1.5 V", basis: "reference", sourceId: "sparkfun-batteries", note: "about 1.6 V when new, falling as it discharges" },
+    { label: "Capacity", value: "Varies", basis: "varies", note: "depends strongly on the load current and cut-off voltage; check the manufacturer's discharge curves" },
+    { label: "Rechargeable", value: "No", basis: "definition", note: "alkaline cells are primary cells" },
+  ],
+  blocks: [
+    { type: "heading", text: "What it does" },
+    { type: "paragraph", text: "A cell turns chemical energy into electrical energy. Cells in series add their voltages: two AA cells make about 3 V, three make about 4.5 V. Cells in parallel share the current but keep the same voltage. A real cell has some internal resistance, so its voltage drops when it supplies a large current." },
+    { type: "callout", tone: "warning", title: "Common mistakes", text: "Mixing old and new cells, or different types, in one holder. Shorting a cell with a wire: even a 1.5 V cell can get the wire hot. Trying to recharge alkaline cells, which can leak or burst." },
+    { type: "callout", tone: "safety", title: "Battery safety", text: "Store cells so their terminals cannot touch metal objects. Remove cells from equipment that will not be used for a long time, because old cells can leak corrosive electrolyte." },
+  ],
+  sources: [src.sfBatteries, src.openstaxEmf],
+  lessons: ["batteries-and-power-sources", "voltage-current-resistance"],
+  circuitLab: "planned",
+};
+
+export const coinCell: ComponentEntry = {
+  slug: "coin-cell",
+  name: "CR2032 coin cell",
+  category: "power",
+  summary: "A flat 3 V lithium cell that keeps clocks and memory alive for years.",
+  keywords: ["coin cell", "button cell", "CR2032", "lithium", "3V", "RTC battery", "backup battery"],
+  reviewStatus: "draft",
+  examplePart: "CR2032 lithium manganese dioxide coin cell",
+  model: { kind: "battery-coin", marking: "+\nCR2032\n3V" },
+  symbol: "battery",
+  anatomy: [
+    { part: "positive-face", name: "Positive side (+)", description: "The large flat face printed with + and the part name. The side wall of the can is also positive." },
+    { part: "negative-face", name: "Negative side (−)", description: "The smaller raised face on the other side. Only this part is negative." },
+    { part: "gasket", name: "Insulating gasket", description: "A plastic ring that seals the cell and keeps the positive can and the negative cap apart. Touching both with one piece of metal shorts the cell." },
+  ],
+  terminals: [
+    { name: "+", role: "Positive", identify: "The large face with the writing, and the edge." },
+    { name: "−", role: "Negative", identify: "The smaller face." },
+  ],
+  properties: [
+    { label: "Nominal voltage", value: "3 V", basis: "reference", sourceId: "sparkfun-batteries" },
+    { label: "Size from the name", value: "20 mm diameter, 3.2 mm thick", basis: "definition", note: "in the code CR2032, 20 is the diameter in mm and 32 the thickness in tenths of a mm" },
+    { label: "Capacity", value: "Varies", basis: "varies", note: "check the manufacturer's datasheet; quoted at a light load" },
+  ],
+  blocks: [
+    { type: "heading", text: "What it does" },
+    { type: "paragraph", text: "A coin cell supplies small currents for a very long time. It keeps a real-time clock ticking and settings stored while the main power is off. It has quite a high internal resistance, so it cannot supply large currents; an LED straight across it glows only because the cell's own resistance limits the current, and the cell runs down quickly." },
+    { type: "callout", tone: "safety", title: "Keep away from children", text: "A swallowed coin cell can cause serious internal burns within hours. Store spares in their packaging, dispose of used cells safely, and seek medical help immediately if one may have been swallowed." },
+    { type: "callout", tone: "security", title: "On real boards", text: "A coin cell on a board often powers a real-time clock or battery-backed memory. In some devices that memory holds settings or secrets, so removing the cell can reset a configuration, and keeping it powered preserves data." },
+  ],
+  sources: [src.sfBatteries],
+  lessons: ["batteries-and-power-sources"],
+  circuitLab: "not-planned",
+};
+
+export const breadboard: ComponentEntry = {
+  slug: "breadboard",
+  name: "Solderless breadboard",
+  category: "prototyping",
+  summary: "A board of spring clips for building circuits without soldering.",
+  keywords: ["breadboard", "protoboard", "half size", "prototyping", "power rail", "terminal strip"],
+  reviewStatus: "draft",
+  examplePart: "Half-size breadboard, 30 rows",
+  model: { kind: "breadboard" },
+  symbol: null,
+  anatomy: [
+    { part: "terminal-strips", name: "Terminal strips", description: "The main area. Each short column of five holes, a to e or f to j, is one connection: anything plugged into the same column of five is joined. Neighbouring columns are not connected." },
+    { part: "power-rails", name: "Power rails", description: "The long rows along each edge, marked with red (+) and blue (−) lines. Each rail is joined along its length, so it can carry the supply and ground to every part of the board. On some boards the rails are split in the middle; check with a multimeter." },
+    { part: "center-gap", name: "Centre gap", description: "The channel down the middle separates the two halves. A DIP chip straddles it, so each of its pins gets its own column." },
+    { part: "spring-clips", name: "Spring clips", description: "Under each column of five holes is a springy metal clip that grips the leads you push in. The rails have long clips. The board is shown see-through so you can see them. Very thick leads stretch the clips and make them loose." },
+    { part: "labels", name: "Row and column labels", description: "Numbers and letters let you describe exactly where a part goes, for example a resistor from c10 to c15." },
+  ],
+  terminals: [],
+  properties: [
+    { label: "Hole spacing", value: "2.54 mm (0.1 in)", basis: "reference", sourceId: "sparkfun-breadboard", note: "matches DIP chips and pin headers" },
+    { label: "Holes joined per terminal strip", value: "5", basis: "reference", sourceId: "sparkfun-breadboard" },
+    { label: "Current and voltage limits", value: "Varies", basis: "varies", note: "breadboards are for small, low-voltage circuits; check the maker's rating" },
+  ],
+  blocks: [
+    { type: "heading", text: "How to use it" },
+    { type: "list", style: "numbered", items: ["Connect the supply to one red rail and ground to the blue rail next to it.", "Plug chips across the centre gap.", "Put each part's leads in different columns, and join parts by sharing a column.", "Use short jumper wires, and keep the layout neat so you can follow it later."] },
+    { type: "callout", tone: "warning", title: "Common mistakes", text: "Placing both leads of a part in the same column, which shorts it out. Assuming the rails run the full length when they are split. Pushing in leads that are too thick. Building circuits that carry large currents or high voltages." },
+  ],
+  sources: [src.sfBreadboard],
+  lessons: ["breadboards-and-prototyping"],
+  circuitLab: "planned",
+};
+
+export const jumperWire: ComponentEntry = {
+  slug: "jumper-wire",
+  name: "Jumper wire",
+  category: "prototyping",
+  summary: "A short wire with pins on its ends for connecting points on a breadboard or header.",
+  keywords: ["jumper", "dupont", "male to male", "wire", "breadboard wire", "lead"],
+  reviewStatus: "draft",
+  examplePart: "Male-to-male jumper wire",
+  model: { kind: "jumper-wire", tint: "#e0442c" },
+  symbol: null,
+  anatomy: [
+    { part: "insulation", name: "Insulated wire", description: "Flexible stranded copper wire in a plastic insulation. The colour has no electrical meaning, but a habit such as red for supply and black for ground makes circuits much easier to check." },
+    { part: "housing", name: "Plastic housing", description: "A plastic shell around the crimped metal contact. It gives you something to grip and stops neighbouring pins touching." },
+    { part: "pin", name: "Male pin", description: "A square metal pin sized for breadboard holes and 2.54 mm female headers. Female ends have a socket instead, for plugging onto header pins." },
+  ],
+  terminals: [{ name: "Ends", role: "Both ends are the same connection", identify: "The wire has no polarity." }],
+  properties: [
+    { label: "Wire gauge and length", value: "Varies", basis: "varies" },
+    { label: "Current rating", value: "Varies", basis: "varies", note: "thin jumpers are for signals and small currents" },
+  ],
+  blocks: [
+    { type: "paragraph", text: "Jumper wires connect points on a breadboard, and connect a breadboard to boards with pin headers, such as a microcontroller board or a debug header on a device. Male-to-male suits breadboards; male-to-female and female-to-female are used with header pins." },
+    { type: "callout", tone: "warning", title: "Common mistakes", text: "A broken strand inside a cheap jumper can cause an intermittent connection that is hard to find. If a circuit acts strangely, test suspect wires with a multimeter's continuity mode." },
+  ],
+  sources: [src.sfBreadboard, src.sfConnectors],
+  lessons: ["breadboards-and-prototyping"],
+  circuitLab: "planned",
+};
+
+export const pinHeader: ComponentEntry = {
+  slug: "pin-header",
+  name: "Pin header",
+  category: "prototyping",
+  summary: "A row of 2.54 mm pins soldered to a board so jumper wires and modules can plug in.",
+  keywords: ["header", "pin header", "male header", "2.54mm", "0.1 inch", "UART header", "connector"],
+  reviewStatus: "draft",
+  examplePart: "1 × 8 male pin header, 2.54 mm pitch",
+  model: { kind: "pin-header" },
+  symbol: "connector",
+  anatomy: [
+    { part: "carrier", name: "Plastic carrier", description: "Holds the pins at exactly 2.54 mm spacing. Strips can be snapped to any length." },
+    { part: "mating-pins", name: "Mating pins", description: "The long side, for plugging in female jumpers or a module's socket." },
+    { part: "solder-tails", name: "Solder tails", description: "The short side goes through the board and is soldered. Solder one pin first, check the header is straight, then solder the rest." },
+  ],
+  terminals: [{ name: "Pins 1 to 8", role: "Independent connections", identify: "Each pin is separate. Boards usually mark pin 1 with a square pad or a printed 1." }],
+  properties: [
+    { label: "Pitch", value: "2.54 mm (0.1 in)", basis: "definition", note: "part of the name of this header type" },
+    { label: "Current rating and plating", value: "Varies", basis: "varies", note: "check the maker's datasheet" },
+  ],
+  blocks: [
+    { type: "paragraph", text: "Headers turn a row of holes on a board into a connector. Breakout boards and microcontroller boards come with headers so they can plug into a breadboard." },
+    { type: "callout", tone: "security", title: "On real boards", text: "A row of three or four unpopulated holes near a device's processor is often a debug serial port (UART), and five to twenty holes may be JTAG or SWD. Soldering a header there and connecting a USB-to-serial adapter at the right voltage is often the first step in hardware analysis. Identify ground and the voltage level with a multimeter first, and only work on devices you own or may test." },
+    { type: "callout", tone: "warning", title: "Common mistakes", text: "Soldering the header on the wrong side of the board. Soldering all pins before checking it sits straight." },
+  ],
+  sources: [src.sfConnectors, src.sfSoldering],
+  lessons: ["soldering-and-desoldering", "breadboards-and-prototyping"],
+  circuitLab: "not-planned",
+};
