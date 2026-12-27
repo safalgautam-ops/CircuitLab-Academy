@@ -40,6 +40,15 @@ import { solderingAndDesoldering } from "./electronics-foundations/38-soldering-
 import { esdProtection } from "./electronics-foundations/39-esd-protection";
 import { troubleshooting } from "./electronics-foundations/40-troubleshooting";
 import { readingDatasheets } from "./electronics-foundations/41-reading-datasheets";
+// Path 01: Embedded C Programming
+import { whyCForEmbedded } from "./embedded-c/01-why-c-for-embedded";
+import { theBuildProcess } from "./embedded-c/02-the-build-process";
+import { programStructureAndStorage } from "./embedded-c/03-program-structure-and-storage";
+import { fixedWidthIntegerTypes } from "./embedded-c/04-fixed-width-integer-types";
+import { operatorsAndIntegerPromotion } from "./embedded-c/05-operators-and-integer-promotion";
+import { controlFlowInEmbeddedC } from "./embedded-c/06-control-flow-in-embedded-c";
+import { toolchainOnArchLinux } from "./embedded-c/07-toolchain-on-arch-linux";
+import { makeAndReproducibleBuilds } from "./embedded-c/08-make-and-reproducible-builds";
 
 /**
  * Authored curriculum. Validated with `curriculumSchema` and
@@ -152,14 +161,36 @@ export const curriculum: CurriculumContent = {
     {
       slug: "embedded-c-programming",
       title: "Embedded C Programming",
-      summary: "C for microcontrollers: memory, registers, pointers, bit manipulation, bitwise operations and peripherals.",
-      status: "planned",
-      courses: [],
+      summary: "C for microcontrollers: the toolchain, data types, memory, pointers, bit manipulation, registers and peripherals. Builds on Electronics Foundations.",
+      status: "available",
+      courses: [
+        {
+          slug: "c-for-embedded-development",
+          title: "C Programming for Embedded Development",
+          summary: "The foundations of C as used on microcontrollers: why C, how a build works, program structure, integer types, conversions, control flow, and a working Linux toolchain.",
+          modules: [
+            {
+              slug: "source-to-program",
+              title: "From source code to a running program",
+              lessons: [whyCForEmbedded, theBuildProcess, programStructureAndStorage],
+            },
+            {
+              slug: "data-types-and-operations",
+              title: "Data, types and operations",
+              lessons: [fixedWidthIntegerTypes, operatorsAndIntegerPromotion, controlFlowInEmbeddedC],
+            },
+            {
+              slug: "building-on-linux",
+              title: "Building and running C on Linux",
+              lessons: [toolchainOnArchLinux, makeAndReproducibleBuilds],
+            },
+          ],
+        },
+      ],
       outline: [
-        { title: "C essentials for small systems", topics: ["Compiling, linking and the build process", "Fixed-width integer types from stdint.h", "Functions, scope and storage duration", "Header files and modules"] },
-        { title: "Memory and pointers", topics: ["Stack, heap and static memory", "Pointers and pointer arithmetic", "Arrays, strings and buffers", "Structs, unions and memory layout"] },
-        { title: "Bits and registers", topics: ["Bitwise AND, OR, XOR, NOT and shifts", "Setting, clearing and testing bits", "Memory-mapped registers and volatile", "Bit fields and masks"] },
-        { title: "Writing firmware", topics: ["The super loop and state machines", "Interrupt service routines and shared data", "Writing a simple peripheral driver", "Defensive C: overflows and undefined behaviour"] },
+        { title: "Memory, Pointers and Low-Level Programming", topics: ["Stack, heap and static memory", "Pointers and pointer arithmetic", "Arrays, strings and buffers", "Structs, unions and memory layout"] },
+        { title: "Embedded C and Hardware Register Programming", topics: ["Bitwise operators and masks", "Setting, clearing and testing bits", "Memory-mapped registers and volatile", "Writing a simple GPIO driver"] },
+        { title: "Advanced Embedded C and Real-Time Programming", topics: ["Interrupts and shared data", "Timers, PWM and ADC in C", "DMA and watchdogs", "RTOS fundamentals"] },
       ],
     },
     {
