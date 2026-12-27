@@ -52,6 +52,10 @@ import { makeAndReproducibleBuilds } from "./embedded-c/08-make-and-reproducible
 import { memoryMapOfACProgram } from "./embedded-c/09-memory-map-of-a-c-program";
 import { theStackAndFunctionCalls } from "./embedded-c/10-the-stack-and-function-calls";
 import { heapAndDynamicMemory } from "./embedded-c/11-heap-and-dynamic-memory";
+import { pointersAndAddresses } from "./embedded-c/12-pointers-and-addresses";
+import { pointerArithmeticAndArrays } from "./embedded-c/13-pointer-arithmetic-and-arrays";
+import { stringsAndBuffers } from "./embedded-c/14-strings-and-buffers";
+import { constAndFunctionPointers } from "./embedded-c/15-const-and-function-pointers";
 
 /**
  * Authored curriculum. Validated with `curriculumSchema` and
@@ -198,6 +202,11 @@ export const curriculum: CurriculumContent = {
               slug: "memory-layout",
               title: "Memory layout",
               lessons: [memoryMapOfACProgram, theStackAndFunctionCalls, heapAndDynamicMemory],
+            },
+            {
+              slug: "pointers",
+              title: "Pointers",
+              lessons: [pointersAndAddresses, pointerArithmeticAndArrays, stringsAndBuffers, constAndFunctionPointers],
             },
           ],
         },
