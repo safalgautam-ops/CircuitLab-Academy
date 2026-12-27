@@ -49,6 +49,9 @@ import { operatorsAndIntegerPromotion } from "./embedded-c/05-operators-and-inte
 import { controlFlowInEmbeddedC } from "./embedded-c/06-control-flow-in-embedded-c";
 import { toolchainOnArchLinux } from "./embedded-c/07-toolchain-on-arch-linux";
 import { makeAndReproducibleBuilds } from "./embedded-c/08-make-and-reproducible-builds";
+import { memoryMapOfACProgram } from "./embedded-c/09-memory-map-of-a-c-program";
+import { theStackAndFunctionCalls } from "./embedded-c/10-the-stack-and-function-calls";
+import { heapAndDynamicMemory } from "./embedded-c/11-heap-and-dynamic-memory";
 
 /**
  * Authored curriculum. Validated with `curriculumSchema` and
@@ -186,9 +189,20 @@ export const curriculum: CurriculumContent = {
             },
           ],
         },
+        {
+          slug: "memory-pointers-and-low-level",
+          title: "Memory, Pointers and Low-Level Programming",
+          summary: "How a C program uses flash and RAM, how the stack and heap work, and how pointers, arrays, strings and structs map onto real memory.",
+          modules: [
+            {
+              slug: "memory-layout",
+              title: "Memory layout",
+              lessons: [memoryMapOfACProgram, theStackAndFunctionCalls, heapAndDynamicMemory],
+            },
+          ],
+        },
       ],
       outline: [
-        { title: "Memory, Pointers and Low-Level Programming", topics: ["Stack, heap and static memory", "Pointers and pointer arithmetic", "Arrays, strings and buffers", "Structs, unions and memory layout"] },
         { title: "Embedded C and Hardware Register Programming", topics: ["Bitwise operators and masks", "Setting, clearing and testing bits", "Memory-mapped registers and volatile", "Writing a simple GPIO driver"] },
         { title: "Advanced Embedded C and Real-Time Programming", topics: ["Interrupts and shared data", "Timers, PWM and ADC in C", "DMA and watchdogs", "RTOS fundamentals"] },
       ],

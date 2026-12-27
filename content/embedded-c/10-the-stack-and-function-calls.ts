@@ -1,0 +1,92 @@
+import type { LessonContent } from "../../src/domain/learning/content-schema";
+import { ref } from "./shared";
+
+export const theStackAndFunctionCalls: LessonContent = {
+  slug: "the-stack-and-function-calls",
+  title: "The stack and function calls",
+  summary: "How the stack holds local variables and return addresses, why it grows and shrinks with every call, how it overflows on a small chip, and how to measure stack use with GCC.",
+  estimatedMinutes: 28,
+  reviewStatus: "draft",
+  objectives: [
+    "Explain what a stack frame contains and how the stack pointer moves during calls.",
+    "Explain why returning the address of a local variable is a bug.",
+    "Measure a function's stack use with -fstack-usage and reason about stack overflow on a microcontroller.",
+  ],
+  prerequisites: ["memory-map-of-a-c-program"],
+  blocks: [
+    { type: "heading", text: "Why there is a stack" },
+    { type: "paragraph", text: "When a function is called, it needs somewhere to keep its local variables, and the processor needs to remember where to go back to when the function finishes. Functions call other functions, which call others, and each must return in reverse order. A stack is the natural shape for this: the last thing put on is the first thing taken off. Every C function call pushes a little block of memory onto the stack and pops it off on return. It is fast and automatic, but it is also limited in size, and on a microcontroller running out of stack is one of the most common causes of mysterious crashes." },
+    { type: "key-terms", terms: [
+      { term: "Stack", meaning: "A region of RAM used last-in, first-out for function calls: local variables, saved registers and return addresses." },
+      { term: "Stack pointer (SP)", meaning: "A processor register holding the address of the top of the stack. On Arm Cortex-M it is register R13." },
+      { term: "Stack frame", meaning: "The block of stack one function call uses: its locals, saved registers and return information." },
+      { term: "Link register (LR)", meaning: "On Arm, register R14, which holds the return address when a function is called. It is saved to the stack if the function calls another." },
+      { term: "Stack overflow", meaning: "Using more stack than was set aside, so the stack runs into other memory such as .bss or the heap." },
+      { term: "Automatic storage", meaning: "The C term for locals: they exist only while their block runs and vanish when it returns." },
+    ] },
+    { type: "heading", text: "What happens during a call" },
+    { type: "paragraph", text: "On Arm Cortex-M, as on most processors, the stack starts at a high address and grows towards lower addresses. The RP2350 datasheet describes the Cortex-M33's MSPLIM and PSPLIM registers as limiting how far the stack pointers can descend, which tells you the direction. When a function is called, the processor saves the return address, the function moves the stack pointer down to make room for its frame, and its locals live in that space. When it returns, the stack pointer moves back up, and that memory is free for the next call to reuse." },
+    { type: "list", style: "numbered", items: [
+      "main() is running with its own frame on the stack.",
+      "main() calls read_sensor(). The return address is recorded (in LR on Arm, saved to the stack if needed).",
+      "read_sensor() moves SP down to make room for its locals: a new frame sits below main()'s frame.",
+      "read_sensor() returns: SP moves back up, the frame is abandoned, execution continues in main() at the return address.",
+      "The bytes of the old frame are still in RAM, but they now belong to whichever function is called next.",
+    ] },
+    { type: "heading", text: "The classic bug: returning the address of a local" },
+    { type: "paragraph", text: "Because a local variable's memory is abandoned when its function returns, a pointer to it becomes a dangling pointer the moment the function ends. The next function call will reuse that stack space and overwrite the data. GCC recognises the simplest form of this mistake and warns about it by default." },
+    { type: "code", language: "c", filename: "dangling.c", code: "#include <stdint.h>\n\nuint8_t *make_buffer(void) {\n    uint8_t buf[16];\n    return buf;  // GCC warns here (-Wreturn-local-addr)\n}\n\n/* Fixes: let the caller own the memory, or use static storage. */\nvoid fill_buffer(uint8_t *out, uint32_t len) {\n    for (uint32_t i = 0; i < len; i++) {\n        out[i] = 0;\n    }\n}\n", caption: "buf disappears when make_buffer returns, so the returned pointer points at reused stack. GCC says: function returns address of local variable. The usual fix is for the caller to provide the buffer." },
+    { type: "heading", text: "Measuring stack use" },
+    { type: "paragraph", text: "You cannot add more stack at run time on a microcontroller: the size is fixed by the linker script. So you need to know how much each function uses. GCC can tell you: the -fstack-usage option writes a .su file listing every function's frame size, and 'static' means the size is fixed and known at compile time." },
+    { type: "code", language: "c", filename: "stack.c", code: "#include <stdint.h>\n\nuint32_t sum_small(void) {\n    uint32_t values[4] = {1, 2, 3, 4};\n    uint32_t total = 0;\n    for (int i = 0; i < 4; i++) total += values[i];\n    return total;\n}\n\nuint32_t sum_big(void) {\n    uint32_t values[256] = {0};\n    values[0] = 1;\n    uint32_t total = 0;\n    for (int i = 0; i < 256; i++) total += values[i];\n    return total;\n}\n", caption: "Two functions that differ only in the size of a local array." },
+    { type: "code", language: "bash", filename: "terminal", code: "$ gcc -std=c11 -Wall -Wextra -O0 -fstack-usage -c stack.c -o stack.o\n$ cat stack.su\nstack.c:3:10:sum_small\t64\tstatic\nstack.c:10:10:sum_big\t1072\tstatic\n", caption: "A real run on x86-64. The 256-word array costs over a kilobyte of stack. Numbers for an Arm build differ (different registers and calling rules), so measure with the cross-compiler for real firmware." },
+    { type: "callout", tone: "info", title: "Worst-case stack is a chain, not one function", text: "The stack needed at the deepest point is the sum of every frame in the longest chain of calls, plus whatever an interrupt pushes when it arrives at that moment. So a small function called from deep inside a big one can be what tips the stack over. Tools build a call graph from the .su files to find that worst path." },
+    { type: "heading", text: "When the stack overflows" },
+    { type: "paragraph", text: "On a PC, a runaway stack hits a guard page and the operating system kills the program with a segmentation fault. A bare-metal microcontroller usually has no such guard: the stack simply grows down into whatever sits below it, often .bss variables or the heap, and quietly overwrites them. The symptoms are strange: a variable changes by itself, or the device resets now and then. The Cortex-M33 in the RP2350 adds stack limit registers (MSPLIM and PSPLIM) that can catch the stack passing a set limit, but they only help if the firmware sets them up." },
+    { type: "code", language: "bash", filename: "terminal", code: "$ cat deep.c\n# a function that calls itself forever, with a 256-byte local each time\n$ gcc -std=c11 -Wall -O0 deep.c -o deep\ndeep.c:3:17: warning: infinite recursion detected [-Winfinite-recursion]\n$ ./deep; echo \"exit code $?\"\nexit code 139\n", caption: "On Linux the runaway stack is caught and the program dies with signal 11 (segmentation fault), shown as exit code 139. A bare-metal chip would instead corrupt memory silently." },
+    { type: "reasoning", title: "How to size a stack", points: [
+      { claim: "Each call adds its frame size.", explanation: "The deepest chain of calls determines peak use: add the frame sizes along that chain, which -fstack-usage reports per function." },
+      { claim: "Interrupts borrow the same stack.", explanation: "An interrupt can arrive at the deepest moment and push its own frame on top, so its size must be added to the worst case." },
+      { claim: "Leave a safety margin.", explanation: "Estimates miss library calls and compiler changes, so firmware reserves extra stack beyond the measured worst case." },
+    ] },
+    { type: "worked-example", title: "Will this call chain fit?", problem: "Firmware reserves 2048 bytes of stack. The deepest call chain is main() (96 bytes) calling process_packet() (640 bytes) calling crc32() (48 bytes). An interrupt handler that can arrive at any time uses 160 bytes, including the registers the processor saves automatically. Is there enough stack, and what is the margin?", steps: [
+      "Peak normal use is the sum along the chain: 96 + 640 + 48 = 784 bytes.",
+      "Add the interrupt arriving at that moment: 784 + 160 = 944 bytes.",
+      "Compare with the reservation: 2048 - 944 = 1104 bytes left over.",
+      "That is a margin of more than half the stack, which is comfortable.",
+    ], answer: "It fits: the worst case is about 944 bytes of 2048, leaving about 1104 bytes of margin. If process_packet() gained a 1.5 kB local buffer, the same sum would exceed 2048 and the stack would overflow into other RAM." },
+    { type: "callout", tone: "warning", title: "Common mistakes", text: "Returning or storing a pointer to a local variable. Putting large arrays inside functions on a small chip, where they eat the stack; make big buffers static or global instead so their cost shows in .bss. Using recursion without a hard depth limit. Forgetting that interrupts share the stack." },
+    { type: "callout", tone: "security", title: "Why this matters for security", text: "Stack frames hold return addresses right next to local buffers. If a program copies more data into a local buffer than it can hold, the extra bytes overwrite the saved return address, and the function returns to the wrong place. This is the classic stack buffer overflow (CWE-121), still one of the most common firmware vulnerabilities. The next module on pointers and buffers builds directly on this picture." },
+    { type: "heading", text: "Key takeaways" },
+    { type: "list", style: "bullet", items: [
+      "Each function call pushes a stack frame holding its locals and return information; returning pops it.",
+      "The Cortex-M stack grows downward from a high address, using the stack pointer in R13.",
+      "Never return a pointer to a local variable; its memory is reused after the function returns.",
+      "Measure stack use with -fstack-usage and size the stack for the deepest call chain plus interrupts.",
+      "On bare metal, stack overflow silently corrupts memory instead of crashing cleanly.",
+    ] },
+  ],
+  resources: [ref.rp2350Datasheet, ref.gccManual, ref.cwe(121, "Stack-based Buffer Overflow"), ref.knr],
+  assessment: {
+    title: "Checkpoint: the stack",
+    passingPercent: 67,
+    questions: [
+      { id: "dangling", type: "single-choice", prompt: "Why is returning the address of a local array a bug?", options: [
+        { id: "a", text: "The array's stack memory is reused after the function returns, so the pointer dangles" },
+        { id: "b", text: "Arrays cannot be returned in C" },
+        { id: "c", text: "It makes the program slower" },
+      ], correctOptionId: "a", explanation: "The local's frame is abandoned on return, and the next call overwrites it." },
+      { id: "sum", type: "numeric", prompt: "A call chain uses frames of 120, 300 and 80 bytes, and an interrupt can add 200 bytes at any moment. What is the worst-case stack use?", unit: "bytes", answer: 700, relativeTolerance: 0, explanation: "120 + 300 + 80 = 500 for the chain, plus 200 for the interrupt = 700 bytes." },
+      { id: "overflow", type: "single-choice", prompt: "What usually happens when the stack overflows on a bare-metal microcontroller with no stack limit set up?", options: [
+        { id: "a", text: "The operating system shows an error message" },
+        { id: "b", text: "The stack silently overwrites other RAM, causing strange bugs or resets" },
+        { id: "c", text: "The chip automatically allocates more stack" },
+      ], correctOptionId: "b", explanation: "Without a guard or a configured stack limit, the stack grows into other data and corrupts it." },
+      { id: "su", type: "single-choice", prompt: "What does gcc -fstack-usage produce?", options: [
+        { id: "a", text: "A .su file listing each function's stack frame size" },
+        { id: "b", text: "A faster program" },
+        { id: "c", text: "A map of the heap" },
+      ], correctOptionId: "a", explanation: "The .su file reports per-function stack use, the input for worst-case stack analysis." },
+    ],
+  },
+};
