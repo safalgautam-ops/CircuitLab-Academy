@@ -56,6 +56,9 @@ import { pointersAndAddresses } from "./embedded-c/12-pointers-and-addresses";
 import { pointerArithmeticAndArrays } from "./embedded-c/13-pointer-arithmetic-and-arrays";
 import { stringsAndBuffers } from "./embedded-c/14-strings-and-buffers";
 import { constAndFunctionPointers } from "./embedded-c/15-const-and-function-pointers";
+import { structsAndMemoryLayout } from "./embedded-c/16-structs-and-memory-layout";
+import { unionsEndiannessAndSerialisation } from "./embedded-c/17-unions-endianness-and-serialisation";
+import { memoryBugsWithSanitizersLab } from "./embedded-c/18-memory-bugs-with-sanitizers-lab";
 
 /**
  * Authored curriculum. Validated with `curriculumSchema` and
@@ -207,6 +210,11 @@ export const curriculum: CurriculumContent = {
               slug: "pointers",
               title: "Pointers",
               lessons: [pointersAndAddresses, pointerArithmeticAndArrays, stringsAndBuffers, constAndFunctionPointers],
+            },
+            {
+              slug: "data-layout",
+              title: "Data layout and memory safety",
+              lessons: [structsAndMemoryLayout, unionsEndiannessAndSerialisation, memoryBugsWithSanitizersLab],
             },
           ],
         },
