@@ -1,5 +1,6 @@
 import type { ComponentEntry } from "../../src/domain/components/component-schema";
 import { esp32Devkit, esp32s3Devkit, raspberryPiPico } from "./boards";
+import { ldr, oledSsd1306, raspberryPiPico2W, rfidRc522, solderingIron } from "./kit";
 import { aaCell, breadboard, coinCell, jumperWire, pinHeader, relay, tactileSwitch } from "./hardware";
 import { spiFlash, timer555, voltageRegulator } from "./integrated";
 import { ceramicCapacitor, crystal, electrolyticCapacitor, inductor, potentiometer, resistor } from "./passive";
@@ -35,4 +36,9 @@ export const catalog: ComponentEntry[] = [
   esp32Devkit,
   esp32s3Devkit,
   raspberryPiPico,
+  raspberryPiPico2W,
+  ldr,
+  rfidRc522,
+  oledSsd1306,
+  solderingIron,
 ];

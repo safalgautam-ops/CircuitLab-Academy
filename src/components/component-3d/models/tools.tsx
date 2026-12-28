@@ -480,3 +480,73 @@ export function LogicAnalyzerModel({ model }: { model: ComponentModel }) {
     </group>
   );
 }
+
+/* ---------- Soldering iron in its stand ---------- */
+
+export function SolderingIronModel({ model }: { model: ComponentModel }) {
+  /* The iron lies along +x, tip end raised slightly as it rests in the coil holder. */
+  const coil = useMemo(() => {
+    const pts: V3[] = [];
+    for (let i = 0; i <= 260; i++) {
+      const t = i / 260;
+      const a = t * Math.PI * 2 * 9;
+      pts.push([-10 + t * 46, 22 + Math.cos(a) * 7, Math.sin(a) * 7]);
+    }
+    return pts;
+  }, []);
+  return (
+    <group>
+      <Part id="stand">
+        <RoundedBox args={[90, 6, 46]} radius={2} smoothness={3} position={[0, 3, 0]} castShadow receiveShadow>
+          <meshStandardMaterial color="#2b2d31" metalness={0.4} roughness={0.5} />
+        </RoundedBox>
+        <SmoothWire points={coil} radius={0.6} segments={900}>
+          <PlatedMaterial roughness={0.3} />
+        </SmoothWire>
+        <mesh position={[-12, 14, 0]} castShadow>
+          <cylinderGeometry args={[1.2, 1.2, 18, 12]} />
+          <PlatedMaterial roughness={0.35} />
+        </mesh>
+      </Part>
+      <Part id="brass-wool">
+        <mesh position={[-30, 9, 12]} castShadow>
+          <cylinderGeometry args={[10, 10, 8, 32, 1, true]} />
+          <PlatedMaterial roughness={0.3} />
+        </mesh>
+        <mesh position={[-30, 11, 12]}>
+          <sphereGeometry args={[8.5, 16, 12]} />
+          <meshStandardMaterial color="#c9a14a" metalness={0.9} roughness={0.75} wireframe />
+        </mesh>
+      </Part>
+      <group position={[0, 22, 0]} rotation={[0, 0, 0.08]}>
+        <Part id="tip">
+          <mesh position={[60, 0, 0]} rotation={[0, 0, -Math.PI / 2]} castShadow>
+            <cylinderGeometry args={[0.35, 2.2, 18, 24]} />
+            <meshStandardMaterial color="#7d8187" metalness={1} roughness={0.35} />
+          </mesh>
+        </Part>
+        <Part id="heater-barrel">
+          <mesh position={[38, 0, 0]} rotation={[0, 0, -Math.PI / 2]} castShadow>
+            <cylinderGeometry args={[3.2, 3.2, 28, 32]} />
+            <meshStandardMaterial color="#b9bdc2" metalness={1} roughness={0.25} />
+          </mesh>
+        </Part>
+        <Part id="grip">
+          <mesh position={[10, 0, 0]} rotation={[0, 0, -Math.PI / 2]} castShadow>
+            <cylinderGeometry args={[5.2, 4.6, 34, 32]} />
+            <MouldMaterial color={model.tint ?? "#1c1c1f"} roughness={0.85} />
+          </mesh>
+          <mesh position={[-14, 0, 0]} rotation={[0, 0, -Math.PI / 2]} castShadow>
+            <cylinderGeometry args={[3.6, 5.2, 14, 32]} />
+            <MouldMaterial color="#c0262d" roughness={0.6} />
+          </mesh>
+        </Part>
+      </group>
+      <Part id="cable">
+        <SmoothWire points={[[-22, 21, 0], [-38, 19, 0], [-50, 8, -14], [-56, 3, -26], [-62, 2, -40]]} radius={1.8} segments={80}>
+          <MouldMaterial color="#141416" roughness={0.6} />
+        </SmoothWire>
+      </Part>
+    </group>
+  );
+}

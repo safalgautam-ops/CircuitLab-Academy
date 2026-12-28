@@ -254,3 +254,108 @@ export function PicoModel({ model }: { model: ComponentModel }) {
     </group>
   );
 }
+
+/* ---------- Raspberry Pi Pico 2 W ---------- */
+
+export function Pico2WModel({ model }: { model: ComponentModel }) {
+  const W = 51;
+  const D = 21;
+  const top = PCB_T;
+  const rowZ = 8.89;
+  const xs = useMemo(() => Array.from({ length: 20 }, (_, i) => -((19 / 2) * PITCH) + i * PITCH), []);
+  const pads = useMemo<V3[]>(() => xs.flatMap((x) => [[x, top + 0.02, D / 2 - 1.1] as V3, [x, top + 0.02, -D / 2 + 1.1] as V3]), [xs, top]);
+  const castellations = useMemo<V3[]>(() => xs.flatMap((x) => [[x, top / 2, D / 2] as V3, [x, top / 2, -D / 2] as V3]), [xs, top]);
+  const passives = useMemo<V3[]>(() => [[-11, top, 3.5], [-9, top, -4.5], [-4, top, 5], [3, top, -5.5], [6, top, 5.5], [-15, top, 4]], [top]);
+  return (
+    <group>
+      <Part id="pcb">
+        <Board
+          size={[W, D]}
+          top={top}
+          color={model.tint ?? "#1b6a3a"}
+          radius={0.6}
+          silk={(ctx, w) => {
+            silkText(ctx, w, W, "Raspberry Pi Pico 2 W", 2, 7.4, 1.3);
+            silkText(ctx, w, W, "1", -24.2, 6.4, 1.1);
+            silkText(ctx, w, W, "40", -24.2, -6.4, 1.1);
+            silkText(ctx, w, W, "BOOTSEL", -14, -5.6, 0.9);
+            silkText(ctx, w, W, "DEBUG", 6.2, -3.6, 0.8);
+          }}
+        />
+      </Part>
+      <Part id="castellated-pins">
+        <BoxInstances positions={pads} size={[1.6, 0.05, 2.2]}>
+          <GoldMaterial />
+        </BoxInstances>
+        {castellations.map((p, i) => (
+          <mesh key={i} position={p}>
+            <cylinderGeometry args={[0.55, 0.55, top + 0.06, 16, 1, true]} />
+            <meshStandardMaterial color="#e2b65a" metalness={1} roughness={0.25} side={2} />
+          </mesh>
+        ))}
+        {xs.flatMap((x) =>
+          [rowZ, -rowZ].map((z) => (
+            <mesh key={`${x}-${z}`} position={[x, top + 0.04, z]} rotation={[-Math.PI / 2, 0, 0]}>
+              <ringGeometry args={[0.5, 0.85, 20]} />
+              <meshStandardMaterial color="#e2b65a" metalness={1} roughness={0.25} polygonOffset polygonOffsetFactor={-2} />
+            </mesh>
+          )),
+        )}
+      </Part>
+      <Part id="rp2350">
+        <Chip size={[7, 0.9, 7]} position={[-1, top, 0]} marking={["RP2350A", "RP2350"]} />
+      </Part>
+      <Part id="flash-chip">
+        <Chip size={[3, 0.55, 2]} position={[-9, top, 1.5]} marking={["4MB"]} />
+      </Part>
+      <Part id="wireless-shield">
+        <ShieldCan size={[8, 1.4, 8]} position={[13, top, 0]} marking={["CYW43439"]} />
+      </Part>
+      <Part id="antenna">
+        {/* Keep-out area at the far edge: no copper, nothing placed over it. */}
+        <mesh position={[22.6, top + 0.01, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+          <planeGeometry args={[5.4, D - 4]} />
+          <meshStandardMaterial color="#5f9f6e" roughness={0.6} polygonOffset polygonOffsetFactor={-1} />
+        </mesh>
+        <mesh position={[22.8, top + 0.45, 0]} castShadow>
+          <boxGeometry args={[1.6, 0.9, 3.2]} />
+          <meshStandardMaterial color="#efece4" roughness={0.5} />
+        </mesh>
+      </Part>
+      <Part id="usb-port">
+        <MicroUsb position={[-22.6, top, 0]} />
+      </Part>
+      <Part id="bootsel">
+        <group position={[-14, top, -2.2]}>
+          <mesh position={[0, 0.9, 0]} castShadow>
+            <boxGeometry args={[3.5, 1.8, 3.5]} />
+            <meshStandardMaterial color="#c9ccd1" metalness={1} roughness={0.35} />
+          </mesh>
+          <mesh position={[0, 2.2, 0]} castShadow>
+            <cylinderGeometry args={[1.2, 1.2, 0.9, 24]} />
+            <MouldMaterial color="#f2f2ee" roughness={0.5} />
+          </mesh>
+        </group>
+      </Part>
+      <Part id="user-led">
+        <SmdLed position={[-19.5, top, 4.4]} color="#3ddc5a" />
+      </Part>
+      <Part id="regulator">
+        <Chip size={[2.5, 0.8, 2.5]} position={[4.5, top, 4.6]} marking={["SMPS"]} />
+        <mesh position={[8, top + 0.9, 5.2]} castShadow>
+          <boxGeometry args={[3, 1.8, 3]} />
+          <meshStandardMaterial color="#3a3836" roughness={0.75} />
+        </mesh>
+      </Part>
+      <Part id="swd-pads">
+        {[-PITCH, 0, PITCH].map((x) => (
+          <mesh key={x} position={[6.2 + x, top + 0.04, -1.6]} rotation={[-Math.PI / 2, 0, 0]}>
+            <ringGeometry args={[0.5, 0.95, 20]} />
+            <meshStandardMaterial color="#e2b65a" metalness={1} roughness={0.25} polygonOffset polygonOffsetFactor={-2} />
+          </mesh>
+        ))}
+      </Part>
+      <Passives positions={passives} />
+    </group>
+  );
+}
