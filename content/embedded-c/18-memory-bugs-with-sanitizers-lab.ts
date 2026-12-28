@@ -1,0 +1,90 @@
+import type { LessonContent } from "../../src/domain/learning/content-schema";
+import { ref } from "./shared";
+
+export const memoryBugsWithSanitizersLab: LessonContent = {
+  slug: "memory-bugs-with-sanitizers-lab",
+  title: "Lab: catching memory bugs with AddressSanitizer",
+  summary: "Build a program with three classic memory bugs, watch them run silently, then catch each one with GCC's AddressSanitizer and UndefinedBehaviorSanitizer and read the reports.",
+  estimatedMinutes: 40,
+  reviewStatus: "draft",
+  objectives: [
+    "Build a C program with AddressSanitizer and UndefinedBehaviorSanitizer on Linux.",
+    "Read a sanitizer report: the bug type, the access, the source line and the allocation history.",
+    "Explain why memory bugs often run silently, and how host-side testing protects firmware.",
+  ],
+  prerequisites: ["unions-endianness-and-serialisation", "heap-and-dynamic-memory"],
+  blocks: [
+    { type: "heading", text: "Lab objective" },
+    { type: "paragraph", text: "The bugs from this course (writing past a buffer, using memory after freeing it, overflowing a signed integer) share a nasty property: very often the program keeps running as if nothing happened. The damage shows up later, somewhere else, or only on certain inputs. In this lab you will see that for yourself, then use two tools built into GCC that make these bugs stop the program immediately and tell you exactly where they are. Firmware teams use the same idea: they compile and test their logic on a PC with sanitizers, because a microcontroller has no room to run them." },
+    { type: "key-terms", terms: [
+      { term: "Sanitizer", meaning: "A compiler feature that adds checks to your program so bugs are reported the moment they happen, at the cost of speed and memory." },
+      { term: "AddressSanitizer (ASan)", meaning: "Detects bad memory accesses: buffer overflows, use after free and more. Turned on with -fsanitize=address." },
+      { term: "UndefinedBehaviorSanitizer (UBSan)", meaning: "Detects undefined behaviour such as signed integer overflow and invalid shifts. Turned on with -fsanitize=undefined." },
+      { term: "Shadow memory", meaning: "Extra memory ASan uses to remember which bytes are valid to touch, so it can check every access." },
+      { term: "Redzone", meaning: "Poisoned bytes ASan places around each allocation; touching them means you went past the end." },
+      { term: "Host testing", meaning: "Compiling and running firmware logic (parsers, maths, state machines) on a PC, where powerful tools are available." },
+    ] },
+    { type: "heading", text: "Prerequisites, equipment and software" },
+    { type: "list", style: "bullet", items: [
+      "The Linux toolchain from the Arch Linux lab in Course 1 (gcc and make).",
+      "The sanitizer runtime libraries. On Arch Linux they are separate packages: sudo pacman -S --needed libasan libubsan",
+      "No hardware: everything runs on your PC. That is the point of host testing.",
+    ] },
+    { type: "heading", text: "Step 1: the program" },
+    { type: "paragraph", text: "Save this as buggy.c. Each function contains one deliberate bug, and the command-line argument picks which one runs. Notice that it compiles cleanly even with -Wall -Wextra -Werror: the compiler cannot see these bugs, because they depend on run-time values and on calls between functions." },
+    { type: "code", language: "c", filename: "buggy.c", code: "#include <stdio.h>\n#include <stdint.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* Three classic memory bugs. Pick one with a command-line argument. */\n\nstatic void heap_overflow(void) {\n    uint8_t *buf = malloc(16);\n    if (buf == NULL) return;\n    for (int i = 0; i <= 16; i++) {      /* bug: <= writes one byte past the end */\n        buf[i] = (uint8_t)i;\n    }\n    free(buf);\n}\n\nstatic uint32_t *latest;                 /* a pointer kept for later, as drivers often do */\n\nstatic void store_reading(uint32_t value) {\n    latest = malloc(sizeof *latest);\n    if (latest != NULL) *latest = value;\n}\n\nstatic void release_reading(void) {\n    free(latest);                        /* bug: latest is not set to NULL */\n}\n\nstatic void use_after_free(void) {\n    store_reading(42);\n    release_reading();\n    if (latest != NULL) {\n        printf(\"%u\\n\", (unsigned)*latest);  /* reads memory that was freed */\n    }\n}\n\nstatic void signed_overflow(int32_t big) {\n    int32_t doubled = big * 2;           /* bug: overflows if big > INT32_MAX / 2 */\n    printf(\"%d\\n\", (int)doubled);\n}\n\nint main(int argc, char **argv) {\n    const char *which = argc > 1 ? argv[1] : \"\";\n    if (strcmp(which, \"heap\") == 0) heap_overflow();\n    else if (strcmp(which, \"uaf\") == 0) use_after_free();\n    else if (strcmp(which, \"ovf\") == 0) signed_overflow(argc > 2 ? atoi(argv[2]) : 2000000000);\n    else puts(\"usage: ./buggy heap | uaf | ovf\");\n    return 0;\n}\n", caption: "Line 12 writes one byte past a 16-byte buffer, line 32 reads freed memory through a pointer kept in a global, and line 37 overflows a signed 32-bit integer." },
+    { type: "callout", tone: "info", title: "The compiler catches the simplest cases", text: "If you free a pointer and use it again in the same function, recent GCC versions warn at compile time (-Wuse-after-free, part of -Wall). That is why this lab frees in one function and uses the pointer in another, which is how the bug usually appears in real firmware: a driver keeps a pointer and some other code frees what it points to." },
+    { type: "heading", text: "Step 2: run it without sanitizers" },
+    { type: "code", language: "bash", filename: "terminal", code: "$ gcc -std=c11 -Wall -Wextra -Werror -O0 buggy.c -o plain\n$ ./plain heap; echo \"exit $?\"\nexit 0\n$ ./plain uaf; echo \"exit $?\"\n1651788757\nexit 0\n$ ./plain ovf; echo \"exit $?\"\n-294967296\nexit 0\n", caption: "A real run. All three bugs exit with success. The heap overflow is invisible, the use-after-free prints a leftover number (it changes from run to run), and 2,000,000,000 x 2 silently became a negative number." },
+    { type: "heading", text: "Step 3: rebuild with sanitizers" },
+    { type: "code", language: "bash", filename: "terminal", code: "$ gcc -std=c11 -Wall -Wextra -Werror -g -O0 \\\n      -fsanitize=address,undefined -fno-omit-frame-pointer buggy.c -o san\n", caption: "-fsanitize=address,undefined turns on both sanitizers. -g adds line numbers to the reports and -fno-omit-frame-pointer gives clearer call stacks." },
+    { type: "heading", text: "Step 4: read the reports" },
+    { type: "code", language: "bash", filename: "terminal", code: "$ ./san heap\n==15651==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c02279e0020 ...\nWRITE of size 1 at 0x7c02279e0020 thread T0\n0x7c02279e0020 is located 0 bytes after 16-byte region [0x7c02279e0010,0x7c02279e0020)\nSUMMARY: AddressSanitizer: heap-buffer-overflow /tmp/c5/buggy.c:12 in heap_overflow\n", caption: "Read it top to bottom: the bug type (heap-buffer-overflow), the access (a 1-byte write), where it landed (0 bytes after a 16-byte block, so exactly one past the end) and the source line (buggy.c:12). The program stops with exit code 1." },
+    { type: "code", language: "bash", filename: "terminal", code: "$ ./san uaf\n==15655==ERROR: AddressSanitizer: heap-use-after-free on address 0x7b21c29e0010 ...\nREAD of size 4 at 0x7b21c29e0010 thread T0\n0x7b21c29e0010 is located 0 bytes inside of 4-byte region [0x7b21c29e0010,0x7b21c29e0014)\nfreed by thread T0 here:\n    ... release_reading ...\npreviously allocated by thread T0 here:\n    ... store_reading ...\nSUMMARY: AddressSanitizer: heap-use-after-free /tmp/c5/buggy.c:32 in use_after_free\n", caption: "Shortened from a real run. Besides the bad read at line 32, ASan shows the call stack where the memory was freed (release_reading) and where it was allocated (store_reading), which is usually what you need to fix the ownership bug." },
+    { type: "code", language: "bash", filename: "terminal", code: "$ ./san ovf\nbuggy.c:37:13: runtime error: signed integer overflow: 2000000000 * 2 cannot be represented in type 'int'\n-294967296\n", caption: "UBSan reports the exact line and values. By default it prints the error and lets the program continue; add -fno-sanitize-recover=undefined to make it stop instead." },
+    { type: "reasoning", title: "Why the plain build stayed silent", points: [
+      { claim: "malloc usually hands out a little more than you asked for.", explanation: "Allocators round sizes up and keep bookkeeping next to each block, so writing one byte past the end often lands in memory nobody checks, and nothing happens yet." },
+      { claim: "Freed memory still holds bytes.", explanation: "free does not erase or unmap the block; reading it returns whatever is there now, so the program prints a plausible-looking wrong number." },
+      { claim: "Signed overflow is undefined, not trapped.", explanation: "The processor just wraps the bits, and the C standard promises nothing, so nothing stops the program. Only a checker like UBSan notices." },
+    ] },
+    { type: "worked-example", title: "From report to fix", problem: "Using the reports above, decide the fix for each bug.", steps: [
+      "heap: the report says a 1-byte write 0 bytes after a 16-byte region at line 12. The loop condition i <= 16 runs 17 times. Change it to i < 16.",
+      "uaf: the read at line 32 is of memory freed in release_reading. After free(latest), set latest = NULL so the check at line 31 skips the read; better still, make one module own the pointer.",
+      "ovf: 2000000000 * 2 does not fit in int32_t. Check before multiplying (if big > INT32_MAX / 2, handle the error) or compute in a wider type such as int64_t.",
+      "Rebuild with the sanitizers and rerun all three: the reports should be gone.",
+    ], answer: "Fix the loop bound to i < 16, clear the pointer after free (and clarify ownership), and guard or widen the multiplication. Then rerun with sanitizers to confirm each report disappears." },
+    { type: "callout", tone: "warning", title: "Troubleshooting", text: "'cannot find -lasan' or '-lubsan' when linking: install the libasan and libubsan packages. A report with no line numbers: you forgot -g. Reports pointing into libc functions such as strcpy: look further down the stack for the first line in your own code. ASan makes programs slower and use more memory, so use it for testing builds, not releases." },
+    { type: "callout", tone: "info", title: "Expected learning outcome", text: "You have seen memory bugs run silently, caught each one with a sanitizer, and turned a report into a fix. Make sanitizer builds a habit for any C logic you can run on a PC, such as protocol parsers, ring buffers and calculations, before it goes onto a microcontroller where these tools cannot run." },
+    { type: "callout", tone: "security", title: "Why this matters for security", text: "Heap overflows, use-after-free and integer overflows are among the most exploited bug classes in real devices. Security researchers find them with the same tools you used here, often combined with fuzzing, which throws huge numbers of random inputs at a sanitizer build. Knowing how to read these reports is a direct step towards understanding firmware vulnerability research and, more importantly, towards not shipping such bugs." },
+    { type: "heading", text: "Key takeaways" },
+    { type: "list", style: "bullet", items: [
+      "Memory bugs often run silently; the plain build of all three bugs exited with success.",
+      "-fsanitize=address catches overflows and use-after-free; -fsanitize=undefined catches signed overflow and similar undefined behaviour.",
+      "A report gives the bug type, the access size, the source line and, for heap bugs, where the memory was allocated and freed.",
+      "Test firmware logic on the host with sanitizers, since they cannot run on a small microcontroller.",
+    ] },
+  ],
+  resources: [ref.asan, ref.gccInstrumentation, ref.cwe(416, "Use After Free"), ref.cwe(787, "Out-of-bounds Write"), ref.archGcc],
+  assessment: {
+    title: "Checkpoint: sanitizers",
+    passingPercent: 67,
+    questions: [
+      { id: "flag", type: "single-choice", prompt: "Which GCC option turns on AddressSanitizer?", options: [
+        { id: "a", text: "-fsanitize=address" },
+        { id: "b", text: "-Wall" },
+        { id: "c", text: "-O2" },
+      ], correctOptionId: "a", explanation: "-fsanitize=address adds run-time memory checks; -Wall only enables compile-time warnings." },
+      { id: "after", type: "single-choice", prompt: "An ASan report says an access is '0 bytes after 16-byte region'. What happened?", options: [
+        { id: "a", text: "The program accessed the first byte just past the end of a 16-byte block" },
+        { id: "b", text: "The program accessed byte 0 of the block, which is fine" },
+        { id: "c", text: "The program freed the block twice" },
+      ], correctOptionId: "a", explanation: "0 bytes after the region means exactly one position past the last valid byte: a classic off-by-one." },
+      { id: "silent", type: "single-choice", prompt: "Why did the heap overflow produce no error in the plain build?", options: [
+        { id: "a", text: "The extra byte landed in memory nobody checks, so nothing noticed yet" },
+        { id: "b", text: "C checks array bounds and fixed it" },
+        { id: "c", text: "The loop never ran" },
+      ], correctOptionId: "a", explanation: "Without a sanitizer, an out-of-bounds write just changes some other byte; the damage may surface much later or never." },
+      { id: "count", type: "numeric", prompt: "The loop for (int i = 0; i <= 16; i++) writes into a 16-byte buffer. How many writes go past the end?", unit: "", answer: 1, relativeTolerance: 0, explanation: "i runs from 0 to 16, which is 17 writes; only i = 16 is past the end of a 16-byte buffer." },
+    ],
+  },
+};
