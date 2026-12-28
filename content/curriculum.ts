@@ -59,6 +59,9 @@ import { constAndFunctionPointers } from "./embedded-c/15-const-and-function-poi
 import { structsAndMemoryLayout } from "./embedded-c/16-structs-and-memory-layout";
 import { unionsEndiannessAndSerialisation } from "./embedded-c/17-unions-endianness-and-serialisation";
 import { memoryBugsWithSanitizersLab } from "./embedded-c/18-memory-bugs-with-sanitizers-lab";
+import { bitwiseOperators } from "./embedded-c/19-bitwise-operators";
+import { masksAndReadModifyWrite } from "./embedded-c/20-masks-and-read-modify-write";
+import { registerMapsAndBitFields } from "./embedded-c/21-register-maps-and-bit-fields";
 
 /**
  * Authored curriculum. Validated with `curriculumSchema` and
@@ -218,9 +221,20 @@ export const curriculum: CurriculumContent = {
             },
           ],
         },
+        {
+          slug: "embedded-c-and-registers",
+          title: "Embedded C and Hardware Register Programming",
+          summary: "Bitwise operations, register maps, memory-mapped I/O and volatile, driving RP2350 GPIO directly, and the linker script and startup code that run before main().",
+          modules: [
+            {
+              slug: "bits-and-registers",
+              title: "Bits, masks and register maps",
+              lessons: [bitwiseOperators, masksAndReadModifyWrite, registerMapsAndBitFields],
+            },
+          ],
+        },
       ],
       outline: [
-        { title: "Embedded C and Hardware Register Programming", topics: ["Bitwise operators and masks", "Setting, clearing and testing bits", "Memory-mapped registers and volatile", "Writing a simple GPIO driver"] },
         { title: "Advanced Embedded C and Real-Time Programming", topics: ["Interrupts and shared data", "Timers, PWM and ADC in C", "DMA and watchdogs", "RTOS fundamentals"] },
       ],
     },

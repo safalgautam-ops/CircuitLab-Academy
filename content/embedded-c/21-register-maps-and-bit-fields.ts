@@ -1,0 +1,90 @@
+import type { LessonContent } from "../../src/domain/learning/content-schema";
+import { ref } from "./shared";
+
+export const registerMapsAndBitFields: LessonContent = {
+  slug: "register-maps-and-bit-fields",
+  title: "Register maps, structs and bit-fields",
+  summary: "How to read a datasheet register map, describe a block of registers as a C struct overlaid on its base address, protect the layout with static asserts, and why C bit-fields are avoided for hardware registers.",
+  estimatedMinutes: 28,
+  reviewStatus: "draft",
+  objectives: [
+    "Read a register map: base address, offsets, bit fields and reset values.",
+    "Describe a peripheral's registers as a volatile struct overlay and check it with _Static_assert.",
+    "Explain why C bit-fields are not used for hardware registers.",
+  ],
+  prerequisites: ["masks-and-read-modify-write", "structs-and-memory-layout"],
+  blocks: [
+    { type: "heading", text: "Why register maps matter" },
+    { type: "paragraph", text: "Every peripheral in a microcontroller (GPIO, UART, timers, ADC) is controlled by a block of registers at a fixed place in the address space. The datasheet describes each block with a register map: a base address for the block, the offset of each register from that base, and a table of the bit fields inside each register with their reset values. Turning that table into correct C is the core skill of writing a driver. Vendor SDKs, including the Pico SDK, are mostly this translation done carefully." },
+    { type: "key-terms", terms: [
+      { term: "Base address", meaning: "The address where a peripheral's register block starts. On the RP2350, SIO starts at 0xd0000000 and IO_BANK0 at 0x40028000." },
+      { term: "Offset", meaning: "How far a register is from the base, in bytes. Register address = base + offset." },
+      { term: "Register map", meaning: "The datasheet table listing every register of a block with its offset and description." },
+      { term: "Reset value", meaning: "The value a register holds after power-on or reset, given per bit field in the datasheet." },
+      { term: "Struct overlay", meaning: "A C struct whose members line up with a register block, used through a pointer set to the base address." },
+      { term: "Bit-field (C)", meaning: "A struct member declared with a bit width, e.g. unsigned drive : 2;. Its exact placement is up to the compiler." },
+    ] },
+    { type: "heading", text: "Reading a register map" },
+    { type: "paragraph", text: "Take the RP2350's SIO block, which holds the fast GPIO registers. The datasheet's address map gives SIO_BASE as 0xd0000000, and its register list gives each offset. A register's address is simply base plus offset." },
+    { type: "table", caption: "Part of the RP2350 SIO register map (RP2350 datasheet, SIO register list)", headers: ["Offset", "Name", "Purpose"], rows: [
+      ["0x000", "CPUID", "Which processor core is reading"],
+      ["0x004", "GPIO_IN", "Input level of GPIO0 to GPIO31"],
+      ["0x010", "GPIO_OUT", "Output level of GPIO0 to GPIO31"],
+      ["0x018", "GPIO_OUT_SET", "Write 1s to set output bits"],
+      ["0x020", "GPIO_OUT_CLR", "Write 1s to clear output bits"],
+      ["0x028", "GPIO_OUT_XOR", "Write 1s to toggle output bits"],
+      ["0x030", "GPIO_OE", "Output enable for GPIO0 to GPIO31"],
+      ["0x038", "GPIO_OE_SET", "Write 1s to enable outputs"],
+    ] },
+    { type: "heading", text: "A struct overlay" },
+    { type: "paragraph", text: "Instead of writing base + offset by hand everywhere, a driver usually declares a struct with one 32-bit member per register, in address order, and points it at the base address. Then sio->gpio_out_set reads like the datasheet. Gaps in the register map must be filled with reserved members, or every later member lands at the wrong offset. _Static_assert with offsetof checks the struct against the datasheet at compile time." },
+    { type: "code", language: "c", filename: "sio.c", code: "#include <stdint.h>\n#include <stddef.h>\n\n/* The first part of the RP2350 SIO block (RP2350 datasheet, SIO register list).\n   One member per 32-bit register, in address order, with reserved gaps filled. */\ntypedef struct {\n    volatile uint32_t cpuid;           /* 0x000 */\n    volatile uint32_t gpio_in;         /* 0x004 */\n    volatile uint32_t gpio_hi_in;      /* 0x008 */\n    uint32_t          _reserved0;      /* 0x00c: gap in the register map */\n    volatile uint32_t gpio_out;        /* 0x010 */\n    volatile uint32_t gpio_hi_out;     /* 0x014 */\n    volatile uint32_t gpio_out_set;    /* 0x018 */\n    volatile uint32_t gpio_hi_out_set; /* 0x01c */\n    volatile uint32_t gpio_out_clr;    /* 0x020 */\n    volatile uint32_t gpio_hi_out_clr; /* 0x024 */\n    volatile uint32_t gpio_out_xor;    /* 0x028 */\n    volatile uint32_t gpio_hi_out_xor; /* 0x02c */\n    volatile uint32_t gpio_oe;         /* 0x030 */\n    volatile uint32_t gpio_hi_oe;      /* 0x034 */\n    volatile uint32_t gpio_oe_set;     /* 0x038 */\n    volatile uint32_t gpio_hi_oe_set;  /* 0x03c */\n    volatile uint32_t gpio_oe_clr;     /* 0x040 */\n} sio_regs_t;\n\n/* If a member is missing or misplaced, the build fails here instead of on the hardware. */\n_Static_assert(offsetof(sio_regs_t, gpio_in)      == 0x004, \"gpio_in offset\");\n_Static_assert(offsetof(sio_regs_t, gpio_out)     == 0x010, \"gpio_out offset\");\n_Static_assert(offsetof(sio_regs_t, gpio_out_set) == 0x018, \"gpio_out_set offset\");\n_Static_assert(offsetof(sio_regs_t, gpio_out_clr) == 0x020, \"gpio_out_clr offset\");\n_Static_assert(offsetof(sio_regs_t, gpio_oe_set)  == 0x038, \"gpio_oe_set offset\");\n\n#define SIO_BASE 0xd0000000u\n#define sio ((sio_regs_t *)SIO_BASE)\n\n/* Usage on the chip: sio->gpio_out_set = 1u << 15;  (drive GPIO15 high) */\n", caption: "Builds cleanly; every offset matches the RP2350 datasheet. Each member is volatile because these are hardware registers (the next module explains why)." },
+    { type: "code", language: "bash", filename: "terminal", code: "$ gcc -std=c11 -Wall -Wextra -c sio.c -o sio.o          # all asserts pass\n# Now delete the _reserved0 line and rebuild:\nerror: static assertion failed: \"gpio_out offset\"\nerror: static assertion failed: \"gpio_out_set offset\"\n", caption: "A real run. Forgetting the reserved gap at 0x00c shifts every later register by 4 bytes. The static asserts catch it at build time instead of on the hardware, where it would silently write to the wrong register." },
+    { type: "heading", text: "Why not C bit-fields?" },
+    { type: "paragraph", text: "C lets you name individual bits in a struct, such as unsigned drive : 2;. It is tempting to describe a register this way, but the C standard leaves the important details to the compiler: which end of the word the first bit-field occupies, how fields are packed, and what size of memory access is used to read or write one. A register that must be accessed exactly as a 32-bit word, at exact bit positions, needs guarantees that bit-fields do not give. So firmware and vendor headers almost always use explicit masks and shifts for register fields, and keep bit-fields, if at all, for ordinary data inside the program." },
+    { type: "reasoning", title: "How to turn a register table into C", points: [
+      { claim: "One member per register, in address order.", explanation: "Each 32-bit register occupies 4 bytes, so consecutive members land at offsets 0x0, 0x4, 0x8 and so on." },
+      { claim: "Fill every gap.", explanation: "Where the map skips an offset, add a reserved member so the following registers stay aligned with the datasheet." },
+      { claim: "Prove it with static asserts.", explanation: "Check offsetof for a few registers, especially after gaps; a wrong struct then fails the build instead of the device." },
+    ] },
+    { type: "worked-example", title: "Finding a register's address", problem: "Using the table above, what is the absolute address of GPIO_OUT_CLR on the RP2350, and what value written there drives GPIO15 low (if it is an SIO output)?", steps: [
+      "SIO_BASE is 0xd0000000 and GPIO_OUT_CLR is at offset 0x020.",
+      "Address = 0xd0000000 + 0x020 = 0xd0000020.",
+      "Writing 1s clears the matching output bits, so for GPIO15 write a value with only bit 15 set: 1u << 15 = 0x00008000.",
+      "Bits written as 0 are not affected, so other pins keep their state. No read-modify-write is needed.",
+    ], answer: "Write 0x00008000 to address 0xd0000020. In code: sio->gpio_out_clr = 1u << 15;" },
+    { type: "callout", tone: "warning", title: "Common mistakes", text: "Copying register addresses from the RP2040 datasheet: many differ on the RP2350 (for example IO_BANK0 moved from 0x40014000 to 0x40028000, and the SIO set and clear offsets changed). Forgetting reserved gaps in a struct overlay. Mixing up byte offsets with register numbers. Using C bit-fields to describe hardware registers." },
+    { type: "callout", tone: "security", title: "Why this matters for security", text: "When you analyse firmware without source code, recognising constants like 0xd0000020 or 0x40028000 tells you which peripheral the code is driving. Matching addresses in a disassembly against the datasheet's register map is one of the first steps in reverse engineering an unknown device's firmware." },
+    { type: "heading", text: "Key takeaways" },
+    { type: "list", style: "bullet", items: [
+      "Register address = base address + offset, both from the datasheet.",
+      "A volatile struct overlay with reserved members for gaps mirrors a register block in C.",
+      "_Static_assert with offsetof checks the overlay against the datasheet at compile time.",
+      "Use masks and shifts, not C bit-fields, for hardware register fields.",
+      "Always use the datasheet for your exact chip; RP2040 and RP2350 addresses differ.",
+    ] },
+  ],
+  resources: [ref.rp2350Datasheet, ref.cRef("bit-fields", "language/bit_field"), ref.cRef("offsetof", "types/offsetof"), ref.knr],
+  assessment: {
+    title: "Checkpoint: register maps",
+    passingPercent: 67,
+    questions: [
+      { id: "addr", type: "single-choice", prompt: "A peripheral's base address is 0x40028000 and a register's offset is 0x0c. What is the register's address?", options: [
+        { id: "a", text: "0x4002800c" },
+        { id: "b", text: "0x4002800c0" },
+        { id: "c", text: "0x40028000" },
+      ], correctOptionId: "a", explanation: "Address = base + offset = 0x40028000 + 0xc = 0x4002800c." },
+      { id: "gap", type: "single-choice", prompt: "Why must a struct overlay include reserved members for gaps in the register map?", options: [
+        { id: "a", text: "Without them, every register after the gap would sit at the wrong offset" },
+        { id: "b", text: "The compiler requires at least one reserved member" },
+        { id: "c", text: "Reserved members make the code faster" },
+      ], correctOptionId: "a", explanation: "Members are laid out consecutively; a missing gap shifts every later member." },
+      { id: "bitfield", type: "single-choice", prompt: "Why are C bit-fields avoided for hardware registers?", options: [
+        { id: "a", text: "Their bit order, packing and access size are left to the compiler" },
+        { id: "b", text: "C does not support bit-fields" },
+        { id: "c", text: "They use too much memory" },
+      ], correctOptionId: "a", explanation: "Registers need exact positions and access widths, which the standard does not guarantee for bit-fields." },
+      { id: "clr", type: "numeric", prompt: "Which value written to GPIO_OUT_CLR drives GPIO3 low? Give it in decimal.", unit: "", answer: 8, relativeTolerance: 0, explanation: "Only bit 3 must be set: 1u << 3 = 8." },
+    ],
+  },
+};
