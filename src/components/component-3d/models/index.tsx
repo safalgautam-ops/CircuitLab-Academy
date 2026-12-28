@@ -3,12 +3,13 @@
 import type { ComponentType } from "react";
 import type { ComponentModel } from "@/domain/components/component-schema";
 import type { ModelKind } from "@/domain/components/model-parts";
-import { Esp32DevkitModel, Esp32S3DevkitModel, PicoModel } from "./boards";
+import { Esp32DevkitModel, Esp32S3DevkitModel, Pico2WModel, PicoModel } from "./boards";
 import { Dip8Model, Soic8Model } from "./ics";
+import { LdrModel, OledModel, Rc522Model } from "./modules";
 import { AaCellModel, BreadboardModel, CoinCellModel, JumperWireModel, PinHeaderModel, RelayModel, TactileSwitchModel } from "./misc";
 import { CeramicCapacitorModel, CrystalModel, ElectrolyticCapacitorModel, InductorModel, PotentiometerModel, ResistorModel } from "./passives";
 import { DiodeModel, LedModel, MosfetModel, RegulatorModel, To92Model } from "./semiconductors";
-import { Ch341aModel, LogicAnalyzerModel, MultimeterModel, UsbUartModel } from "./tools";
+import { Ch341aModel, LogicAnalyzerModel, MultimeterModel, SolderingIronModel, UsbUartModel } from "./tools";
 
 /** One procedural model per model kind. Part ids come from domain/components/model-parts. */
 export const models: Record<ModelKind, ComponentType<{ model: ComponentModel }>> = {
@@ -39,4 +40,9 @@ export const models: Record<ModelKind, ComponentType<{ model: ComponentModel }>>
   "esp32-devkit": Esp32DevkitModel,
   "esp32s3-devkit": Esp32S3DevkitModel,
   "rp-pico": PicoModel,
+  "rp-pico2w": Pico2WModel,
+  ldr: LdrModel,
+  "rfid-rc522": Rc522Model,
+  "oled-ssd1306": OledModel,
+  "soldering-iron": SolderingIronModel,
 };
