@@ -65,6 +65,9 @@ import { registerMapsAndBitFields } from "./embedded-c/21-register-maps-and-bit-
 import { memoryMappedIoAndVolatile } from "./embedded-c/22-memory-mapped-io-and-volatile";
 import { rp2350GpioRegisters } from "./embedded-c/23-rp2350-gpio-registers";
 import { blinkWithRegistersLab } from "./embedded-c/24-blink-with-registers-lab";
+import { linkerScriptsAndMemoryRegions } from "./embedded-c/25-linker-scripts-and-memory-regions";
+import { startupCodeAndVectorTable } from "./embedded-c/26-startup-code-and-the-vector-table";
+import { bareMetalBlinkLab } from "./embedded-c/27-bare-metal-blink-lab";
 
 /**
  * Authored curriculum. Validated with `curriculumSchema` and
@@ -238,6 +241,11 @@ export const curriculum: CurriculumContent = {
               slug: "memory-mapped-hardware",
               title: "Memory-mapped I/O and RP2350 GPIO",
               lessons: [memoryMappedIoAndVolatile, rp2350GpioRegisters, blinkWithRegistersLab],
+            },
+            {
+              slug: "from-reset-to-main",
+              title: "From reset to main(): linker scripts and startup code",
+              lessons: [linkerScriptsAndMemoryRegions, startupCodeAndVectorTable, bareMetalBlinkLab],
             },
           ],
         },

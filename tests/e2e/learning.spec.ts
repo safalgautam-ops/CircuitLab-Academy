@@ -79,7 +79,7 @@ test("learner signs up, verifies theory with a checkpoint and keeps progress acr
   await expect(page.getByText(/^0 of \d+$/)).toBeVisible();
 
   // Start the first lesson from "Next up". Opening it records "Learning", not mastery.
-  await page.getByRole("link", { name: /^Start/ }).click();
+  await page.getByRole("link", { name: "Start lesson", exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`${lesson1}$`));
   const header = page.locator("header").filter({ has: page.getByRole("heading", { level: 1 }) });
   await expect(header.locator('[data-status="learning"]')).toBeVisible();

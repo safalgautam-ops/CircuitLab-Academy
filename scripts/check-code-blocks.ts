@@ -11,7 +11,10 @@
  * "nocompile" and are skipped and listed.
  *
  * If arm-none-eabi-gcc is on PATH, every block is also compiled for an Arm
- * Cortex-M33 (the core in the RP2350 on the Pico 2 W).
+ * Cortex-M33 (the core in the RP2350 on the Pico 2 W). A lesson that shows a
+ * complete bare-metal program (a startup.c block plus a linker script block
+ * whose filename ends in .ld) is also linked with that script, so the
+ * program, its startup code and its linker script are checked together.
  *
  * Usage: bun run content:check-code   (needs gcc on PATH)
  * Exits with code 1 when a block fails to compile.
@@ -29,6 +32,7 @@ const armAvailable = spawnSync("arm-none-eabi-gcc", ["--version"], { encoding: "
 
 let checked = 0;
 let armChecked = 0;
+let linked = 0;
 let skipped = 0;
 const failures: string[] = [];
 
@@ -36,6 +40,7 @@ for (const lesson of allLessons(curriculum)) {
   const blocks = lesson.blocks.filter((b) => b.type === "code" && b.language === "c");
   if (blocks.length === 0) continue;
   const dir = mkdtempSync(join(tmpdir(), `code-${lesson.slug}-`));
+  const armObjects: string[] = [];
   try {
     blocks.forEach((b, i) => {
       if (b.type !== "code") return;
@@ -62,13 +67,23 @@ for (const lesson of allLessons(curriculum)) {
         const a = spawnSync("arm-none-eabi-gcc", [...flags, ...ARM_FLAGS, "-I", dir, file, "-o", `${file}.arm.o`], { encoding: "utf8" });
         armChecked++;
         if (a.status !== 0) failures.push(`${lesson.slug} / ${name} (Cortex-M33)\n${(a.stderr || "").trim()}`);
+        else armObjects.push(`${file}.arm.o`);
       }
     });
+    const script = lesson.blocks.find((b) => b.type === "code" && b.language === "ld" && b.filename?.endsWith(".ld"));
+    const hasStartup = blocks.some((b) => b.type === "code" && b.filename === "startup.c");
+    if (armAvailable && script?.type === "code" && script.filename && hasStartup) {
+      const ld = join(dir, script.filename);
+      writeFileSync(ld, script.code);
+      const l = spawnSync("arm-none-eabi-gcc", [...ARM_FLAGS, "-nostdlib", "-T", ld, ...armObjects, "-o", join(dir, "image.elf")], { encoding: "utf8" });
+      linked++;
+      if (l.status !== 0) failures.push(`${lesson.slug} / link with ${script.filename} (Cortex-M33)\n${(l.stderr || "").trim()}`);
+    }
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
 }
 
 for (const f of failures) console.error(`\nFAIL ${f}`);
-console.log(`\nCompiled ${checked} C blocks for the host and ${armChecked} for Cortex-M33${armAvailable ? "" : " (arm-none-eabi-gcc not found)"}: ${failures.length} failed, ${skipped} deliberate non-compiling blocks skipped.`);
+console.log(`\nCompiled ${checked} C blocks for the host and ${armChecked} for Cortex-M33${armAvailable ? `, linked ${linked} bare-metal programs` : " (arm-none-eabi-gcc not found)"}: ${failures.length} failed, ${skipped} deliberate non-compiling blocks skipped.`);
 process.exit(failures.length > 0 ? 1 : 0);
