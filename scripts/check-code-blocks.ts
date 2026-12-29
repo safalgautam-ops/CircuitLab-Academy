@@ -8,7 +8,8 @@
  * "// GCC warns here": it is compiled without -Werror and must produce a
  * warning, so the lesson's claim is checked too. Blocks that deliberately do
  * not compile (to show a compiler error) set a filename containing
- * "nocompile" and are skipped and listed.
+ * "nocompile" and are skipped and listed. A block containing the words
+ * "Cortex-M33 only" (it uses Arm instructions) is compiled for Arm only.
  *
  * If arm-none-eabi-gcc is on PATH, every block is also compiled for an Arm
  * Cortex-M33 (the core in the RP2350 on the Pico 2 W). A lesson that shows a
@@ -59,10 +60,17 @@ for (const lesson of allLessons(curriculum)) {
       writeFileSync(file, b.code);
       const expectWarning = b.code.includes("// GCC warns here");
       const flags = expectWarning ? FLAGS.filter((f) => f !== "-Werror") : FLAGS;
-      const r = spawnSync("gcc", [...flags, "-I", dir, file, "-o", `${file}.o`], { encoding: "utf8" });
-      checked++;
-      if (r.status !== 0) failures.push(`${lesson.slug} / ${name}\n${(r.stderr || r.error?.message || "").trim()}`);
-      else if (expectWarning && !/warning:/.test(r.stderr)) failures.push(`${lesson.slug} / ${name}\nexpected a compiler warning, got none`);
+      const armOnly = b.code.includes("Cortex-M33 only");
+      if (armOnly && !armAvailable) {
+        skipped++;
+        return;
+      }
+      if (!armOnly) {
+        const r = spawnSync("gcc", [...flags, "-I", dir, file, "-o", `${file}.o`], { encoding: "utf8" });
+        checked++;
+        if (r.status !== 0) failures.push(`${lesson.slug} / ${name}\n${(r.stderr || r.error?.message || "").trim()}`);
+        else if (expectWarning && !/warning:/.test(r.stderr)) failures.push(`${lesson.slug} / ${name}\nexpected a compiler warning, got none`);
+      }
       if (armAvailable && !b.code.includes("#include <stdio.h>")) {
         const a = spawnSync("arm-none-eabi-gcc", [...flags, ...ARM_FLAGS, "-I", dir, file, "-o", `${file}.arm.o`], { encoding: "utf8" });
         armChecked++;
@@ -85,5 +93,5 @@ for (const lesson of allLessons(curriculum)) {
 }
 
 for (const f of failures) console.error(`\nFAIL ${f}`);
-console.log(`\nCompiled ${checked} C blocks for the host and ${armChecked} for Cortex-M33${armAvailable ? `, linked ${linked} bare-metal programs` : " (arm-none-eabi-gcc not found)"}: ${failures.length} failed, ${skipped} deliberate non-compiling blocks skipped.`);
+console.log(`\nCompiled ${checked} C blocks for the host and ${armChecked} for Cortex-M33${armAvailable ? `, linked ${linked} bare-metal programs` : " (arm-none-eabi-gcc not found)"}: ${failures.length} failed, ${skipped} blocks skipped (deliberately non-compiling, or Arm-only without an Arm compiler).`);
 process.exit(failures.length > 0 ? 1 : 0);
