@@ -27,7 +27,7 @@ const paths = [
   { title: "Embedded C Programming", status: "Available now" },
   { title: "Embedded Systems", status: "Available now" },
   { title: "Communication Protocols", status: "Available now" },
-  { title: "Hardware Debugging and Instrumentation", status: "Planned" },
+  { title: "Hardware Debugging and Instrumentation", status: "Available now" },
   { title: "PCB Design and Hardware Reverse Engineering", status: "Planned" },
   { title: "Hardware Cybersecurity", status: "Planned" },
 ] as const;

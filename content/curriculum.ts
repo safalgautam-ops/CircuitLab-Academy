@@ -113,6 +113,23 @@ import { jtagChainAndTapStates } from "./communication-protocols/13-jtag-chain-a
 import { swdOnArmCortexM } from "./communication-protocols/14-swd-on-arm-cortex-m";
 import { usbDeviceBasics } from "./communication-protocols/15-usb-device-basics";
 import { canBusFramesAndArbitration } from "./communication-protocols/16-can-bus-frames-and-arbitration";
+// Path: Hardware Debugging and Instrumentation
+import { benchSuppliesAndCurrentLimits } from "./hardware-debugging/01-bench-supplies-and-current-limits";
+import { esdSafeHandlingOnTheBench } from "./hardware-debugging/02-esd-safe-handling-on-the-bench";
+import { probingSafely } from "./hardware-debugging/03-probing-safely";
+import { keepingALabNotebook } from "./hardware-debugging/04-keeping-a-lab-notebook";
+import { oscilloscopeControlsAndTriggering } from "./hardware-debugging/05-oscilloscope-controls-and-triggering";
+import { probeCompensationAndGrounding } from "./hardware-debugging/06-probe-compensation-and-grounding";
+import { measuringAmplitudeTimeAndFrequency } from "./hardware-debugging/07-measuring-amplitude-time-and-frequency";
+import { spottingNoiseAndRinging } from "./hardware-debugging/08-spotting-noise-and-ringing";
+import { logicAnalyserBasics } from "./hardware-debugging/09-logic-analyser-basics";
+import { protocolDecodersInPractice } from "./hardware-debugging/10-protocol-decoders-in-practice";
+import { patternAndStateTriggers } from "./hardware-debugging/11-pattern-and-state-triggers";
+import { capturingAndAnnotatingEvidence } from "./hardware-debugging/12-capturing-and-annotating-evidence";
+import { swdAndJtagProbes } from "./hardware-debugging/13-swd-and-jtag-probes";
+import { breakpointsSteppingAndMemoryViews } from "./hardware-debugging/14-breakpoints-stepping-and-memory-views";
+import { openocdAndGdbBasics } from "./hardware-debugging/15-openocd-and-gdb-basics";
+import { aMethodForFindingFaults } from "./hardware-debugging/16-a-method-for-finding-faults";
 
 /**
  * Authored curriculum. Validated with `curriculumSchema` and
@@ -473,14 +490,77 @@ export const curriculum: CurriculumContent = {
     {
       slug: "hardware-debugging-and-instrumentation",
       title: "Hardware Debugging and Instrumentation",
-      summary: "Oscilloscopes, logic analysers, USB-to-TTL adapters, JTAG/SWD debugging, signal analysis and fault diagnosis.",
-      status: "planned",
-      courses: [],
-      outline: [
-        { title: "Bench setup", topics: ["Low-voltage bench power supplies and current limits", "ESD-safe handling", "Probing safely and avoiding shorts", "Keeping a lab notebook"] },
-        { title: "Oscilloscopes", topics: ["Timebase, vertical scale and triggering", "Probe compensation and grounding", "Measuring rise time, frequency and duty cycle", "Spotting noise and ringing"] },
-        { title: "Logic analysers", topics: ["Sample rate and thresholds", "Protocol decoders for UART, SPI and I2C", "Triggers on patterns", "Exporting and annotating captures"] },
-        { title: "Debuggers and fault finding", topics: ["SWD and JTAG debug probes", "Breakpoints, stepping and memory views", "OpenOCD and GDB basics", "A method for finding faults on a board"] },
+      summary: "A bench that protects the board and the person, oscilloscopes and logic analysers used with confidence, debug probes, and a repeatable method for finding faults.",
+      status: "available",
+      courses: [
+        {
+          slug: "safe-bench-setup",
+          title: "Safe Bench Setup",
+          summary: "Power supplies with current limits, ESD-safe handling, probing without shorts, and a lab notebook that makes a session reproducible.",
+          modules: [
+            {
+              slug: "power-and-protection",
+              title: "Power and protection",
+              lessons: [
+                benchSuppliesAndCurrentLimits,
+                esdSafeHandlingOnTheBench,
+                probingSafely,
+                keepingALabNotebook,
+              ],
+            },
+          ],
+        },
+        {
+          slug: "oscilloscopes",
+          title: "Oscilloscopes",
+          summary: "Vertical scale, timebase and triggering, probe compensation and grounding, measurements from the trace, and telling circuit noise from measurement artifacts.",
+          modules: [
+            {
+              slug: "using-a-scope",
+              title: "Using a scope",
+              lessons: [
+                oscilloscopeControlsAndTriggering,
+                probeCompensationAndGrounding,
+                measuringAmplitudeTimeAndFrequency,
+                spottingNoiseAndRinging,
+              ],
+            },
+          ],
+        },
+        {
+          slug: "logic-analysers",
+          title: "Logic Analysers",
+          summary: "Thresholds, sample rates and depth, protocol decoding, triggers that catch rare events, and captures that stand as evidence.",
+          modules: [
+            {
+              slug: "digital-capture",
+              title: "Digital capture and decode",
+              lessons: [
+                logicAnalyserBasics,
+                protocolDecodersInPractice,
+                patternAndStateTriggers,
+                capturingAndAnnotatingEvidence,
+              ],
+            },
+          ],
+        },
+        {
+          slug: "debuggers-and-fault-finding",
+          title: "Debuggers and Fault Finding",
+          summary: "Connecting SWD and JTAG probes, using breakpoints and memory views, driving OpenOCD and GDB, and a method that reaches the root cause.",
+          modules: [
+            {
+              slug: "debug-sessions",
+              title: "Debug sessions",
+              lessons: [
+                swdAndJtagProbes,
+                breakpointsSteppingAndMemoryViews,
+                openocdAndGdbBasics,
+                aMethodForFindingFaults,
+              ],
+            },
+          ],
+        },
       ],
     },
     {
