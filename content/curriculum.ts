@@ -96,6 +96,23 @@ import { currentMeasurementLab } from "./embedded-systems/13-measuring-current-a
 import { bootSequence } from "./embedded-systems/14-boot-sequence-and-bootloaders";
 import { firmwareUpdates } from "./embedded-systems/15-firmware-updates-and-ab-partitions";
 import { flashStorageLab } from "./embedded-systems/16-flash-storage-wear-and-settings-lab";
+// Path: Communication Protocols
+import { synchronousAndAsynchronousLinks } from "./communication-protocols/01-synchronous-and-asynchronous-links";
+import { baudRateAndFraming } from "./communication-protocols/02-baud-rate-and-framing";
+import { logicLevelsAndSharedGround } from "./communication-protocols/03-logic-levels-and-shared-ground";
+import { readingTimingDiagrams } from "./communication-protocols/04-reading-timing-diagrams";
+import { uartFrameFormatAndSettings } from "./communication-protocols/05-uart-frame-format-and-settings";
+import { usbToTtlAdapters } from "./communication-protocols/06-usb-to-ttl-adapters";
+import { findingASerialConsole } from "./communication-protocols/07-finding-a-serial-console";
+import { capturingUartWithALogicAnalyser } from "./communication-protocols/08-capturing-uart-with-a-logic-analyser";
+import { spiBasicsAndClockModes } from "./communication-protocols/09-spi-basics-and-clock-modes";
+import { readingAnSpiFlashChip } from "./communication-protocols/10-reading-an-spi-flash-chip";
+import { i2cAddressingAndPullUps } from "./communication-protocols/11-i2c-addressing-and-pull-ups";
+import { talkingToAnI2cSensor } from "./communication-protocols/12-talking-to-an-i2c-sensor";
+import { jtagChainAndTapStates } from "./communication-protocols/13-jtag-chain-and-tap-states";
+import { swdOnArmCortexM } from "./communication-protocols/14-swd-on-arm-cortex-m";
+import { usbDeviceBasics } from "./communication-protocols/15-usb-device-basics";
+import { canBusFramesAndArbitration } from "./communication-protocols/16-can-bus-frames-and-arbitration";
 
 /**
  * Authored curriculum. Validated with `curriculumSchema` and
@@ -380,14 +397,77 @@ export const curriculum: CurriculumContent = {
     {
       slug: "communication-protocols",
       title: "Communication Protocols",
-      summary: "UART, SPI, I2C, USB, CAN, JTAG and SWD, with practical signal capture and protocol analysis.",
-      status: "planned",
-      courses: [],
-      outline: [
-        { title: "Serial basics", topics: ["Synchronous versus asynchronous links", "Baud rate, framing and parity", "Logic levels and shared ground", "Reading timing diagrams in datasheets"] },
-        { title: "UART", topics: ["Frame format and common settings", "USB-to-TTL adapters", "Finding a console on a board", "Capturing UART with a logic analyser"] },
-        { title: "SPI and I2C", topics: ["SPI clock modes and chip select", "Reading an SPI flash chip", "I2C addressing, ACK and pull-ups", "Talking to an I2C EEPROM or sensor"] },
-        { title: "Debug and system buses", topics: ["JTAG chain and TAP states", "SWD on Arm Cortex-M", "USB device basics", "CAN bus frames and arbitration"] },
+      summary: "Serial links from the wire up: baud rates and framing, UART consoles, SPI and I2C devices, and the debug and system buses JTAG, SWD, USB and CAN.",
+      status: "available",
+      courses: [
+        {
+          slug: "serial-communication-basics",
+          title: "Serial Communication Basics",
+          summary: "What a serial link is, how baud rate and framing set its timing, why logic levels and ground decide whether it works, and how to read a datasheet timing diagram.",
+          modules: [
+            {
+              slug: "serial-links-and-timing",
+              title: "Serial links and timing",
+              lessons: [
+                synchronousAndAsynchronousLinks,
+                baudRateAndFraming,
+                logicLevelsAndSharedGround,
+                readingTimingDiagrams,
+              ],
+            },
+          ],
+        },
+        {
+          slug: "uart-in-practice",
+          title: "UART in Practice",
+          summary: "Frames and settings, USB-to-TTL adapters, finding a board's debug console, and capturing and decoding UART traffic.",
+          modules: [
+            {
+              slug: "uart-links",
+              title: "UART links on the bench",
+              lessons: [
+                uartFrameFormatAndSettings,
+                usbToTtlAdapters,
+                findingASerialConsole,
+                capturingUartWithALogicAnalyser,
+              ],
+            },
+          ],
+        },
+        {
+          slug: "spi-and-i2c",
+          title: "SPI and I2C Devices",
+          summary: "The two most common chip-to-chip buses: SPI clock modes and flash chips, then I2C addressing, pull-ups and sensor registers.",
+          modules: [
+            {
+              slug: "spi",
+              title: "SPI",
+              lessons: [spiBasicsAndClockModes, readingAnSpiFlashChip],
+            },
+            {
+              slug: "i2c",
+              title: "I2C",
+              lessons: [i2cAddressingAndPullUps, talkingToAnI2cSensor],
+            },
+          ],
+        },
+        {
+          slug: "debug-and-system-buses",
+          title: "Debug and System Buses",
+          summary: "JTAG and SWD for debug access, USB as a device protocol, and CAN for reliable messages between many nodes.",
+          modules: [
+            {
+              slug: "debug-ports",
+              title: "Debug ports",
+              lessons: [jtagChainAndTapStates, swdOnArmCortexM],
+            },
+            {
+              slug: "host-and-system-buses",
+              title: "Host and system buses",
+              lessons: [usbDeviceBasics, canBusFramesAndArbitration],
+            },
+          ],
+        },
       ],
     },
     {
