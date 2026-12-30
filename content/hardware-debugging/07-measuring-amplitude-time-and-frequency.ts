@@ -47,6 +47,10 @@ export const measuringAmplitudeTimeAndFrequency: LessonContent = {
       text: "For a sine wave the three amplitude measures are related by fixed factors. Peak-to-peak is twice the peak, and RMS is the peak divided by the square root of two, about 0.707. Those factors apply only to a pure sine wave. A square wave has an RMS equal to its peak, and a pulse has an RMS that depends on its duty cycle, which is why a meter that assumes a sine wave can be badly wrong on a digital rail.",
     },
     {
+      type: "paragraph",
+      text: "The RMS value is the one that matches heating. A resistor fed a sine wave of 2.12 V RMS gets as hot as it would from a steady 2.12 V DC, even though the sine reaches 3 V and swings to -3 V. The factor of 1.414 comes from averaging the square of a sine over a cycle: the square spends its time between zero and the peak squared, and its average is half the peak squared, so the square root of that average is the peak divided by 1.414. A multimeter set to AC volts displays this value, which is why its reading on a distorted waveform can differ from what a scope's RMS measurement reports.",
+    },
+    {
       type: "equation",
       expression: "f = 1 / T",
       description: "Frequency is the reciprocal of the period.",

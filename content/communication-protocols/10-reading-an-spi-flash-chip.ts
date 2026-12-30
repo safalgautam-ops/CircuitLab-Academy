@@ -51,6 +51,12 @@ export const readingAnSpiFlashChip: LessonContent = {
       text: "The bus is mode 0 or mode 3, and almost every transaction follows the same shape. Pull CS low, send one command byte, then the address bytes (usually three, most significant first) and then data. CS must stay low for the whole transaction. Some commands need a dummy byte before data comes back, which gives the chip time to fetch the first byte. The read command sends data from the address onward, wrapping at the end of the chip, so the controller can stream until it raises CS.",
     },
     {
+      type: "callout",
+      tone: "info",
+      title: "Three address bytes reach 16 MB",
+      text: "A 24-bit address covers 16 MB (16 x 1024 x 1024 bytes). Larger serial flash parts need a fourth address byte, either as a separate command set or with a mode bit that switches the chip to 32-bit addressing. If a chip larger than 16 MB returns the same data for two different high addresses, check which addressing mode it expects.",
+    },
+    {
       type: "paragraph",
       text: "Programming is where the rules bite. A page program can set at most 256 bytes and cannot cross a page boundary: if the address is not page-aligned, the write wraps around to the start of the same page. Before programming, the region must have been erased, because programming can only change 1s to 0s. Sending a new value over a byte that was not erased ANDs the two values together, which produces data that is neither the old nor the new value. Every program and erase must be preceded by write enable, and a status read must confirm that the busy bit has cleared before the next command.",
     },

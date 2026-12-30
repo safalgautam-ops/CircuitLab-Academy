@@ -39,7 +39,7 @@ export const uartFrameFormatAndSettings: LessonContent = {
         ["8E1", "8", "1", "1", "11", "10472 B/s"],
         ["8N2", "8", "0", "2", "11", "10472 B/s"],
         ["8E2", "8", "1", "2", "12", "9600 B/s"],
-        ["7E1", "7", "1", "1", "10", "11520 B/s (7 bits each)"],
+        ["7E1", "7", "1", "1", "10", "11520 frames/s, 7 data bits each"],
       ],
     },
     {

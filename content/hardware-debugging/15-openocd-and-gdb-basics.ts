@@ -41,6 +41,10 @@ export const openocdAndGdbBasics: LessonContent = {
       text: "The interface file names the probe and the target file names the chip. The adapter speed is set before the connection so the first transactions are slow enough to survive a long cable. OpenOCD prints the target's identification and then waits, listening for GDB. If it prints an error about the scan chain or the IDCODE, the wiring, the target selection or the adapter speed is wrong, and GDB will not help until that is fixed.",
     },
     {
+      type: "paragraph",
+      text: "The file names in the example are not universal. OpenOCD ships interface and target files that change between releases, and vendor forks of OpenOCD add their own. List the scripts directory that came with your installation, use the names that are actually there, and prefer the vendor's documented command when the chip is newer than the OpenOCD release. A missing config file fails immediately with a clear message, which is easier to fix than a config that loads but describes the wrong chip.",
+    },
+    {
       type: "code",
       language: "bash",
       caption: "Connecting GDB and loading a program",

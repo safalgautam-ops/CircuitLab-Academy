@@ -32,6 +32,10 @@ export const baudRateAndFraming: LessonContent = {
       text: "The baud rate fixes the width of every bit. At 115200 baud one bit lasts 1 / 115200 seconds, about 8.68 microseconds. Both ends must generate that rate within a few percent, because the receiver's sampling point drifts away from the middle of each bit as a frame goes on. Microcontrollers usually generate the rate by dividing a peripheral clock, so the achievable rates are not exact and the error is quoted in the datasheet; a common rule is to stay below about 2 percent total error.",
     },
     {
+      type: "paragraph",
+      text: "Strictly, baud counts signal changes per second and bit rate counts bits per second. They are the same number on a UART because each change carries exactly one bit. A modem that sends four bits at a time as sixteen different tones can have a baud rate well below its bit rate. When someone says a UART runs at 115200 baud, they mean 115200 bits per second, and every bit occupies the same time slot on the wire.",
+    },
+    {
       type: "equation",
       expression: "t_bit = 1 / baud",
       description: "The duration of one bit is the reciprocal of the baud rate.",

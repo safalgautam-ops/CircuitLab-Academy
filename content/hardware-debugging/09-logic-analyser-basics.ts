@@ -54,6 +54,12 @@ export const logicAnalyserBasics: LessonContent = {
     },
     {
       type: "callout",
+      tone: "warning",
+      title: "Depth may be counted per channel or in total",
+      text: "Some analysers quote depth as samples per channel, others as a total across all enabled channels, and some compress idle periods so the number is not a simple product. Read the tool's specification before relying on the calculation in this lesson, and confirm the window with a short test capture before trusting a long one.",
+    },
+    {
+      type: "callout",
       tone: "info",
       title: "Threshold is not a measurement",
       text: "The analyser records a decision, not a voltage. If the real high level is only just above the threshold, the capture may be correct while the circuit is marginal, and the same bus may fail on a cold day. When a decoded capture looks impossible, check the levels with a scope or the analyser's analog view.",

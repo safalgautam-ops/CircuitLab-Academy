@@ -43,6 +43,12 @@ export const swdAndJtagProbes: LessonContent = {
       ],
     },
     {
+      type: "callout",
+      tone: "info",
+      title: "Not every board uses this connector",
+      text: "The table shows the Arm 10-pin Cortex debug connector, which is common on small boards. Larger boards may expose the older 20-pin JTAG header, a vendor-specific header, or only bare pads. Always follow the board's schematic rather than assuming a connector's pinout from its size.",
+    },
+    {
       type: "paragraph",
       text: "VTref is the pin that prevents damage. The probe measures it to learn the target's logic level and to know whether the target is powered. It is a sense input, not a supply: the probe uses it to set its output levels, and some probes refuse to drive the bus when it is absent. Never connect a supply to VTref, and never power the target from the probe's VTref pin. Ground on both ground pins keeps the return path short and the signals clean.",
     },

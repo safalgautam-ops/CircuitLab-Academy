@@ -69,6 +69,10 @@ export const i2cAddressingAndPullUps: LessonContent = {
       text: "Every byte is followed by an acknowledge slot. The transmitter releases SDA for the ninth clock pulse and the receiver pulls it low to say the byte arrived. A missing acknowledge (NACK) means no device at that address, or a device that refused the data. A controller reading from a target sends a NACK after the last byte it wants and then a stop, which tells the target to stop driving data. A bus scan that writes the address byte to every address from 0x08 to 0x77 and records which ones acknowledge is the quickest way to discover what is connected.",
     },
     {
+      type: "paragraph",
+      text: "The scan starts at 0x08 because the lower addresses are reserved. Address 0x00 is the general call, 0x01 to 0x07 are reserved for bus formats such as CBUS, and 0x78 to 0x7F are the ten-bit addressing prefix and reserved values. A device that answers at a reserved address is either misconfigured or not speaking the protocol you think it is. Scanning the reserved range is harmless but produces confusing results, so leave it out of a first scan.",
+    },
+    {
       type: "callout",
       tone: "info",
       title: "Start and stop are defined by transitions",
