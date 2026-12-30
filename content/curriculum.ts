@@ -80,6 +80,22 @@ import { watchdogRecoveryLab } from "./embedded-c/36-watchdog-recovery-lab";
 import { superLoopToScheduler } from "./embedded-c/37-super-loop-to-scheduler";
 import { rtosTasksAndSynchronisation } from "./embedded-c/38-rtos-tasks-and-synchronisation";
 import { freertosOnThePicoLab } from "./embedded-c/39-freertos-on-the-pico-lab";
+import { insideAMicrocontroller } from "./embedded-systems/01-inside-a-microcontroller";
+import { rp2350AndEsp32s3Compared } from "./embedded-systems/02-rp2350-and-esp32-s3-compared";
+import { datasheetReadingLab } from "./embedded-systems/03-datasheet-reading-lab";
+import { clockSourcesAndPlls } from "./embedded-systems/04-clock-sources-and-plls";
+import { resetSourcesAndBrownOut } from "./embedded-systems/05-reset-sources-and-brown-out";
+import { clockAndResetLab } from "./embedded-systems/06-clock-and-reset-lab";
+import { gpioElectricalLimits } from "./embedded-systems/07-gpio-electrical-limits-and-drive-strength";
+import { levelShifting } from "./embedded-systems/08-level-shifting-between-3v3-and-5v";
+import { drivingLoads } from "./embedded-systems/09-driving-leds-relays-and-motors";
+import { analogInputs } from "./embedded-systems/10-analog-inputs-dividers-filters-and-adc-impedance";
+import { boardPowerSupplies } from "./embedded-systems/11-power-supplies-and-regulators-on-a-board";
+import { sleepModes } from "./embedded-systems/12-sleep-modes-and-event-driven-firmware";
+import { currentMeasurementLab } from "./embedded-systems/13-measuring-current-and-battery-life-lab";
+import { bootSequence } from "./embedded-systems/14-boot-sequence-and-bootloaders";
+import { firmwareUpdates } from "./embedded-systems/15-firmware-updates-and-ab-partitions";
+import { flashStorageLab } from "./embedded-systems/16-flash-storage-wear-and-settings-lab";
 
 /**
  * Authored curriculum. Validated with `curriculumSchema` and
@@ -293,14 +309,72 @@ export const curriculum: CurriculumContent = {
     {
       slug: "embedded-systems",
       title: "Embedded Systems",
-      summary: "Microcontroller architecture, GPIO, clocks, interrupts, timers, PWM, memory architecture and bootloaders.",
-      status: "planned",
-      courses: [],
-      outline: [
-        { title: "Inside a microcontroller", topics: ["CPU core, flash, RAM and peripherals", "The memory map", "Clocks and the reset sequence", "Reading a microcontroller datasheet"] },
-        { title: "Digital and analog I/O", topics: ["GPIO input, output, pull-ups and drive strength", "Debouncing buttons", "Using the built-in ADC", "Driving LEDs, relays and motors safely through transistors"] },
-        { title: "Time and events", topics: ["Hardware timers and counters", "Interrupts and priorities", "PWM generation", "Low-power and sleep modes"] },
-        { title: "Startup and storage", topics: ["Vector table and startup code", "Bootloaders and firmware updates", "Flash, EEPROM and option bytes", "Watchdog timers"] },
+      summary: "The microcontroller as a system: architecture, clocks and resets, GPIO electrical limits, level shifting and driving real loads, analog inputs, power and sleep, and bootloaders, firmware updates and flash storage.",
+      status: "available",
+      courses: [
+        {
+          slug: "inside-a-microcontroller",
+          title: "Inside a Microcontroller",
+          summary: "The blocks a microcontroller is built from, the RP2350 and ESP32-S3 compared from their datasheets, reading microcontroller datasheets, and the clocks and resets underneath everything.",
+          modules: [
+            {
+              slug: "anatomy-of-a-microcontroller",
+              title: "Anatomy of a microcontroller",
+              lessons: [insideAMicrocontroller, rp2350AndEsp32s3Compared, datasheetReadingLab],
+            },
+            {
+              slug: "clocks-and-reset",
+              title: "Clocks and reset",
+              lessons: [clockSourcesAndPlls, resetSourcesAndBrownOut, clockAndResetLab],
+            },
+          ],
+        },
+        {
+          slug: "digital-and-analog-io",
+          title: "Digital and Analog I/O in Practice",
+          summary: "What a GPIO can and cannot do, how to connect 3.3 V and 5 V parts safely, how to drive LEDs, relays and motors through transistors, and how to bring a real analog signal into the ADC.",
+          modules: [
+            {
+              slug: "digital-outputs-and-limits",
+              title: "Digital outputs and their limits",
+              lessons: [gpioElectricalLimits, levelShifting],
+            },
+            {
+              slug: "driving-loads-and-sensing",
+              title: "Driving loads and sensing analog signals",
+              lessons: [drivingLoads, analogInputs],
+            },
+          ],
+        },
+        {
+          slug: "power-and-low-power-design",
+          title: "Power and Low-Power Design",
+          summary: "Where a board's rails come from, how linear and switching regulators differ, how sleep modes work, and how to measure current and estimate battery life honestly.",
+          modules: [
+            {
+              slug: "powering-the-board",
+              title: "Powering the board and sleeping",
+              lessons: [boardPowerSupplies, sleepModes],
+            },
+            {
+              slug: "measuring-power",
+              title: "Measuring power",
+              lessons: [currentMeasurementLab],
+            },
+          ],
+        },
+        {
+          slug: "boot-updates-and-storage",
+          title: "Boot, Updates and Storage",
+          summary: "The code that runs before main(), how boards are recovered, how to ship a firmware update that survives power loss, and how to store settings in flash without wearing it out.",
+          modules: [
+            {
+              slug: "from-reset-to-application",
+              title: "From reset to application",
+              lessons: [bootSequence, flashStorageLab, firmwareUpdates],
+            },
+          ],
+        },
       ],
     },
     {
