@@ -77,6 +77,9 @@ import { adcLightSensorLab } from "./embedded-c/33-adc-light-sensor-lab";
 import { dmaFundamentals } from "./embedded-c/34-dma-fundamentals";
 import { adcDmaCaptureLab } from "./embedded-c/35-adc-dma-capture-lab";
 import { watchdogRecoveryLab } from "./embedded-c/36-watchdog-recovery-lab";
+import { superLoopToScheduler } from "./embedded-c/37-super-loop-to-scheduler";
+import { rtosTasksAndSynchronisation } from "./embedded-c/38-rtos-tasks-and-synchronisation";
+import { freertosOnThePicoLab } from "./embedded-c/39-freertos-on-the-pico-lab";
 
 /**
  * Authored curriculum. Validated with `curriculumSchema` and
@@ -277,6 +280,11 @@ export const curriculum: CurriculumContent = {
               slug: "dma-and-watchdog",
               title: "DMA and the watchdog",
               lessons: [dmaFundamentals, adcDmaCaptureLab, watchdogRecoveryLab],
+            },
+            {
+              slug: "rtos-fundamentals",
+              title: "RTOS fundamentals",
+              lessons: [superLoopToScheduler, rtosTasksAndSynchronisation, freertosOnThePicoLab],
             },
           ],
         },
