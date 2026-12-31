@@ -92,8 +92,8 @@ src/server/              Database, authentication, and learning services
 content/                 Validated curriculum and component catalog source
 scripts/                 Curriculum seeding and content checks
 drizzle/                 SQL migrations
- tests/unit/             Vitest tests
- tests/e2e/              Playwright tests
+tests/unit/              Vitest tests
+tests/e2e/               Playwright tests
 ```
 
 Lesson and catalog source is validated before use. To change curriculum content, edit the relevant files under `content/`, then run `bun run db:seed` to update the local database.
