@@ -1,0 +1,102 @@
+import type { LessonContent } from "../../src/domain/learning/content-schema";
+import { refs as ef } from "../electronics-foundations/shared";
+import { ref } from "./shared";
+
+export const sleepModes: LessonContent = {
+  slug: "sleep-modes-and-event-driven-firmware",
+  title: "Sleep modes and event-driven firmware",
+  summary: "A battery-powered device spends most of its life waiting. Learn what sleep, dormant and deep-sleep modes switch off, which events can wake the chip, how to calculate average current from a duty cycle, and why event-driven firmware beats a busy loop.",
+  estimatedMinutes: 35,
+  reviewStatus: "draft",
+  objectives: [
+    "Compare the RP2350's and ESP32-S3's low-power modes and their wake sources.",
+    "Calculate average current from active time, sleep current and period.",
+    "Restructure a polling loop into event-driven firmware that spends most of its time asleep.",
+  ],
+  prerequisites: ["clock-sources-and-plls", "hardware-timers-and-alarms", "power-management"],
+  blocks: [
+    { type: "heading", text: "Waiting is the main job" },
+    { type: "paragraph", text: "A sensor node might measure once a minute and sleep in between. A door sensor might sleep for days until a magnet moves. If the processor runs at full speed while waiting, the battery empties for no reason. Sleep modes switch off clocks and parts of the chip, reducing current from milliamps to microamps. The design question is always the same: what is the longest sleep I can take, and what is the smallest set of events that must wake me?" },
+    { type: "key-terms", terms: [
+      { term: "Sleep mode", meaning: "The processor stops executing and its clock stops, but memory and peripherals keep their state." },
+      { term: "WFI", meaning: "Wait for interrupt: the instruction that puts the core to sleep until an interrupt arrives." },
+      { term: "Dormant mode", meaning: "An RP2350 mode that powers down the core domain while keeping SRAM and configuration, waking on selected events." },
+      { term: "Deep sleep", meaning: "An ESP32-S3 mode that powers down most of the chip, keeping only a small always-on domain and RTC memory." },
+      { term: "Wake source", meaning: "An event that can end a sleep mode, such as a timer, a GPIO edge, a UART byte or a touch input." },
+      { term: "Duty cycle", meaning: "The fraction of time a device is active. A 5 percent duty cycle means active 5 percent of the time." },
+      { term: "Average current", meaning: "The current a device draws over a full period, which decides battery life." },
+      { term: "Race to idle", meaning: "Finishing work as fast as possible, then sleeping, because active time costs far more than sleep time." },
+    ] },
+    { type: "heading", text: "What each mode switches off" },
+    { type: "table", caption: "Low-power modes on the two kit boards", headers: ["Mode", "RP2350", "ESP32-S3"], rows: [
+      ["Run", "Cores and peripherals clocked normally", "Cores and peripherals clocked normally"],
+      ["Sleep (WFI)", "Core clock stops, peripherals and RAM keep state, any enabled interrupt wakes it", "CPU stops, peripherals can keep running; light sleep goes further"],
+      ["Dormant", "Core power domain off, SRAM and chip state retained, wake from selected sources", "Not a separate mode; light sleep is the nearest equivalent"],
+      ["Deep sleep", "The switched core domain can be powered down; the always-on block and RTC keep running", "Most of the chip off; RTC memory and a few wake sources stay alive"],
+      ["Typical deep-sleep current", "Depends on what is left powered; see the datasheet and board design", "About 7 µA for the chip, per the ESP32-S3 datasheet"],
+    ] },
+    { type: "paragraph", text: "Sleep is not free. Waking takes time, and the clocks must start and stabilise before code runs. If you wake every millisecond to check a sensor, the wake-up cost can exceed the saving. Longer sleeps with fewer wake-ups are usually better. Also remember that the rest of the board draws current: a regulator's quiescent current, a pull-up resistor, an LED or a sensor left powered can easily exceed the chip's sleep current." },
+    { type: "callout", tone: "warning", title: "The board often beats the chip" , text: "A development board with a USB-serial chip, a power LED and a 3.3 V regulator may draw milliamps even when the microcontroller is in deep sleep. Measure the whole board, not just the chip, and remove or disable parts that are not needed in the final product." },
+    { type: "heading", text: "Average current and duty cycle" },
+    { type: "paragraph", text: "Battery life depends on the average current over a full cycle, not on the current at any one moment. If a device is active for a short time and asleep for a long time, the average is dominated by the sleep current unless the active current is very large. Write the active time and the sleep time in the same units, and make sure they add up to the period." },
+    { type: "equation", expression: "I_avg = (I_active × t_active + I_sleep × t_sleep) / T", description: "Average current over one period.", inWords: "Multiply each current by the time spent in that state, add them, then divide by the total period.", variables: [
+      { symbol: "I_active", meaning: "current while awake and working", unit: "amperes (A)" },
+      { symbol: "t_active", meaning: "time spent awake in one period", unit: "seconds (s)" },
+      { symbol: "I_sleep", meaning: "current while asleep", unit: "amperes (A)" },
+      { symbol: "t_sleep", meaning: "time spent asleep in one period", unit: "seconds (s)" },
+      { symbol: "T", meaning: "the period, t_active + t_sleep", unit: "seconds (s)" },
+    ] },
+    { type: "reasoning", title: "How to estimate battery life", points: [
+      { claim: "Build a current profile.", explanation: "List each state, its current and how long it lasts, including wake-up and radio transmission." },
+      { claim: "Compute the average current.", explanation: "Use the duty cycle formula over one repeating period." },
+      { claim: "Divide the usable battery capacity by the average.", explanation: "Derate the capacity for temperature, ageing and the regulator's efficiency." },
+    ] },
+    { type: "worked-example", title: "A sensor node that wakes once a minute", problem: "A node wakes for 1 second every 60 seconds. While awake it draws 20 mA; while asleep it draws 7 µA. A 2000 mAh battery can give 80 percent of its rated capacity. Estimate the average current and the battery life.", steps: [
+      "Period T = 60 s. Active time = 1 s, sleep time = 59 s.",
+      "Active charge per period = 20 mA x 1 s = 20 mA·s.",
+      "Sleep charge per period = 0.007 mA x 59 s = 0.413 mA·s.",
+      "Average current = (20 + 0.413) / 60 = 0.340 mA.",
+      "Usable capacity = 2000 mAh x 0.8 = 1600 mAh.",
+      "Life = 1600 mAh / 0.340 mA = 4706 h, about 196 days.",
+    ], answer: "About 0.34 mA average and roughly 196 days from a 2000 mAh battery. Cutting the wake time to 0.2 s would raise the life to about 450 days." },
+    { type: "heading", text: "Event-driven firmware" },
+    { type: "paragraph", text: "A polling loop checks a sensor over and over, even when nothing has changed. Event-driven firmware sleeps until something happens, then handles it and sleeps again. On the RP2350, enable the interrupt source, call the SDK's sleep function or execute WFI, and let the interrupt handler wake the core. On the ESP32-S3, configure the wake source, enter deep sleep, and treat each wake as a fresh start from the reset vector unless you use RTC memory to keep state." },
+    { type: "list", style: "bullet", items: [
+      "Use a timer interrupt for periodic work instead of a delay loop.",
+      "Use a GPIO interrupt for a button or a sensor's ready signal, with a pull-up or pull-down so the pin never floats.",
+      "Use a UART or DMA interrupt to receive data without polling.",
+      "Turn off unused peripherals and their clocks before sleeping.",
+      "Keep the interrupt handler short: set a flag or push data, then return to sleep.",
+      "Account for wake-up time in your timing budget, especially for radio transmissions.",
+    ] },
+    { type: "paragraph", text: "The watchdog needs thought in a low-power design. A watchdog that resets the chip during a long sleep is a bug, not a safety feature. Either pet the watchdog from a timer that runs in sleep, or disable it and rely on the always-on timer to wake the chip, depending on what the datasheet allows. Document the choice, because a future change to the sleep length can silently break it." },
+    { type: "callout", tone: "application", title: "A wake-up checklist", text: "Before shipping a battery device, check: what wakes it, how long it stays awake, what it draws in each state, what happens if a wake event is missed, and how the user can tell it is alive. A device that sleeps forever because of a misconfigured pin is a common and embarrassing failure." },
+    { type: "heading", text: "Key takeaways" },
+    { type: "list", style: "bullet", items: [
+      "Sleep modes stop clocks and power down blocks, cutting current from milliamps to microamps.",
+      "Every mode has a limited set of wake sources; choose the one that matches the event you need.",
+      "Average current decides battery life: I_avg = (I_active x t_active + I_sleep x t_sleep) / T.",
+      "Measure the whole board, because regulators, LEDs and USB chips also draw current.",
+      "Event-driven firmware sleeps until an interrupt, instead of polling in a busy loop.",
+    ] },
+  ],
+  resources: [ref.rp2350Datasheet, ref.pico2wDatasheet, ref.esp32s3Datasheet, ef.malvino],
+  assessment: {
+    title: "Checkpoint: sleep and average current",
+    passingPercent: 67,
+    questions: [
+      { id: "avg", type: "numeric", prompt: "A device draws 10 mA for 2 s and 0.01 mA for 58 s. What is its average current over the 60 s period, in mA?", unit: "mA", answer: 0.343, relativeTolerance: 0.02, explanation: "(10 x 2 + 0.01 x 58) / 60 = 20.58 / 60 = 0.343 mA." },
+      { id: "life", type: "numeric", prompt: "A 1000 mAh battery powers a device averaging 0.5 mA. How many hours will it last, ignoring derating?", unit: "h", answer: 2000, relativeTolerance: 0.02, explanation: "1000 mAh / 0.5 mA = 2000 h." },
+      { id: "wfi", type: "single-choice", prompt: "What does the WFI instruction do?", options: [
+        { id: "a", text: "Stops the core until an enabled interrupt arrives" },
+        { id: "b", text: "Turns off the power supply" },
+        { id: "c", text: "Erases the flash" },
+      ], correctOptionId: "a", explanation: "Wait for interrupt stops execution and the core clock until an interrupt wakes it." },
+      { id: "board", type: "single-choice", prompt: "Why can a development board draw much more than the chip's datasheet sleep current?", options: [
+        { id: "a", text: "The regulator, USB-serial chip, power LED and pull-ups also draw current" },
+        { id: "b", text: "The chip's datasheet is always wrong" },
+        { id: "c", text: "Sleep mode does not work on development boards" },
+      ], correctOptionId: "a", explanation: "Measure the whole board; the supporting parts often dominate standby current." },
+    ],
+  },
+};
