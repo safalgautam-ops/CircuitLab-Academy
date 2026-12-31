@@ -150,6 +150,7 @@ import { orderingAndAssemblingASimplePcb } from "./hardware-reverse-engineering/
 // Path: Hardware Cybersecurity
 import { attackSurfacesOfAnEmbeddedDevice } from "./hardware-cybersecurity/01-attack-surfaces-of-an-embedded-device";
 import { assetsAttackersAndAccessLevels } from "./hardware-cybersecurity/02-assets-attackers-and-access-levels";
+import { threatModellingAnEmbeddedDevice } from "./hardware-cybersecurity/02a-threat-modelling-an-embedded-device";
 import { responsibleDisclosureAndLegalScope } from "./hardware-cybersecurity/03-responsible-disclosure-and-legal-scope";
 import { workingOnlyOnDevicesYouOwn } from "./hardware-cybersecurity/04-working-only-on-devices-you-own";
 import { dumpingSpiFlash } from "./hardware-cybersecurity/05-dumping-spi-flash";
@@ -690,6 +691,7 @@ export const curriculum: CurriculumContent = {
               lessons: [
                 attackSurfacesOfAnEmbeddedDevice,
                 assetsAttackersAndAccessLevels,
+                threatModellingAnEmbeddedDevice,
                 responsibleDisclosureAndLegalScope,
                 workingOnlyOnDevicesYouOwn,
               ],
