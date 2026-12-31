@@ -229,3 +229,40 @@ describe("bench skills videos", () => {
     expect(bad.success).toBe(false);
   });
 });
+
+describe("curriculum and catalog inventory", () => {
+  const courses = curriculum.paths.flatMap((path) => path.courses);
+  const lessons = allLessons(curriculum);
+
+  it("keeps every path large enough to stand on its own", () => {
+    for (const path of curriculum.paths) {
+      expect(path.courses.length, path.slug).toBeGreaterThanOrEqual(4);
+      const pathLessons = path.courses.flatMap((course) => course.modules.flatMap((module) => module.lessons));
+      expect(pathLessons.length, path.slug).toBeGreaterThanOrEqual(16);
+    }
+  });
+
+  it("has the published inventory", () => {
+    expect(curriculum.paths).toHaveLength(7);
+    expect(courses).toHaveLength(33);
+    expect(courses.flatMap((course) => course.modules)).toHaveLength(49);
+    expect(lessons).toHaveLength(161);
+    expect(lessons.reduce((total, lesson) => total + (lesson.assessment?.questions.length ?? 0), 0)).toBe(630);
+  });
+
+  it("keeps path, course and module slugs unique", () => {
+    const slugs = [
+      ...curriculum.paths.map((path) => path.slug),
+      ...curriculum.paths.flatMap((path) => path.courses.map((course) => course.slug)),
+      ...curriculum.paths.flatMap((path) => path.courses.flatMap((course) => course.modules.map((module) => module.slug))),
+    ];
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
+  it("keeps the component catalog complete and unique", async () => {
+    const { catalog } = await import("../../content/components");
+    expect(catalog).toHaveLength(32);
+    const slugs = catalog.map((entry) => entry.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
+});
