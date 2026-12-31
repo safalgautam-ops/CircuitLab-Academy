@@ -19,13 +19,18 @@ test.describe("signed-in reader", () => {
   test("browses paths and reads a lesson", async ({ page }) => {
     await page.goto("/learn");
     await expect(page.getByRole("heading", { name: "Electronics Foundations" })).toBeVisible();
-    // Planned paths are labelled and not linked.
-    const planned = page.getByRole("listitem").filter({ hasText: "Hardware Cybersecurity" });
-    await expect(planned.getByText("Planned", { exact: true })).toBeVisible();
-    await expect(planned.getByRole("link")).toHaveCount(0);
-    await planned.getByText(/^Planned courses/).click();
-    await expect(planned.getByText("Firmware extraction and analysis")).toBeVisible();
+    // Every path is available and linked; none is left as a planned placeholder.
+    await expect(page.getByRole("heading", { name: "Available now" })).toBeVisible();
+    await expect(page.getByText("Planned", { exact: true })).toHaveCount(0);
+    const pathCards = page.getByRole("listitem").filter({ has: page.getByRole("heading", { level: 3 }) });
+    await expect(pathCards).toHaveCount(7);
 
+    const security = page.getByRole("listitem").filter({ hasText: "Hardware Cybersecurity" });
+    await security.getByRole("link", { name: "Hardware Cybersecurity", exact: true }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Hardware Cybersecurity" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "Threat Modelling Hardware" })).toBeVisible();
+
+    await page.goto("/learn");
     await page.getByRole("link", { name: "Electronics Foundations", exact: true }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Electronics Foundations" })).toBeVisible();
     await page.getByRole("link", { name: "Ohm's law" }).click();
