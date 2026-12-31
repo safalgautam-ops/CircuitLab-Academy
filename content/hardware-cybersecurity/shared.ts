@@ -38,6 +38,18 @@ export const ref = {
     url: "https://www.winbond.com/resource-files/W25Q32JV%20RevJ%2012242024%20Plus.pdf",
     kind: "datasheet",
   } satisfies Resource,
+  microsoftThreatModeling: {
+    title: "Threat modeling tool: the STRIDE categories",
+    publisher: "Microsoft Learn",
+    url: "https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats",
+    kind: "reference",
+  } satisfies Resource,
+  nistThreatModeling: {
+    title: "NIST SP 800-154 (Initial Public Draft): Guide to Data-Centric System Threat Modeling",
+    publisher: "National Institute of Standards and Technology",
+    url: "https://csrc.nist.gov/pubs/sp/800/154/ipd",
+    kind: "standard",
+  } satisfies Resource,
   andersonSecurity: {
     title: "Security Engineering, 3rd edition (Ross Anderson)",
     publisher: "Cambridge University Press, 2020",
