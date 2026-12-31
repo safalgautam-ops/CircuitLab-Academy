@@ -4,14 +4,19 @@ CircuitLab Academy is an interactive learning platform for electronics and embed
 
 ## Current status
 
-The project is under active development. The app currently offers two learning paths with 80 lessons in total:
+The project is under active development. The app offers seven learning paths with 161 lessons across 33 courses, 49 modules and 630 checkpoint questions:
 
-- **Electronics Foundations** (41 lessons): circuit fundamentals, semiconductors, digital logic, power and analog electronics, measurement, and practical bench skills.
-- **Embedded C Programming** (39 lessons): C and memory fundamentals through direct RP2350 hardware programming, interrupts, DMA, watchdogs, and an introductory FreeRTOS lab.
+1. **Electronics Foundations** (41 lessons): circuit fundamentals, semiconductors, digital logic, power and analog electronics, measurement, and practical bench skills.
+2. **Embedded C Programming** (39 lessons): C and memory fundamentals through direct RP2350 hardware programming, interrupts, DMA, watchdogs, and an introductory FreeRTOS lab.
+3. **Embedded Systems** (16 lessons): microcontroller anatomy, clocks and reset, I/O limits, power and sleep, boot, flash storage and firmware updates.
+4. **Communication Protocols** (16 lessons): serial links, UART, SPI, I2C, JTAG, SWD, USB and CAN.
+5. **Hardware Debugging and Instrumentation** (16 lessons): safe bench practice, oscilloscopes, logic analysers, SWD and JTAG probes, and a fault-finding method.
+6. **PCB Design and Hardware Reverse Engineering** (16 lessons): reading a board, identifying parts, tracing nets, KiCad schematic capture, routing and ordering a PCB.
+7. **Hardware Cybersecurity** (17 lessons): threat modelling, firmware extraction and analysis, debug interfaces, bootloader weaknesses, secure boot, signed updates, side channels and fault injection.
 
-Lessons include interactive diagrams and examples, and checkpoints are graded on the server. Signed-in learners can track progress from their dashboard. The component catalog contains 33 reference entries with interactive, code-built 3D models and accessible text descriptions.
+Lessons include diagrams, worked reasoning and examples, and checkpoints are graded on the server. Signed-in learners can track progress from their dashboard. The component catalog contains 32 reference entries with interactive, code-built 3D models and accessible text descriptions.
 
-This is an early-stage project, not a finished production service. Curriculum lessons are currently marked as drafts pending technical review. The Circuit Lab and Hardware Hacking Lab pages are previews; circuit simulation, hands-on lab activities, and the planned learning paths are not yet implemented. Account email verification and password reset are also not available yet.
+This is an early-stage project, not a finished production service. All 161 lessons are marked as drafts pending technical review. The Circuit Lab and Hardware Hacking Lab pages are previews: circuit simulation, hands-on lab activities and automated firmware exercises are not implemented. Account email verification and password reset are also not available yet. Continuous integration runs lint, typecheck, unit tests, a production build and Playwright end-to-end tests on every push.
 
 ## Technology
 
