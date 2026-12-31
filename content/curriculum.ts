@@ -130,6 +130,40 @@ import { swdAndJtagProbes } from "./hardware-debugging/13-swd-and-jtag-probes";
 import { breakpointsSteppingAndMemoryViews } from "./hardware-debugging/14-breakpoints-stepping-and-memory-views";
 import { openocdAndGdbBasics } from "./hardware-debugging/15-openocd-and-gdb-basics";
 import { aMethodForFindingFaults } from "./hardware-debugging/16-a-method-for-finding-faults";
+// Path: PCB Design and Hardware Reverse Engineering
+import { pcbLayersTracesAndVias } from "./hardware-reverse-engineering/01-pcb-layers-traces-and-vias";
+import { silkscreenReferenceDesignatorsAndTestPoints } from "./hardware-reverse-engineering/02-silkscreen-reference-designators-and-test-points";
+import { throughHoleAndSmdPackages } from "./hardware-reverse-engineering/03-through-hole-and-smd-packages";
+import { photographingAndDocumentingABoard } from "./hardware-reverse-engineering/04-photographing-and-documenting-a-board";
+import { icMarkingsAndPackageCodes } from "./hardware-reverse-engineering/05-ic-markings-and-package-codes";
+import { findingTheRightDatasheet } from "./hardware-reverse-engineering/06-finding-the-right-datasheet";
+import { passiveComponentCodes } from "./hardware-reverse-engineering/07-passive-component-codes";
+import { recognisingRegulatorsFlashAndMicrocontrollers } from "./hardware-reverse-engineering/08-recognising-regulators-flash-and-microcontrollers";
+import { continuityTracingWithAMultimeter } from "./hardware-reverse-engineering/09-continuity-tracing-with-a-multimeter";
+import { redrawingASchematicFromABoard } from "./hardware-reverse-engineering/10-redrawing-a-schematic-from-a-board";
+import { findingPowerRailsAndGround } from "./hardware-reverse-engineering/11-finding-power-rails-and-ground";
+import { locatingDebugHeadersAndUnpopulatedPads } from "./hardware-reverse-engineering/12-locating-debug-headers-and-unpopulated-pads";
+import { schematicCaptureInKicad } from "./hardware-reverse-engineering/13-schematic-capture-in-kicad";
+import { footprintsAndDesignRules } from "./hardware-reverse-engineering/14-footprints-and-design-rules";
+import { routingGroundPlanesAndDecoupling } from "./hardware-reverse-engineering/15-routing-ground-planes-and-decoupling";
+import { orderingAndAssemblingASimplePcb } from "./hardware-reverse-engineering/16-ordering-and-assembling-a-simple-pcb";
+// Path: Hardware Cybersecurity
+import { attackSurfacesOfAnEmbeddedDevice } from "./hardware-cybersecurity/01-attack-surfaces-of-an-embedded-device";
+import { assetsAttackersAndAccessLevels } from "./hardware-cybersecurity/02-assets-attackers-and-access-levels";
+import { responsibleDisclosureAndLegalScope } from "./hardware-cybersecurity/03-responsible-disclosure-and-legal-scope";
+import { workingOnlyOnDevicesYouOwn } from "./hardware-cybersecurity/04-working-only-on-devices-you-own";
+import { dumpingSpiFlash } from "./hardware-cybersecurity/05-dumping-spi-flash";
+import { readingFirmwareOverDebug } from "./hardware-cybersecurity/06-reading-firmware-over-debug";
+import { unpackingFirmwareImages } from "./hardware-cybersecurity/07-unpacking-firmware-images";
+import { findingSecretsInFirmware } from "./hardware-cybersecurity/08-finding-secrets-in-firmware";
+import { exposedUartConsoles } from "./hardware-cybersecurity/09-exposed-uart-consoles";
+import { jtagSwdAndReadoutProtection } from "./hardware-cybersecurity/10-jtag-swd-and-readout-protection";
+import { bootloaderWeaknesses } from "./hardware-cybersecurity/11-bootloader-weaknesses";
+import { defendingDebugInterfaces } from "./hardware-cybersecurity/12-defending-debug-interfaces";
+import { secureBootAndChainsOfTrust } from "./hardware-cybersecurity/13-secure-boot-and-chains-of-trust";
+import { signedAndEncryptedUpdates } from "./hardware-cybersecurity/14-signed-and-encrypted-updates";
+import { sideChannelAttacksInConcept } from "./hardware-cybersecurity/15-side-channel-attacks-in-concept";
+import { faultInjectionInConcept } from "./hardware-cybersecurity/16-fault-injection-in-concept";
 
 /**
  * Authored curriculum. Validated with `curriculumSchema` and
@@ -566,27 +600,153 @@ export const curriculum: CurriculumContent = {
     {
       slug: "hardware-reverse-engineering",
       title: "PCB Design and Hardware Reverse Engineering",
-      summary: "PCB layers, SMD components, IC identification, datasheets, schematics, board inspection and circuit tracing.",
-      status: "planned",
-      courses: [],
-      outline: [
-        { title: "Reading a PCB", topics: ["Layers, traces, vias and planes", "Silkscreen, reference designators and test points", "Through-hole and SMD packages", "Photographing and documenting a board"] },
-        { title: "Identifying components", topics: ["IC markings and package codes", "Finding and reading datasheets", "Passive component codes", "Recognising regulators, flash and microcontrollers"] },
-        { title: "Tracing circuits", topics: ["Continuity tracing with a multimeter", "Redrawing a schematic from a board", "Finding power rails and ground", "Locating debug headers and unpopulated pads"] },
-        { title: "Designing a board", topics: ["Schematic capture in KiCad", "Footprints and layout rules", "Routing, ground planes and decoupling", "Ordering and assembling a simple PCB"] },
+      summary: "Read a real board layer by layer, identify its parts from markings and datasheets, trace circuits into a schematic, then design, route and order a board of your own.",
+      status: "available",
+      courses: [
+        {
+          slug: "reading-a-pcb",
+          title: "Reading a PCB",
+          summary: "Layers, traces, vias and planes, the silkscreen and reference designators, the packages parts come in, and how to photograph and document a board before you touch it.",
+          modules: [
+            {
+              slug: "board-anatomy",
+              title: "Board anatomy and documentation",
+              lessons: [
+                pcbLayersTracesAndVias,
+                silkscreenReferenceDesignatorsAndTestPoints,
+                throughHoleAndSmdPackages,
+                photographingAndDocumentingABoard,
+              ],
+            },
+          ],
+        },
+        {
+          slug: "identifying-components",
+          title: "Identifying Components",
+          summary: "Decode IC markings and package codes, find the right datasheet, read passive component codes, and recognise the regulators, flash chips and microcontrollers that make a board work.",
+          modules: [
+            {
+              slug: "parts-and-paperwork",
+              title: "Parts and paperwork",
+              lessons: [
+                icMarkingsAndPackageCodes,
+                findingTheRightDatasheet,
+                passiveComponentCodes,
+                recognisingRegulatorsFlashAndMicrocontrollers,
+              ],
+            },
+          ],
+        },
+        {
+          slug: "tracing-circuits",
+          title: "Tracing Circuits",
+          summary: "Use continuity to follow a net, redraw a schematic from a physical board, find the power rails and ground, and locate debug headers and unpopulated pads.",
+          modules: [
+            {
+              slug: "from-board-to-schematic",
+              title: "From board to schematic",
+              lessons: [
+                continuityTracingWithAMultimeter,
+                redrawingASchematicFromABoard,
+                findingPowerRailsAndGround,
+                locatingDebugHeadersAndUnpopulatedPads,
+              ],
+            },
+          ],
+        },
+        {
+          slug: "designing-a-board",
+          title: "Designing a Board",
+          summary: "Capture a schematic in KiCad, choose footprints and design rules, route with ground planes and decoupling, then order and assemble a simple PCB.",
+          modules: [
+            {
+              slug: "kicad-workflow",
+              title: "From schematic to manufactured board",
+              lessons: [
+                schematicCaptureInKicad,
+                footprintsAndDesignRules,
+                routingGroundPlanesAndDecoupling,
+                orderingAndAssemblingASimplePcb,
+              ],
+            },
+          ],
+        },
       ],
     },
     {
       slug: "hardware-cybersecurity",
       title: "Hardware Cybersecurity",
-      summary: "Attack surfaces, firmware extraction and reverse engineering, debug interface exploitation, secure boot and fault injection. Best taken after the other paths.",
-      status: "planned",
-      courses: [],
-      outline: [
-        { title: "Threat modelling hardware", topics: ["Attack surfaces of an embedded device", "Assets, attackers and access levels", "Responsible disclosure and legal scope", "Working only on devices you own"] },
-        { title: "Firmware extraction and analysis", topics: ["Dumping SPI flash", "Reading firmware over debug interfaces", "Unpacking filesystems with binwalk", "Finding secrets and keys in firmware"] },
-        { title: "Debug interface exploitation", topics: ["Using an exposed UART console", "JTAG and SWD access and read-out protection", "Bootloader weaknesses", "Defences: disabling and locking debug"] },
-        { title: "Secure design and advanced attacks", topics: ["Secure boot and chains of trust", "Encrypted and signed firmware updates", "Side-channel attacks in concept", "Fault injection in concept, on low-voltage development boards"] },
+      summary: "Threat modelling a device, extracting and analysing its firmware, understanding debug interfaces and bootloaders, and designing secure boot, updates and protections against side-channel and fault attacks. Best taken after the other paths.",
+      status: "available",
+      courses: [
+        {
+          slug: "threat-modelling-hardware",
+          title: "Threat Modelling Hardware",
+          summary: "List a device's attack surfaces, decide what it protects and from whom, learn the legal and ethical boundaries, and set up a lab where testing is contained.",
+          modules: [
+            {
+              slug: "surfaces-assets-and-scope",
+              title: "Surfaces, assets and scope",
+              lessons: [
+                attackSurfacesOfAnEmbeddedDevice,
+                assetsAttackersAndAccessLevels,
+                responsibleDisclosureAndLegalScope,
+                workingOnlyOnDevicesYouOwn,
+              ],
+            },
+          ],
+        },
+        {
+          slug: "firmware-extraction-and-analysis",
+          title: "Firmware Extraction and Analysis",
+          summary: "Read a flash chip, read memory over a debug port, unpack an image into its parts, and find the secrets that should never have been in it.",
+          modules: [
+            {
+              slug: "getting-the-firmware",
+              title: "Getting and unpacking the firmware",
+              lessons: [
+                dumpingSpiFlash,
+                readingFirmwareOverDebug,
+                unpackingFirmwareImages,
+                findingSecretsInFirmware,
+              ],
+            },
+          ],
+        },
+        {
+          slug: "debug-interface-exploitation",
+          title: "Debug Interface Exploitation",
+          summary: "What an exposed console, debug port or bootloader gives an attacker, how read-out protection changes the picture, and how to lock a device down without losing recovery.",
+          modules: [
+            {
+              slug: "ports-and-bootloaders",
+              title: "Ports, protection and bootloaders",
+              lessons: [
+                exposedUartConsoles,
+                jtagSwdAndReadoutProtection,
+                bootloaderWeaknesses,
+                defendingDebugInterfaces,
+              ],
+            },
+          ],
+        },
+        {
+          slug: "secure-design-and-advanced-attacks",
+          title: "Secure Design and Advanced Attacks",
+          summary: "Chains of trust and secure boot, signed and encrypted updates, and the concepts behind side-channel and fault-injection attacks with the defences that reduce them.",
+          modules: [
+            {
+              slug: "trust-and-updates",
+              title: "Trust, updates and physical attacks",
+              lessons: [
+                secureBootAndChainsOfTrust,
+                signedAndEncryptedUpdates,
+                sideChannelAttacksInConcept,
+                faultInjectionInConcept,
+              ],
+            },
+          ],
+        },
       ],
     },
   ],

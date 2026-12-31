@@ -28,8 +28,8 @@ const paths = [
   { title: "Embedded Systems", status: "Available now" },
   { title: "Communication Protocols", status: "Available now" },
   { title: "Hardware Debugging and Instrumentation", status: "Available now" },
-  { title: "PCB Design and Hardware Reverse Engineering", status: "Planned" },
-  { title: "Hardware Cybersecurity", status: "Planned" },
+  { title: "PCB Design and Hardware Reverse Engineering", status: "Available now" },
+  { title: "Hardware Cybersecurity", status: "Available now" },
 ] as const;
 
 const principles = [
