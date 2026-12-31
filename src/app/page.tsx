@@ -24,12 +24,12 @@ const cycle = [
 
 const paths = [
   { title: "Electronics Foundations", status: "Available now" },
-  { title: "Embedded C Programming", status: "Available now" },
-  { title: "Embedded Systems", status: "Available now" },
-  { title: "Communication Protocols", status: "Available now" },
-  { title: "Hardware Debugging and Instrumentation", status: "Available now" },
-  { title: "PCB Design and Hardware Reverse Engineering", status: "Available now" },
-  { title: "Hardware Cybersecurity", status: "Available now" },
+  { title: "Embedded C Programming", status: "Planned" },
+  { title: "Embedded Systems", status: "Planned" },
+  { title: "Communication Protocols", status: "Planned" },
+  { title: "Hardware Debugging and Instrumentation", status: "Planned" },
+  { title: "PCB Design and Hardware Reverse Engineering", status: "Planned" },
+  { title: "Hardware Cybersecurity", status: "Planned" },
 ] as const;
 
 const principles = [

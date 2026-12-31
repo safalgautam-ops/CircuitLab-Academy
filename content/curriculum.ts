@@ -80,90 +80,6 @@ import { watchdogRecoveryLab } from "./embedded-c/36-watchdog-recovery-lab";
 import { superLoopToScheduler } from "./embedded-c/37-super-loop-to-scheduler";
 import { rtosTasksAndSynchronisation } from "./embedded-c/38-rtos-tasks-and-synchronisation";
 import { freertosOnThePicoLab } from "./embedded-c/39-freertos-on-the-pico-lab";
-import { insideAMicrocontroller } from "./embedded-systems/01-inside-a-microcontroller";
-import { rp2350AndEsp32s3Compared } from "./embedded-systems/02-rp2350-and-esp32-s3-compared";
-import { datasheetReadingLab } from "./embedded-systems/03-datasheet-reading-lab";
-import { clockSourcesAndPlls } from "./embedded-systems/04-clock-sources-and-plls";
-import { resetSourcesAndBrownOut } from "./embedded-systems/05-reset-sources-and-brown-out";
-import { clockAndResetLab } from "./embedded-systems/06-clock-and-reset-lab";
-import { gpioElectricalLimits } from "./embedded-systems/07-gpio-electrical-limits-and-drive-strength";
-import { levelShifting } from "./embedded-systems/08-level-shifting-between-3v3-and-5v";
-import { drivingLoads } from "./embedded-systems/09-driving-leds-relays-and-motors";
-import { analogInputs } from "./embedded-systems/10-analog-inputs-dividers-filters-and-adc-impedance";
-import { boardPowerSupplies } from "./embedded-systems/11-power-supplies-and-regulators-on-a-board";
-import { sleepModes } from "./embedded-systems/12-sleep-modes-and-event-driven-firmware";
-import { currentMeasurementLab } from "./embedded-systems/13-measuring-current-and-battery-life-lab";
-import { bootSequence } from "./embedded-systems/14-boot-sequence-and-bootloaders";
-import { firmwareUpdates } from "./embedded-systems/15-firmware-updates-and-ab-partitions";
-import { flashStorageLab } from "./embedded-systems/16-flash-storage-wear-and-settings-lab";
-// Path: Communication Protocols
-import { synchronousAndAsynchronousLinks } from "./communication-protocols/01-synchronous-and-asynchronous-links";
-import { baudRateAndFraming } from "./communication-protocols/02-baud-rate-and-framing";
-import { logicLevelsAndSharedGround } from "./communication-protocols/03-logic-levels-and-shared-ground";
-import { readingTimingDiagrams } from "./communication-protocols/04-reading-timing-diagrams";
-import { uartFrameFormatAndSettings } from "./communication-protocols/05-uart-frame-format-and-settings";
-import { usbToTtlAdapters } from "./communication-protocols/06-usb-to-ttl-adapters";
-import { findingASerialConsole } from "./communication-protocols/07-finding-a-serial-console";
-import { capturingUartWithALogicAnalyser } from "./communication-protocols/08-capturing-uart-with-a-logic-analyser";
-import { spiBasicsAndClockModes } from "./communication-protocols/09-spi-basics-and-clock-modes";
-import { readingAnSpiFlashChip } from "./communication-protocols/10-reading-an-spi-flash-chip";
-import { i2cAddressingAndPullUps } from "./communication-protocols/11-i2c-addressing-and-pull-ups";
-import { talkingToAnI2cSensor } from "./communication-protocols/12-talking-to-an-i2c-sensor";
-import { jtagChainAndTapStates } from "./communication-protocols/13-jtag-chain-and-tap-states";
-import { swdOnArmCortexM } from "./communication-protocols/14-swd-on-arm-cortex-m";
-import { usbDeviceBasics } from "./communication-protocols/15-usb-device-basics";
-import { canBusFramesAndArbitration } from "./communication-protocols/16-can-bus-frames-and-arbitration";
-// Path: Hardware Debugging and Instrumentation
-import { benchSuppliesAndCurrentLimits } from "./hardware-debugging/01-bench-supplies-and-current-limits";
-import { esdSafeHandlingOnTheBench } from "./hardware-debugging/02-esd-safe-handling-on-the-bench";
-import { probingSafely } from "./hardware-debugging/03-probing-safely";
-import { keepingALabNotebook } from "./hardware-debugging/04-keeping-a-lab-notebook";
-import { oscilloscopeControlsAndTriggering } from "./hardware-debugging/05-oscilloscope-controls-and-triggering";
-import { probeCompensationAndGrounding } from "./hardware-debugging/06-probe-compensation-and-grounding";
-import { measuringAmplitudeTimeAndFrequency } from "./hardware-debugging/07-measuring-amplitude-time-and-frequency";
-import { spottingNoiseAndRinging } from "./hardware-debugging/08-spotting-noise-and-ringing";
-import { logicAnalyserBasics } from "./hardware-debugging/09-logic-analyser-basics";
-import { protocolDecodersInPractice } from "./hardware-debugging/10-protocol-decoders-in-practice";
-import { patternAndStateTriggers } from "./hardware-debugging/11-pattern-and-state-triggers";
-import { capturingAndAnnotatingEvidence } from "./hardware-debugging/12-capturing-and-annotating-evidence";
-import { swdAndJtagProbes } from "./hardware-debugging/13-swd-and-jtag-probes";
-import { breakpointsSteppingAndMemoryViews } from "./hardware-debugging/14-breakpoints-stepping-and-memory-views";
-import { openocdAndGdbBasics } from "./hardware-debugging/15-openocd-and-gdb-basics";
-import { aMethodForFindingFaults } from "./hardware-debugging/16-a-method-for-finding-faults";
-// Path: PCB Design and Hardware Reverse Engineering
-import { pcbLayersTracesAndVias } from "./hardware-reverse-engineering/01-pcb-layers-traces-and-vias";
-import { silkscreenReferenceDesignatorsAndTestPoints } from "./hardware-reverse-engineering/02-silkscreen-reference-designators-and-test-points";
-import { throughHoleAndSmdPackages } from "./hardware-reverse-engineering/03-through-hole-and-smd-packages";
-import { photographingAndDocumentingABoard } from "./hardware-reverse-engineering/04-photographing-and-documenting-a-board";
-import { icMarkingsAndPackageCodes } from "./hardware-reverse-engineering/05-ic-markings-and-package-codes";
-import { findingTheRightDatasheet } from "./hardware-reverse-engineering/06-finding-the-right-datasheet";
-import { passiveComponentCodes } from "./hardware-reverse-engineering/07-passive-component-codes";
-import { recognisingRegulatorsFlashAndMicrocontrollers } from "./hardware-reverse-engineering/08-recognising-regulators-flash-and-microcontrollers";
-import { continuityTracingWithAMultimeter } from "./hardware-reverse-engineering/09-continuity-tracing-with-a-multimeter";
-import { redrawingASchematicFromABoard } from "./hardware-reverse-engineering/10-redrawing-a-schematic-from-a-board";
-import { findingPowerRailsAndGround } from "./hardware-reverse-engineering/11-finding-power-rails-and-ground";
-import { locatingDebugHeadersAndUnpopulatedPads } from "./hardware-reverse-engineering/12-locating-debug-headers-and-unpopulated-pads";
-import { schematicCaptureInKicad } from "./hardware-reverse-engineering/13-schematic-capture-in-kicad";
-import { footprintsAndDesignRules } from "./hardware-reverse-engineering/14-footprints-and-design-rules";
-import { routingGroundPlanesAndDecoupling } from "./hardware-reverse-engineering/15-routing-ground-planes-and-decoupling";
-import { orderingAndAssemblingASimplePcb } from "./hardware-reverse-engineering/16-ordering-and-assembling-a-simple-pcb";
-// Path: Hardware Cybersecurity
-import { attackSurfacesOfAnEmbeddedDevice } from "./hardware-cybersecurity/01-attack-surfaces-of-an-embedded-device";
-import { assetsAttackersAndAccessLevels } from "./hardware-cybersecurity/02-assets-attackers-and-access-levels";
-import { responsibleDisclosureAndLegalScope } from "./hardware-cybersecurity/03-responsible-disclosure-and-legal-scope";
-import { workingOnlyOnDevicesYouOwn } from "./hardware-cybersecurity/04-working-only-on-devices-you-own";
-import { dumpingSpiFlash } from "./hardware-cybersecurity/05-dumping-spi-flash";
-import { readingFirmwareOverDebug } from "./hardware-cybersecurity/06-reading-firmware-over-debug";
-import { unpackingFirmwareImages } from "./hardware-cybersecurity/07-unpacking-firmware-images";
-import { findingSecretsInFirmware } from "./hardware-cybersecurity/08-finding-secrets-in-firmware";
-import { exposedUartConsoles } from "./hardware-cybersecurity/09-exposed-uart-consoles";
-import { jtagSwdAndReadoutProtection } from "./hardware-cybersecurity/10-jtag-swd-and-readout-protection";
-import { bootloaderWeaknesses } from "./hardware-cybersecurity/11-bootloader-weaknesses";
-import { defendingDebugInterfaces } from "./hardware-cybersecurity/12-defending-debug-interfaces";
-import { secureBootAndChainsOfTrust } from "./hardware-cybersecurity/13-secure-boot-and-chains-of-trust";
-import { signedAndEncryptedUpdates } from "./hardware-cybersecurity/14-signed-and-encrypted-updates";
-import { sideChannelAttacksInConcept } from "./hardware-cybersecurity/15-side-channel-attacks-in-concept";
-import { faultInjectionInConcept } from "./hardware-cybersecurity/16-fault-injection-in-concept";
 
 /**
  * Authored curriculum. Validated with `curriculumSchema` and
@@ -377,376 +293,66 @@ export const curriculum: CurriculumContent = {
     {
       slug: "embedded-systems",
       title: "Embedded Systems",
-      summary: "The microcontroller as a system: architecture, clocks and resets, GPIO electrical limits, level shifting and driving real loads, analog inputs, power and sleep, and bootloaders, firmware updates and flash storage.",
-      status: "available",
-      courses: [
-        {
-          slug: "inside-a-microcontroller",
-          title: "Inside a Microcontroller",
-          summary: "The blocks a microcontroller is built from, the RP2350 and ESP32-S3 compared from their datasheets, reading microcontroller datasheets, and the clocks and resets underneath everything.",
-          modules: [
-            {
-              slug: "anatomy-of-a-microcontroller",
-              title: "Anatomy of a microcontroller",
-              lessons: [insideAMicrocontroller, rp2350AndEsp32s3Compared, datasheetReadingLab],
-            },
-            {
-              slug: "clocks-and-reset",
-              title: "Clocks and reset",
-              lessons: [clockSourcesAndPlls, resetSourcesAndBrownOut, clockAndResetLab],
-            },
-          ],
-        },
-        {
-          slug: "digital-and-analog-io",
-          title: "Digital and Analog I/O in Practice",
-          summary: "What a GPIO can and cannot do, how to connect 3.3 V and 5 V parts safely, how to drive LEDs, relays and motors through transistors, and how to bring a real analog signal into the ADC.",
-          modules: [
-            {
-              slug: "digital-outputs-and-limits",
-              title: "Digital outputs and their limits",
-              lessons: [gpioElectricalLimits, levelShifting],
-            },
-            {
-              slug: "driving-loads-and-sensing",
-              title: "Driving loads and sensing analog signals",
-              lessons: [drivingLoads, analogInputs],
-            },
-          ],
-        },
-        {
-          slug: "power-and-low-power-design",
-          title: "Power and Low-Power Design",
-          summary: "Where a board's rails come from, how linear and switching regulators differ, how sleep modes work, and how to measure current and estimate battery life honestly.",
-          modules: [
-            {
-              slug: "powering-the-board",
-              title: "Powering the board and sleeping",
-              lessons: [boardPowerSupplies, sleepModes],
-            },
-            {
-              slug: "measuring-power",
-              title: "Measuring power",
-              lessons: [currentMeasurementLab],
-            },
-          ],
-        },
-        {
-          slug: "boot-updates-and-storage",
-          title: "Boot, Updates and Storage",
-          summary: "The code that runs before main(), how boards are recovered, how to ship a firmware update that survives power loss, and how to store settings in flash without wearing it out.",
-          modules: [
-            {
-              slug: "from-reset-to-application",
-              title: "From reset to application",
-              lessons: [bootSequence, flashStorageLab, firmwareUpdates],
-            },
-          ],
-        },
+      summary: "Microcontroller architecture, GPIO, clocks, interrupts, timers, PWM, memory architecture and bootloaders.",
+      status: "planned",
+      courses: [],
+      outline: [
+        { title: "Inside a microcontroller", topics: ["CPU core, flash, RAM and peripherals", "The memory map", "Clocks and the reset sequence", "Reading a microcontroller datasheet"] },
+        { title: "Digital and analog I/O", topics: ["GPIO input, output, pull-ups and drive strength", "Debouncing buttons", "Using the built-in ADC", "Driving LEDs, relays and motors safely through transistors"] },
+        { title: "Time and events", topics: ["Hardware timers and counters", "Interrupts and priorities", "PWM generation", "Low-power and sleep modes"] },
+        { title: "Startup and storage", topics: ["Vector table and startup code", "Bootloaders and firmware updates", "Flash, EEPROM and option bytes", "Watchdog timers"] },
       ],
     },
     {
       slug: "communication-protocols",
       title: "Communication Protocols",
-      summary: "Serial links from the wire up: baud rates and framing, UART consoles, SPI and I2C devices, and the debug and system buses JTAG, SWD, USB and CAN.",
-      status: "available",
-      courses: [
-        {
-          slug: "serial-communication-basics",
-          title: "Serial Communication Basics",
-          summary: "What a serial link is, how baud rate and framing set its timing, why logic levels and ground decide whether it works, and how to read a datasheet timing diagram.",
-          modules: [
-            {
-              slug: "serial-links-and-timing",
-              title: "Serial links and timing",
-              lessons: [
-                synchronousAndAsynchronousLinks,
-                baudRateAndFraming,
-                logicLevelsAndSharedGround,
-                readingTimingDiagrams,
-              ],
-            },
-          ],
-        },
-        {
-          slug: "uart-in-practice",
-          title: "UART in Practice",
-          summary: "Frames and settings, USB-to-TTL adapters, finding a board's debug console, and capturing and decoding UART traffic.",
-          modules: [
-            {
-              slug: "uart-links",
-              title: "UART links on the bench",
-              lessons: [
-                uartFrameFormatAndSettings,
-                usbToTtlAdapters,
-                findingASerialConsole,
-                capturingUartWithALogicAnalyser,
-              ],
-            },
-          ],
-        },
-        {
-          slug: "spi-and-i2c",
-          title: "SPI and I2C Devices",
-          summary: "The two most common chip-to-chip buses: SPI clock modes and flash chips, then I2C addressing, pull-ups and sensor registers.",
-          modules: [
-            {
-              slug: "spi",
-              title: "SPI",
-              lessons: [spiBasicsAndClockModes, readingAnSpiFlashChip],
-            },
-            {
-              slug: "i2c",
-              title: "I2C",
-              lessons: [i2cAddressingAndPullUps, talkingToAnI2cSensor],
-            },
-          ],
-        },
-        {
-          slug: "debug-and-system-buses",
-          title: "Debug and System Buses",
-          summary: "JTAG and SWD for debug access, USB as a device protocol, and CAN for reliable messages between many nodes.",
-          modules: [
-            {
-              slug: "debug-ports",
-              title: "Debug ports",
-              lessons: [jtagChainAndTapStates, swdOnArmCortexM],
-            },
-            {
-              slug: "host-and-system-buses",
-              title: "Host and system buses",
-              lessons: [usbDeviceBasics, canBusFramesAndArbitration],
-            },
-          ],
-        },
+      summary: "UART, SPI, I2C, USB, CAN, JTAG and SWD, with practical signal capture and protocol analysis.",
+      status: "planned",
+      courses: [],
+      outline: [
+        { title: "Serial basics", topics: ["Synchronous versus asynchronous links", "Baud rate, framing and parity", "Logic levels and shared ground", "Reading timing diagrams in datasheets"] },
+        { title: "UART", topics: ["Frame format and common settings", "USB-to-TTL adapters", "Finding a console on a board", "Capturing UART with a logic analyser"] },
+        { title: "SPI and I2C", topics: ["SPI clock modes and chip select", "Reading an SPI flash chip", "I2C addressing, ACK and pull-ups", "Talking to an I2C EEPROM or sensor"] },
+        { title: "Debug and system buses", topics: ["JTAG chain and TAP states", "SWD on Arm Cortex-M", "USB device basics", "CAN bus frames and arbitration"] },
       ],
     },
     {
       slug: "hardware-debugging-and-instrumentation",
       title: "Hardware Debugging and Instrumentation",
-      summary: "A bench that protects the board and the person, oscilloscopes and logic analysers used with confidence, debug probes, and a repeatable method for finding faults.",
-      status: "available",
-      courses: [
-        {
-          slug: "safe-bench-setup",
-          title: "Safe Bench Setup",
-          summary: "Power supplies with current limits, ESD-safe handling, probing without shorts, and a lab notebook that makes a session reproducible.",
-          modules: [
-            {
-              slug: "power-and-protection",
-              title: "Power and protection",
-              lessons: [
-                benchSuppliesAndCurrentLimits,
-                esdSafeHandlingOnTheBench,
-                probingSafely,
-                keepingALabNotebook,
-              ],
-            },
-          ],
-        },
-        {
-          slug: "oscilloscopes",
-          title: "Oscilloscopes",
-          summary: "Vertical scale, timebase and triggering, probe compensation and grounding, measurements from the trace, and telling circuit noise from measurement artifacts.",
-          modules: [
-            {
-              slug: "using-a-scope",
-              title: "Using a scope",
-              lessons: [
-                oscilloscopeControlsAndTriggering,
-                probeCompensationAndGrounding,
-                measuringAmplitudeTimeAndFrequency,
-                spottingNoiseAndRinging,
-              ],
-            },
-          ],
-        },
-        {
-          slug: "logic-analysers",
-          title: "Logic Analysers",
-          summary: "Thresholds, sample rates and depth, protocol decoding, triggers that catch rare events, and captures that stand as evidence.",
-          modules: [
-            {
-              slug: "digital-capture",
-              title: "Digital capture and decode",
-              lessons: [
-                logicAnalyserBasics,
-                protocolDecodersInPractice,
-                patternAndStateTriggers,
-                capturingAndAnnotatingEvidence,
-              ],
-            },
-          ],
-        },
-        {
-          slug: "debuggers-and-fault-finding",
-          title: "Debuggers and Fault Finding",
-          summary: "Connecting SWD and JTAG probes, using breakpoints and memory views, driving OpenOCD and GDB, and a method that reaches the root cause.",
-          modules: [
-            {
-              slug: "debug-sessions",
-              title: "Debug sessions",
-              lessons: [
-                swdAndJtagProbes,
-                breakpointsSteppingAndMemoryViews,
-                openocdAndGdbBasics,
-                aMethodForFindingFaults,
-              ],
-            },
-          ],
-        },
+      summary: "Oscilloscopes, logic analysers, USB-to-TTL adapters, JTAG/SWD debugging, signal analysis and fault diagnosis.",
+      status: "planned",
+      courses: [],
+      outline: [
+        { title: "Bench setup", topics: ["Low-voltage bench power supplies and current limits", "ESD-safe handling", "Probing safely and avoiding shorts", "Keeping a lab notebook"] },
+        { title: "Oscilloscopes", topics: ["Timebase, vertical scale and triggering", "Probe compensation and grounding", "Measuring rise time, frequency and duty cycle", "Spotting noise and ringing"] },
+        { title: "Logic analysers", topics: ["Sample rate and thresholds", "Protocol decoders for UART, SPI and I2C", "Triggers on patterns", "Exporting and annotating captures"] },
+        { title: "Debuggers and fault finding", topics: ["SWD and JTAG debug probes", "Breakpoints, stepping and memory views", "OpenOCD and GDB basics", "A method for finding faults on a board"] },
       ],
     },
     {
       slug: "hardware-reverse-engineering",
       title: "PCB Design and Hardware Reverse Engineering",
-      summary: "Read a real board layer by layer, identify its parts from markings and datasheets, trace circuits into a schematic, then design, route and order a board of your own.",
-      status: "available",
-      courses: [
-        {
-          slug: "reading-a-pcb",
-          title: "Reading a PCB",
-          summary: "Layers, traces, vias and planes, the silkscreen and reference designators, the packages parts come in, and how to photograph and document a board before you touch it.",
-          modules: [
-            {
-              slug: "board-anatomy",
-              title: "Board anatomy and documentation",
-              lessons: [
-                pcbLayersTracesAndVias,
-                silkscreenReferenceDesignatorsAndTestPoints,
-                throughHoleAndSmdPackages,
-                photographingAndDocumentingABoard,
-              ],
-            },
-          ],
-        },
-        {
-          slug: "identifying-components",
-          title: "Identifying Components",
-          summary: "Decode IC markings and package codes, find the right datasheet, read passive component codes, and recognise the regulators, flash chips and microcontrollers that make a board work.",
-          modules: [
-            {
-              slug: "parts-and-paperwork",
-              title: "Parts and paperwork",
-              lessons: [
-                icMarkingsAndPackageCodes,
-                findingTheRightDatasheet,
-                passiveComponentCodes,
-                recognisingRegulatorsFlashAndMicrocontrollers,
-              ],
-            },
-          ],
-        },
-        {
-          slug: "tracing-circuits",
-          title: "Tracing Circuits",
-          summary: "Use continuity to follow a net, redraw a schematic from a physical board, find the power rails and ground, and locate debug headers and unpopulated pads.",
-          modules: [
-            {
-              slug: "from-board-to-schematic",
-              title: "From board to schematic",
-              lessons: [
-                continuityTracingWithAMultimeter,
-                redrawingASchematicFromABoard,
-                findingPowerRailsAndGround,
-                locatingDebugHeadersAndUnpopulatedPads,
-              ],
-            },
-          ],
-        },
-        {
-          slug: "designing-a-board",
-          title: "Designing a Board",
-          summary: "Capture a schematic in KiCad, choose footprints and design rules, route with ground planes and decoupling, then order and assemble a simple PCB.",
-          modules: [
-            {
-              slug: "kicad-workflow",
-              title: "From schematic to manufactured board",
-              lessons: [
-                schematicCaptureInKicad,
-                footprintsAndDesignRules,
-                routingGroundPlanesAndDecoupling,
-                orderingAndAssemblingASimplePcb,
-              ],
-            },
-          ],
-        },
+      summary: "PCB layers, SMD components, IC identification, datasheets, schematics, board inspection and circuit tracing.",
+      status: "planned",
+      courses: [],
+      outline: [
+        { title: "Reading a PCB", topics: ["Layers, traces, vias and planes", "Silkscreen, reference designators and test points", "Through-hole and SMD packages", "Photographing and documenting a board"] },
+        { title: "Identifying components", topics: ["IC markings and package codes", "Finding and reading datasheets", "Passive component codes", "Recognising regulators, flash and microcontrollers"] },
+        { title: "Tracing circuits", topics: ["Continuity tracing with a multimeter", "Redrawing a schematic from a board", "Finding power rails and ground", "Locating debug headers and unpopulated pads"] },
+        { title: "Designing a board", topics: ["Schematic capture in KiCad", "Footprints and layout rules", "Routing, ground planes and decoupling", "Ordering and assembling a simple PCB"] },
       ],
     },
     {
       slug: "hardware-cybersecurity",
       title: "Hardware Cybersecurity",
-      summary: "Threat modelling a device, extracting and analysing its firmware, understanding debug interfaces and bootloaders, and designing secure boot, updates and protections against side-channel and fault attacks. Best taken after the other paths.",
-      status: "available",
-      courses: [
-        {
-          slug: "threat-modelling-hardware",
-          title: "Threat Modelling Hardware",
-          summary: "List a device's attack surfaces, decide what it protects and from whom, learn the legal and ethical boundaries, and set up a lab where testing is contained.",
-          modules: [
-            {
-              slug: "surfaces-assets-and-scope",
-              title: "Surfaces, assets and scope",
-              lessons: [
-                attackSurfacesOfAnEmbeddedDevice,
-                assetsAttackersAndAccessLevels,
-                responsibleDisclosureAndLegalScope,
-                workingOnlyOnDevicesYouOwn,
-              ],
-            },
-          ],
-        },
-        {
-          slug: "firmware-extraction-and-analysis",
-          title: "Firmware Extraction and Analysis",
-          summary: "Read a flash chip, read memory over a debug port, unpack an image into its parts, and find the secrets that should never have been in it.",
-          modules: [
-            {
-              slug: "getting-the-firmware",
-              title: "Getting and unpacking the firmware",
-              lessons: [
-                dumpingSpiFlash,
-                readingFirmwareOverDebug,
-                unpackingFirmwareImages,
-                findingSecretsInFirmware,
-              ],
-            },
-          ],
-        },
-        {
-          slug: "debug-interface-exploitation",
-          title: "Debug Interface Exploitation",
-          summary: "What an exposed console, debug port or bootloader gives an attacker, how read-out protection changes the picture, and how to lock a device down without losing recovery.",
-          modules: [
-            {
-              slug: "ports-and-bootloaders",
-              title: "Ports, protection and bootloaders",
-              lessons: [
-                exposedUartConsoles,
-                jtagSwdAndReadoutProtection,
-                bootloaderWeaknesses,
-                defendingDebugInterfaces,
-              ],
-            },
-          ],
-        },
-        {
-          slug: "secure-design-and-advanced-attacks",
-          title: "Secure Design and Advanced Attacks",
-          summary: "Chains of trust and secure boot, signed and encrypted updates, and the concepts behind side-channel and fault-injection attacks with the defences that reduce them.",
-          modules: [
-            {
-              slug: "trust-and-updates",
-              title: "Trust, updates and physical attacks",
-              lessons: [
-                secureBootAndChainsOfTrust,
-                signedAndEncryptedUpdates,
-                sideChannelAttacksInConcept,
-                faultInjectionInConcept,
-              ],
-            },
-          ],
-        },
+      summary: "Attack surfaces, firmware extraction and reverse engineering, debug interface exploitation, secure boot and fault injection. Best taken after the other paths.",
+      status: "planned",
+      courses: [],
+      outline: [
+        { title: "Threat modelling hardware", topics: ["Attack surfaces of an embedded device", "Assets, attackers and access levels", "Responsible disclosure and legal scope", "Working only on devices you own"] },
+        { title: "Firmware extraction and analysis", topics: ["Dumping SPI flash", "Reading firmware over debug interfaces", "Unpacking filesystems with binwalk", "Finding secrets and keys in firmware"] },
+        { title: "Debug interface exploitation", topics: ["Using an exposed UART console", "JTAG and SWD access and read-out protection", "Bootloader weaknesses", "Defences: disabling and locking debug"] },
+        { title: "Secure design and advanced attacks", topics: ["Secure boot and chains of trust", "Encrypted and signed firmware updates", "Side-channel attacks in concept", "Fault injection in concept, on low-voltage development boards"] },
       ],
     },
   ],

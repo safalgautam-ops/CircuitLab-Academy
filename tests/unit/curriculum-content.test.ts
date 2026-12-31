@@ -64,12 +64,12 @@ describe("authored curriculum", () => {
     expect(curriculum.paths).toHaveLength(7);
   });
 
-  it("has every path available with real courses, and no leftover outlines", () => {
+  it("outlines the courses of every planned path, without em dashes", () => {
     const planned = curriculum.paths.filter((p) => p.status === "planned");
-    expect(planned).toEqual([]);
-    for (const path of curriculum.paths) {
-      expect(path.courses.length, path.slug).toBeGreaterThan(0);
-      expect(path.outline, path.slug).toBeUndefined();
+    expect(planned.length).toBeGreaterThan(0);
+    for (const path of planned) {
+      expect(path.outline?.length ?? 0, path.slug).toBeGreaterThanOrEqual(3);
+      expect(JSON.stringify(path.outline), path.slug).not.toMatch(/\u2014/);
     }
   });
 

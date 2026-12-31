@@ -1,73 +1,99 @@
 # CircuitLab Academy
 
-Interactive electronics and hardware-security learning platform.
+CircuitLab Academy is an interactive learning platform for electronics and embedded systems. It combines structured lessons, graded checkpoints, saved learning progress, and a reference catalog of interactive 3D component models.
 
-## Project status
-Early development. Implemented: accounts, learning paths, lesson viewer with interactive content, checkpoints with server-side grading, saved progress, and a component catalog with interactive 3D models. Circuit Lab and simulation are upcoming.
+## Current status
 
-## Prerequisites
-- [Bun](https://bun.sh) ≥ 1.4 (package manager and script runner)
-- Node.js ≥ 20.12 (Next.js runtime)
-- Docker with Compose v2 (local PostgreSQL)
+The project is under active development. The app currently offers two learning paths with 80 lessons in total:
 
-## First-time setup
+- **Electronics Foundations** (41 lessons): circuit fundamentals, semiconductors, digital logic, power and analog electronics, measurement, and practical bench skills.
+- **Embedded C Programming** (39 lessons): C and memory fundamentals through direct RP2350 hardware programming, interrupts, DMA, watchdogs, and an introductory FreeRTOS lab.
+
+Lessons include interactive diagrams and examples, and checkpoints are graded on the server. Signed-in learners can track progress from their dashboard. The component catalog contains 33 reference entries with interactive, code-built 3D models and accessible text descriptions.
+
+This is an early-stage project, not a finished production service. Curriculum lessons are currently marked as drafts pending technical review. The Circuit Lab and Hardware Hacking Lab pages are previews; circuit simulation, hands-on lab activities, and the planned learning paths are not yet implemented. Account email verification and password reset are also not available yet.
+
+## Technology
+
+- Next.js 16, React 19, and TypeScript
+- PostgreSQL with Drizzle ORM and committed SQL migrations
+- Better Auth for email-and-password accounts
+- Bun for package management and scripts
+- Vitest unit tests and Playwright end-to-end tests
+
+## Run locally
+
+### Prerequisites
+
+- [Bun](https://bun.sh/) 1.4.4 or newer
+- Node.js 20.12 or newer
+- Docker with Docker Compose v2 (for local PostgreSQL)
+
+### Setup
+
 ```bash
 bun install
-cp .env.example .env                 # local development defaults only
-# set BETTER_AUTH_SECRET in .env:     openssl rand -base64 32
-bun run db:setup                     # start PostgreSQL, apply migrations, seed the curriculum
-bunx playwright install chromium     # only needed for end-to-end tests
+cp .env.example .env
 ```
 
-## Development
+Generate a local authentication secret and set `BETTER_AUTH_SECRET` in `.env`:
+
 ```bash
-bun run dev                          # http://localhost:3000
-curl -s localhost:3000/api/health    # {"status":"ok","database":{"status":"ok",...}}
+openssl rand -base64 32
 ```
 
-## Commands
-| Command | Purpose |
+The example environment file contains local-only database defaults. Do not use those defaults or commit real secrets in a deployed environment. Then start the database, apply migrations, and seed the curriculum:
+
+```bash
+bun run db:setup
+bun run dev
+```
+
+Open <http://localhost:3000>. The health endpoint at <http://localhost:3000/api/health> reports application and database status. Docker Compose here is for local development; production deployment is not configured by this repository.
+
+## Common commands
+
+| Command | Description |
 |---|---|
 | `bun run dev` | Start the development server |
-| `bun run build` / `bun run start` | Production build / serve it |
-| `bun run lint` | ESLint |
-| `bun run typecheck` | Generate route types and run `tsc --noEmit` |
-| `bun run test` | Vitest unit tests |
-| `bun run test:e2e` | Playwright tests (builds and serves the app on port 3100; needs `db:setup` first) |
-| `bun run check` | lint + typecheck + unit tests |
-| `bun run db:up` / `db:down` | Start / stop local PostgreSQL (data kept in a Docker volume) |
-| `bun run db:generate -- --name <name>` | Generate a migration from `src/server/db/schema.ts` (review the SQL before committing) |
-| `bun run db:migrate` | Apply pending migrations |
-| `bun run db:seed` | Load/update curriculum from `content/curriculum.ts` (idempotent) |
-| `bun run db:setup` | `db:up` + `db:migrate` + `db:seed` |
-| `bun run db:studio` | Drizzle Studio |
-| `bun run content:check-links` | Check that every video, reference and datasheet linked from the lessons and the component catalog still resolves |
+| `bun run build` | Create a production build |
+| `bun run start` | Serve a production build |
+| `bun run lint` | Run ESLint |
+| `bun run typecheck` | Generate Next.js route types and run TypeScript checks |
+| `bun run test` | Run unit tests with Vitest |
+| `bun run test:e2e` | Run Playwright end-to-end tests; local database setup is required |
+| `bun run check` | Run lint, typecheck, and unit tests |
+| `bun run db:up` / `bun run db:down` | Start or stop the local PostgreSQL service |
+| `bun run db:migrate` | Apply pending database migrations |
+| `bun run db:seed` | Load or update curriculum data (idempotent) |
+| `bun run db:setup` | Start PostgreSQL, apply migrations, and seed curriculum |
+| `bun run db:generate -- --name <name>` | Generate a migration from `src/server/db/schema/`; review generated SQL before committing |
+| `bun run db:studio` | Open Drizzle Studio |
+| `bun run content:check-links` | Check external lesson and catalog references |
+| `bun run content:check-code` | Check code blocks in lesson content |
 
-## Access and sessions
-Everything except the landing page and the sign-in and sign-up pages requires an account. Accounts use email and password; email verification and password reset are not built yet.
+Install the Chromium browser for Playwright when running end-to-end tests for the first time:
 
-A session has two HttpOnly cookies. The session token is the long-lived credential, backed by a database row, valid for 7 days and extended at most once a day while you use the app. Next to it sits a signed copy of the session that lasts 5 minutes; reads trust it until it expires, and it is then re-issued from the database. The app refreshes it in the background while a page is open.
-
-Requests for app pages without a session cookie are redirected to sign-in by `src/proxy.ts`. That is only a first filter: every protected page checks the session on the server before rendering anything, and Server Actions that save progress check it against the database, so a signed-out or revoked session cannot write data.
-
-## Component catalog
-The catalog at `/components` covers 20 common parts, from resistors and LEDs to an SPI flash chip. Each part has a 3D model built in code from simple shapes, with no downloaded model files. Every piece of a model (leads, bands, pins, notch, internal parts) can be clicked to show what it is, and the same explanations are available from a list that works with the keyboard and without WebGL. The 3D viewer loads only on detail pages.
-
-Entries live in `content/components/` and are validated with Zod. A unit test checks that each entry explains exactly the clickable parts of its model. Values are labelled by where they come from: quoted from a linked datasheet or reference, true by definition, or varying by part. The catalog is read-only reference content, so it is served from the validated files rather than the database.
-
-## Layout
-```
-src/app/                 routes: / (landing), (auth)/ sign-in and sign-up, (app)/ signed-in pages
-src/proxy.ts             redirects signed-out requests for app pages to sign-in
-src/app/api/health/      health check (app + database)
-src/components/          layout shell, shared components, shadcn/ui in components/ui
-src/domain/              framework-independent logic: electronics calculations, content schema, grading, progress
-src/lib/                 framework-light helpers (env schema, navigation, safe redirects, auth client)
-src/server/              server-only: db (schema, client), auth (Better Auth), learning (queries, actions)
-content/                 authored curriculum (validated before seeding) and component catalog
-scripts/                 operational scripts (seed, link check)
-drizzle/                 committed SQL migrations
-tests/unit, tests/e2e    Vitest and Playwright tests
+```bash
+bunx playwright install chromium
 ```
 
-Next.js 16 has breaking changes versus older versions; see the bundled docs in `node_modules/next/dist/docs/`.
+## Accounts and access
+
+The landing page and sign-in/sign-up pages are public. Learning, dashboard, and catalog pages require an account. Configure `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL` in `.env`; the application validates its server configuration at startup. Email verification and password reset are not implemented yet.
+
+## Repository structure
+
+```text
+src/app/                 App routes, including learning, catalog, labs, and API health
+src/components/          Shared interface, lesson, auth, and 3D components
+src/domain/              Framework-independent learning, grading, and electronics logic
+src/server/              Database, authentication, and learning services
+content/                 Validated curriculum and component catalog source
+scripts/                 Curriculum seeding and content checks
+drizzle/                 SQL migrations
+ tests/unit/             Vitest tests
+ tests/e2e/              Playwright tests
+```
+
+Lesson and catalog source is validated before use. To change curriculum content, edit the relevant files under `content/`, then run `bun run db:seed` to update the local database.
