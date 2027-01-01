@@ -63,7 +63,8 @@ Current state: Phases 1, 2 and 3 are complete and merged into `main`. Phase 3 ad
 | Human review | Still not done: all 161 lessons remain `reviewStatus: "draft"` |
 | Commits | Authoring order preserved; dates rewritten so all 54 days from 2026-11-07 to 2026-12-30 hold exactly three commits each, then force-pushed to `main` |
 | CI | Run 46123855644 passed all five jobs: Lint, Typecheck, Unit tests, Production build and E2E |
-| Tracked documentation | `docs/CURRICULUM.md`, `docs/ROADMAP.md`, `reviews/curriculum-gap-review.md` and this status file are tracked in Git, so the curriculum review and the document corrections survive the local exclude rules |
+| Tracked documentation | The whole product document set is now in Git: `docs/ARCHITECTURE.md`, `DATABASE.md`, `PRODUCT_SPEC.md`, `REQUIREMENTS.md`, `SECURITY.md`, `SIMULATOR_SPEC.md`, `UI_UX.md`, `CURRICULUM.md`, `ROADMAP.md`, the three ADRs in `docs/decisions/`, the MVP and phase plans in `plans/`, `reviews/curriculum-gap-review.md` and this status file. Only `docs/AI_WORKFLOW.md`, `docs/ANTIGRAVITY_WORKFLOW.md` and the older Gemini review transcripts stay local |
+| Branches | The six `feat/embedded-c-course-*` branches were deleted after the history rewrite left them pointing at orphaned commits; `git cherry` showed every patch on them was already in `main` |
 
 ## Evidence (2026-12-27, PCB Design and Hardware Cybersecurity paths, and the 32-lesson review)
 | Check | Result |
