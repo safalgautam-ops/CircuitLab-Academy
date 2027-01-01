@@ -109,6 +109,24 @@ export const refs = {
     url: "https://www.nist.gov/pml/special-publication-811",
     kind: "reference",
   },
+  emWaves: {
+    title: "University Physics Volume 2, §16.2 Plane Electromagnetic Waves",
+    publisher: "OpenStax, Rice University",
+    url: "https://openstax.org/books/university-physics-volume-2/pages/16-2-plane-electromagnetic-waves",
+    kind: "textbook",
+  },
+  tiEmiDesign: {
+    title: "PCB Design Guidelines For Reduced EMI (SZZA009)",
+    publisher: "Texas Instruments, 1999",
+    url: "https://www.ti.com/lit/an/szza009/szza009.pdf",
+    kind: "reference",
+  },
+  fccPart15B: {
+    title: "47 CFR Part 15 Subpart B: Unintentional Radiators",
+    publisher: "Electronic Code of Federal Regulations",
+    url: "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15/subpart-B",
+    kind: "standard",
+  },
 } satisfies Record<string, Resource>;
 
 /**
@@ -207,6 +225,7 @@ export const topicVideos = {
   yt_OBM5T5_kgdI: { title: "Passive RC low pass filter tutorial!", publisher: "Afrotechmods", url: "https://www.youtube.com/watch?v=OBM5T5_kgdI", kind: "video" },
   yt_mG8td8mqF3Y: { title: "Every Type of Analog-to-Digital Converter Explained", publisher: "Eric Explains", url: "https://www.youtube.com/watch?v=mG8td8mqF3Y", kind: "video" },
   yt_a8pPQdaNc3I: { title: "Analog to Digital Converters Part 1", publisher: "SciJoy", url: "https://www.youtube.com/watch?v=a8pPQdaNc3I", kind: "video" },
+  yt_ciKnUNdzgj0: { title: "EMI Basics (For Beginners) | Electromagnetic Interference", publisher: "RGB Engineering - Hardware", url: "https://www.youtube.com/watch?v=ciKnUNdzgj0", kind: "video" },
 } satisfies Record<string, Resource>;
 
 /** Beginner tutorials from SparkFun Learn; each page checked to load with a matching title on 2026-11-07. */
