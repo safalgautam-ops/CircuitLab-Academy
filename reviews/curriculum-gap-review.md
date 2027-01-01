@@ -1,0 +1,84 @@
+# Curriculum coverage and improvement review
+
+Review date: 2026-12-30 (repo history is forward-dated; see `plans/STATUS.md`).
+
+Scope: seven learning paths, 33 courses, 49 modules, 161 lessons, 630 checkpoint questions and 32 catalog entries. This review covers syllabus coverage, electronics accuracy, hardware-security coverage and the learner experience. It is a desk review: no lesson has been signed off by a human reviewer, and no physical lab has been run against the written instructions.
+
+## Verdict
+
+The breadth is now credible for a first release. A learner can start from Ohm's law, write bare-metal C for an RP2350, bring up SPI and I2C, debug with a scope and a logic analyser, read a board, design a simple PCB, and finish with a structured hardware-security path. The sequencing is sensible and the later paths reuse shared references instead of inventing sources.
+
+The weakness is no longer "not enough paths". It is depth in the places that separate a reading course from a hardware course: radio, sensors, EMC, key management, hands-on labs and human review. Three of those are P0 below because they affect whether the academy's claims are honest.
+
+## Coverage matrix
+
+| Path | Lessons | Strongest material | Main gap | Verdict |
+|---|---|---|---|---|
+| Electronics Foundations | 41 | DC laws, diodes, transistors, logic, power, bench skills; worked maths and sourced values | No AC/RMS/phase lesson, no EMC, no sensors; lesson length varies from 8 to 43 blocks | Strong base, uneven depth |
+| Embedded C Programming | 39 | Memory model, pointers, registers, linker script, startup code, interrupts, DMA, RTOS | No CMake, static analysis/MISRA, atomics or memory barriers, stack sizing | Strong, missing modern tooling |
+| Embedded Systems | 4 courses / 16 | Clocks, reset, GPIO limits, level shifting, power, boot, flash, A/B updates | No wireless, no sensor interfacing beyond an LDR example, no TrustZone-M or MPU | Solid core, missing the connected-device layer |
+| Communication Protocols | 16 | UART framing, SPI modes, I2C addressing, JTAG TAP, SWD, USB, CAN | No RS-485/Modbus, 1-Wire, I2S, CAN FD/LIN or Ethernet overview; no bus termination practice | Good for board-level buses |
+| Hardware Debugging | 16 | Scope and logic-analyser workflow, probe grounding, OpenOCD/GDB, fault method | No power-integrity/ripple measurement, thermal debugging, SCPI automation or boundary scan | Good method, narrow instrument set |
+| PCB Design and Reverse Engineering | 16 | Board reading, markings, continuity tracing, KiCad flow, routing, ordering | No stackup/impedance, differential pairs, DFM/DFA, BOM sourcing, test fixtures or certification | Good beginner flow, not production design |
+| Hardware Cybersecurity | 17 | Threat modelling, legal scope, flash/debug extraction, secure boot, signed updates, side channels | No lab environment, no key provisioning/secure element, no fuzzing/emulation, no tamper or countermeasure lessons | Strong concepts, thin practice |
+
+## What is missing, by priority
+
+### P0: credibility and honesty
+
+1. **Human technical review.** All 161 lessons are `reviewStatus: "draft"`. The UI labels them, which is honest, but a curriculum with no reviewed lesson cannot be presented as a finished academy. Review the 41 electronics lessons first, then the safety-critical bench lessons, then the security path.
+2. **No hardware-security lab.** The path teaches extraction and debug attacks but has no authorised practice environment, no target board definition, no evidence rubric and no authorisation checklist a learner must complete first. The Hardware Hacking Lab page is a preview. Either build a guided lab track (a known-vulnerable development board, a written scope, a reporting template) or state plainly that the path is conceptual and bench work is the learner's own responsibility.
+3. **Wireless is absent.** The learner kit now includes a Pico 2 W, which has Wi-Fi and Bluetooth, and the security path discusses connected devices without covering the radio attack surface. Add a wireless course: 2.4 GHz basics, Wi-Fi provisioning, BLE pairing and GATT, replay and downgrade risks, antenna and range realities, and radio regulations.
+4. **Key management and secure elements.** The security path says "store the key securely" but never teaches provisioning, key hierarchy, secure elements (for example ATECC608 or a TPM), TrustZone-M, MPU isolation or key rotation and revocation. This is the difference between a checklist and a design.
+5. **EMC, EMI and signal integrity.** Not taught in any path. Add conducted and radiated emissions, decoupling and return paths, ground loops, ferrites, cable shielding, slew rate and termination, plus a bench demonstration with a near-field probe.
+6. **AC fundamentals.** RMS appears only inside a heating example. Add a lesson on sinusoids, RMS versus peak, phase, reactance and impedance, and why mains work is out of scope for this low-voltage academy.
+
+### P1: depth that employers and projects expect
+
+7. **Protocols:** RS-232/RS-485 and Modbus, 1-Wire, I2S, CAN FD and LIN, Ethernet and a TCP/IP overview, bus termination and stub length.
+8. **PCB:** stackup and controlled impedance, differential pairs and length matching, thermal copper, DFM/DFA, panelisation, BOM and sourcing, test fixtures, and an FCC/CE certification overview.
+9. **Debugging:** power-rail ripple and load-step measurement, thermal imaging and hot-spot finding, SCPI bench automation with Python, and JTAG boundary scan for interconnect faults.
+10. **Security practice:** firmware emulation with QEMU, fuzzing a parser, a Ghidra workflow from string to function, rollback protection, supply-chain and counterfeit parts, tamper detection and potting, side-channel and fault countermeasures, and the standards landscape (IEC 62443, ISO 21434, PSA Certified, Common Criteria).
+11. **Embedded C tooling:** CMake, compiler warnings as errors, static analysis and MISRA C, undefined behaviour, C11 atomics and memory barriers, `printf` retargeting, stack and heap sizing, and the bootloader-to-application handoff.
+12. **Sensors and actuators:** sensor physics and calibration (thermistor, photodiode, strain gauge, Hall), filtering and oversampling, actuator drive and flyback, battery charging and protection.
+13. **Assessment variety:** the schema supports only single-choice, multiple-choice and numeric questions. Add design-review checklists, lab evidence, short written answers with rubrics, and a project acceptance checklist.
+
+### P2: product and learner experience
+
+14. **A capstone path.** A single guided project that combines the seven paths: specify a secure sensor node, draw the schematic, design the PCB, write the firmware, bring up I2C and BLE, debug it, threat-model it and write the disclosure notes. This is the strongest signal that the paths connect.
+15. **Content depth normalisation.** Some Electronics Foundations lessons are 8 to 13 blocks while the diode lesson is 43. Set a minimum (for example 14 blocks, three objectives, one worked example, one diagram, four questions) and rewrite the short lessons.
+16. **Discovery and retention:** glossary, cross-path search, spaced review of missed questions, and a printable syllabus.
+17. **Catalog coverage:** add the sensors and actuators the lessons mention (thermistor, photodiode, servo, relay module, secure element) so the catalog matches the curriculum.
+18. **Accessibility:** audit every SVG for a useful accessible name and a text equivalent, and check the 3D models with a keyboard and without WebGL.
+
+## Accuracy notes and risks
+
+- The new threat-modelling lesson closes the gap between the course title "Threat Modelling Hardware" and its lessons. It uses NIST SP 800-154 (initial public draft) and Microsoft's STRIDE reference; both URLs were checked.
+- No wrong answer keys or broken worked examples were found in this pass, but this was a coverage review, not a line-by-line numerical audit. The earlier review of the Communication Protocols and Hardware Debugging lessons corrected baud versus bit rate, a 7E1 figure, flash addressing, reserved I2C addresses, RMS heating, analyser depth and OpenOCD caveats.
+- Three external links remain unverified by automated checks: two Arm documentation pages return HTTP 403 to scripted requests, and one Open Library page timed out. They are recorded in `plans/STATUS.md`.
+- Continuity thresholds and meter behaviour vary by instrument. Lessons say "often around 30 to 50 ohms" rather than presenting one meter's threshold as a standard.
+- The catalog relay pin layout follows a common arrangement, not one datasheet. Keep that caveat visible.
+- The security path is written for owned or authorised devices only. Any lab work added later must keep the legal and disclosure lessons before the techniques, and must not ship a target that encourages attacking third-party devices.
+
+## Improvement plan
+
+| Step | Work | Acceptance evidence |
+|---|---|---|
+| 1 | Human review of the 41 Electronics Foundations lessons, starting with bench safety | Reviewer notes per lesson; errors fixed; `reviewStatus` set to `reviewed` only for signed-off lessons |
+| 2 | Define and build the authorised hardware-security lab | Scope template, target board, three guided exercises, evidence rubric, disclosure template |
+| 3 | Add the wireless course (Wi-Fi and BLE) | Four lessons, one worked example each, primary sources, a lab that stays on the learner's own network |
+| 4 | Add key management and secure elements | Provisioning, key hierarchy, secure element, TrustZone-M/MPU, rotation and revocation |
+| 5 | Add EMC/signal integrity and AC fundamentals | Two electronics lessons plus one PCB stackup/impedance lesson, with bench demonstrations |
+| 6 | Fill the protocol and PCB gaps | RS-485/Modbus, 1-Wire, CAN FD/LIN, DFM/BOM/certification overview |
+| 7 | Build the capstone | One end-to-end project with a bill of materials, schematic, firmware, test plan and threat model |
+| 8 | Add assessment variety and discovery | Rubric-based lab review, glossary, search, spaced review |
+
+## Documentation corrected in this pass
+
+- `README.md` said two paths with 80 lessons and 33 catalog entries. It now states seven paths, 161 lessons, 33 courses, 49 modules, 630 questions and 32 catalog entries.
+- `docs/CURRICULUM.md` listed six paths and omitted Hardware Debugging. It now lists all seven, separates implemented features from planned ones, and points here.
+- `plans/STATUS.md` is updated locally with this review and the new counts. It is excluded from Git by the repository's ignore rules.
+
+## Immediate next action
+
+Get a human reviewer onto the electronics foundations and the bench-safety lessons. Until that happens, the honest label is "complete draft curriculum", not "reviewed academy".
