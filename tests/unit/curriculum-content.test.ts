@@ -244,10 +244,10 @@ describe("curriculum and catalog inventory", () => {
 
   it("has the published inventory", () => {
     expect(curriculum.paths).toHaveLength(7);
-    expect(courses).toHaveLength(33);
-    expect(courses.flatMap((course) => course.modules)).toHaveLength(49);
-    expect(lessons).toHaveLength(161);
-    expect(lessons.reduce((total, lesson) => total + (lesson.assessment?.questions.length ?? 0), 0)).toBe(630);
+    expect(courses).toHaveLength(35);
+    expect(courses.flatMap((course) => course.modules)).toHaveLength(51);
+    expect(lessons).toHaveLength(164);
+    expect(lessons.reduce((total, lesson) => total + (lesson.assessment?.questions.length ?? 0), 0)).toBe(642);
   });
 
   it("keeps path, course and module slugs unique", () => {

@@ -40,6 +40,7 @@ import { solderingAndDesoldering } from "./electronics-foundations/38-soldering-
 import { esdProtection } from "./electronics-foundations/39-esd-protection";
 import { troubleshooting } from "./electronics-foundations/40-troubleshooting";
 import { readingDatasheets } from "./electronics-foundations/41-reading-datasheets";
+import { emcEmiAndSignalIntegrity } from "./electronics-foundations/42-emc-emi-and-signal-integrity";
 // Path 01: Embedded C Programming
 import { whyCForEmbedded } from "./embedded-c/01-why-c-for-embedded";
 import { theBuildProcess } from "./embedded-c/02-the-build-process";
@@ -96,6 +97,8 @@ import { currentMeasurementLab } from "./embedded-systems/13-measuring-current-a
 import { bootSequence } from "./embedded-systems/14-boot-sequence-and-bootloaders";
 import { firmwareUpdates } from "./embedded-systems/15-firmware-updates-and-ab-partitions";
 import { flashStorageLab } from "./embedded-systems/16-flash-storage-wear-and-settings-lab";
+import { wiFiForEmbeddedDevices } from "./embedded-systems/17-wifi-for-embedded-devices";
+import { bleForEmbeddedDevices } from "./embedded-systems/18-ble-for-embedded-devices";
 // Path: Communication Protocols
 import { synchronousAndAsynchronousLinks } from "./communication-protocols/01-synchronous-and-asynchronous-links";
 import { baudRateAndFraming } from "./communication-protocols/02-baud-rate-and-framing";
@@ -272,6 +275,14 @@ export const curriculum: CurriculumContent = {
             { slug: "bench-skills", title: "Bench skills", lessons: [benchPowerSupplies, solderingAndDesoldering, esdProtection, troubleshooting, readingDatasheets] },
           ],
         },
+        {
+          slug: "electromagnetic-compatibility",
+          title: "Electromagnetic Compatibility",
+          summary: "How noise couples into and out of a circuit, why the return path decides whether a board is quiet, and the layout habits that keep a design working in the real world.",
+          modules: [
+            { slug: "emi-and-signal-integrity", title: "EMI and signal integrity", lessons: [emcEmiAndSignalIntegrity] },
+          ],
+        },
       ],
     },
     {
@@ -441,6 +452,18 @@ export const curriculum: CurriculumContent = {
               slug: "from-reset-to-application",
               title: "From reset to application",
               lessons: [bootSequence, flashStorageLab, firmwareUpdates],
+            },
+          ],
+        },
+        {
+          slug: "wireless-connectivity",
+          title: "Wireless Connectivity",
+          summary: "The radio layer of a connected device: joining a Wi-Fi network, exchanging data over Bluetooth Low Energy, and designing around their power and security behaviour.",
+          modules: [
+            {
+              slug: "wi-fi-and-ble",
+              title: "Wi-Fi and Bluetooth Low Energy",
+              lessons: [wiFiForEmbeddedDevices, bleForEmbeddedDevices],
             },
           ],
         },

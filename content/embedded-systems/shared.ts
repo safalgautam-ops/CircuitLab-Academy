@@ -27,4 +27,34 @@ export const ref = {
     url: "https://datasheets.raspberrypi.com/pico/raspberry-pi-pico-c-sdk.pdf",
     kind: "reference",
   } satisfies Resource,
+  espIdfWifi: {
+    title: "Wi-Fi (ESP-IDF Programming Guide)",
+    publisher: "Espressif Systems",
+    url: "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/wifi.html",
+    kind: "reference",
+  } satisfies Resource,
+  espIdfWifiSecurity: {
+    title: "Wi-Fi Security (ESP-IDF Programming Guide)",
+    publisher: "Espressif Systems",
+    url: "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/wifi-security.html",
+    kind: "reference",
+  } satisfies Resource,
+  espIdfBle: {
+    title: "Bluetooth Low Energy (ESP-IDF Programming Guide)",
+    publisher: "Espressif Systems",
+    url: "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/ble/get-started/ble-introduction.html",
+    kind: "reference",
+  } satisfies Resource,
+  adafruitBle: {
+    title: "Introduction to Bluetooth Low Energy",
+    publisher: "Adafruit Learning System",
+    url: "https://learn.adafruit.com/introduction-to-bluetooth-low-energy",
+    kind: "reference",
+  } satisfies Resource,
+  fccPart15C: {
+    title: "47 CFR Part 15 Subpart C: Intentional Radiators",
+    publisher: "Electronic Code of Federal Regulations",
+    url: "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15/subpart-C",
+    kind: "standard",
+  } satisfies Resource,
 };
