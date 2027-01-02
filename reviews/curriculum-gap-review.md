@@ -14,7 +14,7 @@ The weakness is no longer "not enough paths". It is depth in the places that sep
 
 | Path | Lessons | Strongest material | Main gap | Verdict |
 |---|---|---|---|---|
-| Electronics Foundations | 41 | DC laws, diodes, transistors, logic, power, bench skills; worked maths and sourced values | No AC/RMS/phase lesson, no EMC, no sensors; lesson length varies from 8 to 43 blocks | Strong base, uneven depth |
+| Electronics Foundations | 41 | DC laws, diodes, transistors, logic, power, bench skills; worked maths and sourced values | No sensors; lesson length varies from 8 to 43 blocks (AC, EMC, phase and impedance added since this review) | Strong base, uneven depth |
 | Embedded C Programming | 39 | Memory model, pointers, registers, linker script, startup code, interrupts, DMA, RTOS | No CMake, static analysis/MISRA, atomics or memory barriers, stack sizing | Strong, missing modern tooling |
 | Embedded Systems | 4 courses / 16 | Clocks, reset, GPIO limits, level shifting, power, boot, flash, A/B updates | No wireless, no sensor interfacing beyond an LDR example, no TrustZone-M or MPU | Solid core, missing the connected-device layer |
 | Communication Protocols | 16 | UART framing, SPI modes, I2C addressing, JTAG TAP, SWD, USB, CAN | No RS-485/Modbus, 1-Wire, I2S, CAN FD/LIN or Ethernet overview; no bus termination practice | Good for board-level buses |
@@ -30,8 +30,8 @@ The weakness is no longer "not enough paths". It is depth in the places that sep
 2. **No hardware-security lab.** The path teaches extraction and debug attacks but has no authorised practice environment, no target board definition, no evidence rubric and no authorisation checklist a learner must complete first. The Hardware Hacking Lab page is a preview. Either build a guided lab track (a known-vulnerable development board, a written scope, a reporting template) or state plainly that the path is conceptual and bench work is the learner's own responsibility.
 3. **Wireless is absent.** The learner kit now includes a Pico 2 W, which has Wi-Fi and Bluetooth, and the security path discusses connected devices without covering the radio attack surface. Add a wireless course: 2.4 GHz basics, Wi-Fi provisioning, BLE pairing and GATT, replay and downgrade risks, antenna and range realities, and radio regulations. **Partly closed 2027-01-01:** two lessons, `wi-fi-for-embedded-devices` and `bluetooth-low-energy-for-embedded-devices`, now cover association and provisioning, channels and antenna keep-out, power cost, GATT, pairing versus encryption, replay and downgrade, and the FCC Part 15 Subpart C rules. Still missing: a hands-on radio lab on the learner's own network, and a lesson on 2.4 GHz fundamentals separate from the two protocols.
 4. **Key management and secure elements.** The security path says "store the key securely" but never teaches provisioning, key hierarchy, secure elements (for example ATECC608 or a TPM), TrustZone-M, MPU isolation or key rotation and revocation. This is the difference between a checklist and a design.
-5. **EMC, EMI and signal integrity.** Not taught in any path. Add conducted and radiated emissions, decoupling and return paths, ground loops, ferrites, cable shielding, slew rate and termination, plus a bench demonstration with a near-field probe. **Partly closed 2027-01-01:** `emc-emi-and-signal-integrity` in Electronics Foundations covers the four coupling paths, return current and loop area, wavelength calculations, decoupling, edge slowing, cable shielding and a near-field probe scan. Still missing: the PCB stackup and controlled-impedance lesson, and an AC fundamentals lesson.
-6. **AC fundamentals.** RMS appears only inside a heating example. Add a lesson on sinusoids, RMS versus peak, phase, reactance and impedance, and why mains work is out of scope for this low-voltage academy.
+5. **EMC, EMI and signal integrity.** Not taught in any path. Add conducted and radiated emissions, decoupling and return paths, ground loops, ferrites, cable shielding, slew rate and termination, plus a bench demonstration with a near-field probe. **Partly closed 2027-01-01:** `emc-emi-and-signal-integrity` in Electronics Foundations covers the four coupling paths, return current and loop area, wavelength calculations, decoupling, edge slowing, cable shielding and a near-field probe scan. **Partly closed 2027-01-02:** `ac-fundamentals-sinusoids-rms-phase-and-impedance` covers sinusoids, peak versus RMS, phase, capacitive and inductive reactance, impedance magnitude and angle, and why mains work stays out of scope. Still missing: the PCB stackup and controlled-impedance lesson.
+6. **AC fundamentals.** RMS appears only inside a heating example. Add a lesson on sinusoids, RMS versus peak, phase, reactance and impedance, and why mains work is out of scope for this low-voltage academy. **Closed 2027-01-02:** `ac-fundamentals-sinusoids-rms-phase-and-impedance` in Electronics Foundations does all of this, with two worked examples (a 230 V 50 Hz mains waveform, and a series RC impedance) and two textbook references. A physical AC lab is not part of it, so the lesson stays a draft like the rest.
 
 ### P1: depth that employers and projects expect
 
@@ -68,7 +68,7 @@ The weakness is no longer "not enough paths". It is depth in the places that sep
 | 2 | Define and build the authorised hardware-security lab | Scope template, target board, three guided exercises, evidence rubric, disclosure template |
 | 3 | Add the wireless course (Wi-Fi and BLE) | Four lessons, one worked example each, primary sources, a lab that stays on the learner's own network. **Two lessons added 2027-01-01; a radio lab is still needed** |
 | 4 | Add key management and secure elements | Provisioning, key hierarchy, secure element, TrustZone-M/MPU, rotation and revocation |
-| 5 | Add EMC/signal integrity and AC fundamentals | Two electronics lessons plus one PCB stackup/impedance lesson, with bench demonstrations. **EMC lesson added 2027-01-01; AC fundamentals and the stackup lesson are still needed** |
+| 5 | Add EMC/signal integrity and AC fundamentals | Two electronics lessons plus one PCB stackup/impedance lesson, with bench demonstrations. **EMC and AC lessons added 2027-01-01 and 2027-01-02; the stackup and impedance lesson is still needed** |
 | 6 | Fill the protocol and PCB gaps | RS-485/Modbus, 1-Wire, CAN FD/LIN, DFM/BOM/certification overview |
 | 7 | Build the capstone | One end-to-end project with a bill of materials, schematic, firmware, test plan and threat model |
 | 8 | Add assessment variety and discovery | Rubric-based lab review, glossary, search, spaced review |
@@ -81,9 +81,15 @@ On 2027-01-01 three lessons were added, all `reviewStatus: "draft"` and all vali
 - `content/embedded-systems/17-wifi-for-embedded-devices.ts` (Embedded Systems, new course Wireless Connectivity): station mode and provisioning, the join sequence and four-way handshake, channels 1/6/11 and antenna keep-out, power save and a battery-life calculation, and credential handling.
 - `content/embedded-systems/18-ble-for-embedded-devices.ts` (same course): advertising and connection intervals, the GATT hierarchy, notifications and indications, pairing methods and bonding, replay and downgrade risks, and the energy cost of a connection interval.
 
-New references were checked over HTTPS: OpenStax University Physics Volume 2 §16.2, Texas Instruments SZZA009, FCC 47 CFR Part 15 Subparts B and C, the ESP-IDF Wi-Fi, Wi-Fi security and BLE guides, the Adafruit BLE introduction, and the RGB Engineering EMI basics video (verified through YouTube's oEmbed endpoint). Counts are now 35 courses, 51 modules, 164 lessons and 642 checkpoint questions.
+New references were checked over HTTPS: OpenStax University Physics Volume 2 §16.2, Texas Instruments SZZA009, FCC 47 CFR Part 15 Subparts B and C, the ESP-IDF Wi-Fi, Wi-Fi security and BLE guides, the Adafruit BLE introduction, and the RGB Engineering EMI basics video (verified through YouTube's oEmbed endpoint).
 
-Not closed by this pass: the radio lab, the 2.4 GHz fundamentals lesson on its own, AC fundamentals, the PCB stackup and impedance lesson, sensors (P1), key management and secure elements (P0 item 4), and human review.
+On 2027-01-02 a fourth lesson closed the AC half of P0 item 5:
+
+- `content/electronics-foundations/43-ac-fundamentals-sinusoids-rms-phase-and-impedance.ts` (Electronics Foundations, new course AC Circuit Fundamentals): a sine wave from amplitude, frequency and phase, period from frequency, RMS as the heating equivalent, capacitive and inductive reactance, impedance magnitude and phase angle, and a safety boundary that keeps mains work out of the academy. It reuses the existing OpenStax AC references, the SparkFun AC versus DC tutorial and the w2aew RMS video, so no new link was needed.
+
+Counts are now 36 courses, 52 modules, 165 lessons and 646 checkpoint questions.
+
+Not closed by these passes: the radio lab, the 2.4 GHz fundamentals lesson on its own, the PCB stackup and impedance lesson, sensors (P1), key management and secure elements (P0 item 4), and human review.
 
 ## Documentation corrected in this pass
 
