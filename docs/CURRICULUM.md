@@ -6,15 +6,15 @@ The authored curriculum has seven paths. All of them are `available`; every less
 
 | Path | Courses | Lessons | Focus |
 |---|---|---|---|
-| Electronics Foundations | 9 | 41 | DC circuits, capacitance, semiconductors, transistors, digital logic, inductors, power, analog electronics and bench skills |
+| Electronics Foundations | 10 | 42 | DC circuits, capacitance, semiconductors, transistors, digital logic, inductors, power, analog electronics, bench skills and EMC |
 | Embedded C Programming | 4 | 39 | C and memory, registers and bare-metal RP2350 work, interrupts, timers, DMA, watchdog and an introductory RTOS lab |
-| Embedded Systems | 4 | 16 | Microcontroller anatomy, clocks and reset, I/O limits, power and sleep, boot, flash and firmware updates |
+| Embedded Systems | 5 | 18 | Microcontroller anatomy, clocks and reset, I/O limits, power and sleep, boot, flash, firmware updates, Wi-Fi and BLE |
 | Communication Protocols | 4 | 16 | Serial links, UART, SPI, I2C, JTAG, SWD, USB and CAN |
 | Hardware Debugging and Instrumentation | 4 | 16 | Safe bench setup, oscilloscopes, logic analysers, debug probes and a fault-finding method |
 | PCB Design and Hardware Reverse Engineering | 4 | 16 | Board anatomy, part identification, net tracing, KiCad capture, routing and ordering |
 | Hardware Cybersecurity | 4 | 17 | Threat modelling, firmware extraction and analysis, debug interfaces, bootloaders, secure boot, signed updates, side channels and fault injection |
 
-Totals: 33 courses, 49 modules, 161 lessons and 630 checkpoint questions. The component catalog holds 32 entries across 8 categories.
+Totals: 35 courses, 51 modules, 164 lessons and 642 checkpoint questions. The component catalog holds 32 entries across 8 categories.
 
 ## Suggested progression
 
@@ -69,4 +69,4 @@ Do not represent opening a lesson as mastery. Record evidence per learning objec
 
 ## Curriculum review
 
-The coverage review in `reviews/curriculum-gap-review.md` records what the seven paths cover, what is missing (wireless, sensors, EMC, key management, lab work), and a prioritised improvement plan. Read it before adding lessons so that new content closes a named gap instead of widening the catalogue.
+The coverage review in `reviews/curriculum-gap-review.md` records what the seven paths cover, what is missing (sensors, key management, AC fundamentals, lab work), and a prioritised improvement plan. Read it before adding lessons so that new content closes a named gap instead of widening the catalogue.
