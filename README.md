@@ -4,11 +4,11 @@ CircuitLab Academy is an interactive learning platform for electronics and embed
 
 ## Current status
 
-The project is under active development. The app offers seven learning paths with 161 lessons across 33 courses, 49 modules and 630 checkpoint questions:
+The project is under active development. The app offers seven learning paths with 164 lessons across 35 courses, 51 modules and 642 checkpoint questions:
 
-1. **Electronics Foundations** (41 lessons): circuit fundamentals, semiconductors, digital logic, power and analog electronics, measurement, and practical bench skills.
+1. **Electronics Foundations** (42 lessons): circuit fundamentals, semiconductors, digital logic, power and analog electronics, measurement, practical bench skills, and EMC and signal integrity.
 2. **Embedded C Programming** (39 lessons): C and memory fundamentals through direct RP2350 hardware programming, interrupts, DMA, watchdogs, and an introductory FreeRTOS lab.
-3. **Embedded Systems** (16 lessons): microcontroller anatomy, clocks and reset, I/O limits, power and sleep, boot, flash storage and firmware updates.
+3. **Embedded Systems** (18 lessons): microcontroller anatomy, clocks and reset, I/O limits, power and sleep, boot, flash storage, firmware updates, and Wi-Fi and BLE for connected devices.
 4. **Communication Protocols** (16 lessons): serial links, UART, SPI, I2C, JTAG, SWD, USB and CAN.
 5. **Hardware Debugging and Instrumentation** (16 lessons): safe bench practice, oscilloscopes, logic analysers, SWD and JTAG probes, and a fault-finding method.
 6. **PCB Design and Hardware Reverse Engineering** (16 lessons): reading a board, identifying parts, tracing nets, KiCad schematic capture, routing and ordering a PCB.
@@ -16,7 +16,7 @@ The project is under active development. The app offers seven learning paths wit
 
 Lessons include diagrams, worked reasoning and examples, and checkpoints are graded on the server. Signed-in learners can track progress from their dashboard. The component catalog contains 32 reference entries with interactive, code-built 3D models and accessible text descriptions.
 
-This is an early-stage project, not a finished production service. All 161 lessons are marked as drafts pending technical review. The Circuit Lab and Hardware Hacking Lab pages are previews: circuit simulation, hands-on lab activities and automated firmware exercises are not implemented. Account email verification and password reset are also not available yet. Continuous integration runs lint, typecheck, unit tests, a production build and Playwright end-to-end tests on every push.
+This is an early-stage project, not a finished production service. All 164 lessons are marked as drafts pending technical review. The Circuit Lab and Hardware Hacking Lab pages are previews: circuit simulation, hands-on lab activities and automated firmware exercises are not implemented. Account email verification and password reset are also not available yet. Continuous integration runs lint, typecheck, unit tests, a production build and Playwright end-to-end tests on every push.
 
 ## Technology
 
