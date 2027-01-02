@@ -41,6 +41,7 @@ import { esdProtection } from "./electronics-foundations/39-esd-protection";
 import { troubleshooting } from "./electronics-foundations/40-troubleshooting";
 import { readingDatasheets } from "./electronics-foundations/41-reading-datasheets";
 import { emcEmiAndSignalIntegrity } from "./electronics-foundations/42-emc-emi-and-signal-integrity";
+import { acFundamentals } from "./electronics-foundations/43-ac-fundamentals-sinusoids-rms-phase-and-impedance";
 // Path 01: Embedded C Programming
 import { whyCForEmbedded } from "./embedded-c/01-why-c-for-embedded";
 import { theBuildProcess } from "./embedded-c/02-the-build-process";
@@ -273,6 +274,14 @@ export const curriculum: CurriculumContent = {
           summary: "Bench supplies, soldering, ESD safety, troubleshooting and reading datasheets.",
           modules: [
             { slug: "bench-skills", title: "Bench skills", lessons: [benchPowerSupplies, solderingAndDesoldering, esdProtection, troubleshooting, readingDatasheets] },
+          ],
+        },
+        {
+          slug: "ac-circuit-fundamentals",
+          title: "AC Circuit Fundamentals",
+          summary: "Sinusoids, RMS, phase, reactance and impedance: how circuits behave once current changes with time, and where the safe boundary of low-voltage work sits.",
+          modules: [
+            { slug: "sinusoids-and-impedance", title: "Sinusoids and impedance", lessons: [acFundamentals] },
           ],
         },
         {
