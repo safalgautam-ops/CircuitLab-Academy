@@ -26,11 +26,11 @@ The weakness is no longer "not enough paths". It is depth in the places that sep
 
 ### P0: credibility and honesty
 
-1. **Human technical review.** All 161 lessons are `reviewStatus: "draft"`. The UI labels them, which is honest, but a curriculum with no reviewed lesson cannot be presented as a finished academy. Review the 41 electronics lessons first, then the safety-critical bench lessons, then the security path.
+1. **Human technical review.** All lessons are `reviewStatus: "draft"` (161 when this review was written, 164 after the wireless and EMC lessons below). The UI labels them, which is honest, but a curriculum with no reviewed lesson cannot be presented as a finished academy. Review the 41 electronics lessons first, then the safety-critical bench lessons, then the security path.
 2. **No hardware-security lab.** The path teaches extraction and debug attacks but has no authorised practice environment, no target board definition, no evidence rubric and no authorisation checklist a learner must complete first. The Hardware Hacking Lab page is a preview. Either build a guided lab track (a known-vulnerable development board, a written scope, a reporting template) or state plainly that the path is conceptual and bench work is the learner's own responsibility.
-3. **Wireless is absent.** The learner kit now includes a Pico 2 W, which has Wi-Fi and Bluetooth, and the security path discusses connected devices without covering the radio attack surface. Add a wireless course: 2.4 GHz basics, Wi-Fi provisioning, BLE pairing and GATT, replay and downgrade risks, antenna and range realities, and radio regulations.
+3. **Wireless is absent.** The learner kit now includes a Pico 2 W, which has Wi-Fi and Bluetooth, and the security path discusses connected devices without covering the radio attack surface. Add a wireless course: 2.4 GHz basics, Wi-Fi provisioning, BLE pairing and GATT, replay and downgrade risks, antenna and range realities, and radio regulations. **Partly closed 2027-01-01:** two lessons, `wi-fi-for-embedded-devices` and `bluetooth-low-energy-for-embedded-devices`, now cover association and provisioning, channels and antenna keep-out, power cost, GATT, pairing versus encryption, replay and downgrade, and the FCC Part 15 Subpart C rules. Still missing: a hands-on radio lab on the learner's own network, and a lesson on 2.4 GHz fundamentals separate from the two protocols.
 4. **Key management and secure elements.** The security path says "store the key securely" but never teaches provisioning, key hierarchy, secure elements (for example ATECC608 or a TPM), TrustZone-M, MPU isolation or key rotation and revocation. This is the difference between a checklist and a design.
-5. **EMC, EMI and signal integrity.** Not taught in any path. Add conducted and radiated emissions, decoupling and return paths, ground loops, ferrites, cable shielding, slew rate and termination, plus a bench demonstration with a near-field probe.
+5. **EMC, EMI and signal integrity.** Not taught in any path. Add conducted and radiated emissions, decoupling and return paths, ground loops, ferrites, cable shielding, slew rate and termination, plus a bench demonstration with a near-field probe. **Partly closed 2027-01-01:** `emc-emi-and-signal-integrity` in Electronics Foundations covers the four coupling paths, return current and loop area, wavelength calculations, decoupling, edge slowing, cable shielding and a near-field probe scan. Still missing: the PCB stackup and controlled-impedance lesson, and an AC fundamentals lesson.
 6. **AC fundamentals.** RMS appears only inside a heating example. Add a lesson on sinusoids, RMS versus peak, phase, reactance and impedance, and why mains work is out of scope for this low-voltage academy.
 
 ### P1: depth that employers and projects expect
@@ -66,12 +66,24 @@ The weakness is no longer "not enough paths". It is depth in the places that sep
 |---|---|---|
 | 1 | Human review of the 41 Electronics Foundations lessons, starting with bench safety | Reviewer notes per lesson; errors fixed; `reviewStatus` set to `reviewed` only for signed-off lessons |
 | 2 | Define and build the authorised hardware-security lab | Scope template, target board, three guided exercises, evidence rubric, disclosure template |
-| 3 | Add the wireless course (Wi-Fi and BLE) | Four lessons, one worked example each, primary sources, a lab that stays on the learner's own network |
+| 3 | Add the wireless course (Wi-Fi and BLE) | Four lessons, one worked example each, primary sources, a lab that stays on the learner's own network. **Two lessons added 2027-01-01; a radio lab is still needed** |
 | 4 | Add key management and secure elements | Provisioning, key hierarchy, secure element, TrustZone-M/MPU, rotation and revocation |
-| 5 | Add EMC/signal integrity and AC fundamentals | Two electronics lessons plus one PCB stackup/impedance lesson, with bench demonstrations |
+| 5 | Add EMC/signal integrity and AC fundamentals | Two electronics lessons plus one PCB stackup/impedance lesson, with bench demonstrations. **EMC lesson added 2027-01-01; AC fundamentals and the stackup lesson are still needed** |
 | 6 | Fill the protocol and PCB gaps | RS-485/Modbus, 1-Wire, CAN FD/LIN, DFM/BOM/certification overview |
 | 7 | Build the capstone | One end-to-end project with a bill of materials, schematic, firmware, test plan and threat model |
 | 8 | Add assessment variety and discovery | Rubric-based lab review, glossary, search, spaced review |
+
+## Progress since the review
+
+On 2027-01-01 three lessons were added, all `reviewStatus: "draft"` and all validated by the content tests:
+
+- `content/electronics-foundations/42-emc-emi-and-signal-integrity.ts` (Electronics Foundations, new course Electromagnetic Compatibility): coupling paths, source and victim, return current and loop area, wavelength and quarter wavelength, decoupling, slew rate, ferrites, cable shields, ground loops, and a near-field probe scan.
+- `content/embedded-systems/17-wifi-for-embedded-devices.ts` (Embedded Systems, new course Wireless Connectivity): station mode and provisioning, the join sequence and four-way handshake, channels 1/6/11 and antenna keep-out, power save and a battery-life calculation, and credential handling.
+- `content/embedded-systems/18-ble-for-embedded-devices.ts` (same course): advertising and connection intervals, the GATT hierarchy, notifications and indications, pairing methods and bonding, replay and downgrade risks, and the energy cost of a connection interval.
+
+New references were checked over HTTPS: OpenStax University Physics Volume 2 §16.2, Texas Instruments SZZA009, FCC 47 CFR Part 15 Subparts B and C, the ESP-IDF Wi-Fi, Wi-Fi security and BLE guides, the Adafruit BLE introduction, and the RGB Engineering EMI basics video (verified through YouTube's oEmbed endpoint). Counts are now 35 courses, 51 modules, 164 lessons and 642 checkpoint questions.
+
+Not closed by this pass: the radio lab, the 2.4 GHz fundamentals lesson on its own, AC fundamentals, the PCB stackup and impedance lesson, sensors (P1), key management and secure elements (P0 item 4), and human review.
 
 ## Documentation corrected in this pass
 
