@@ -169,6 +169,7 @@ import { secureBootAndChainsOfTrust } from "./hardware-cybersecurity/13-secure-b
 import { signedAndEncryptedUpdates } from "./hardware-cybersecurity/14-signed-and-encrypted-updates";
 import { sideChannelAttacksInConcept } from "./hardware-cybersecurity/15-side-channel-attacks-in-concept";
 import { faultInjectionInConcept } from "./hardware-cybersecurity/16-fault-injection-in-concept";
+import { keyManagementAndSecureElements } from "./hardware-cybersecurity/17-key-management-and-secure-elements";
 
 /**
  * Authored curriculum. Validated with `curriculumSchema` and
@@ -775,6 +776,7 @@ export const curriculum: CurriculumContent = {
               lessons: [
                 secureBootAndChainsOfTrust,
                 signedAndEncryptedUpdates,
+                keyManagementAndSecureElements,
                 sideChannelAttacksInConcept,
                 faultInjectionInConcept,
               ],
