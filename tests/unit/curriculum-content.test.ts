@@ -246,8 +246,8 @@ describe("curriculum and catalog inventory", () => {
     expect(curriculum.paths).toHaveLength(7);
     expect(courses).toHaveLength(36);
     expect(courses.flatMap((course) => course.modules)).toHaveLength(52);
-    expect(lessons).toHaveLength(165);
-    expect(lessons.reduce((total, lesson) => total + (lesson.assessment?.questions.length ?? 0), 0)).toBe(646);
+    expect(lessons).toHaveLength(166);
+    expect(lessons.reduce((total, lesson) => total + (lesson.assessment?.questions.length ?? 0), 0)).toBe(650);
   });
 
   it("keeps path, course and module slugs unique", () => {
